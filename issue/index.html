@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>데일리 라이프 경제 · 오늘의 이슈</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-soft: #f4f5f7;
+    --ink: #191c20;
+    --body: #2d3239;
+    --muted: #6c737d;
+    --accent: #1a4b8c;
+    --link: #0f52ba;
+    --border: #e5e8ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111317;
+      --surface: #181b20;
+      --surface-soft: #21252c;
+      --ink: #f1f3f5;
+      --body: #d3d7de;
+      --muted: #9aa1ab;
+      --accent: #7aa7e8;
+      --link: #8bb4f2;
+      --border: #2b303a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.75;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .masthead {
+    background: var(--surface);
+    border-bottom: 2px solid var(--ink);
+    padding: 12px 16px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .masthead-name {
+    font-family: 'Hahmlet', serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .masthead-date {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--surface);
+    padding: 22px 18px 32px;
+  }
+  .category {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1.headline {
+    font-family: 'Hahmlet', serif;
+    margin: 0 0 12px;
+    font-size: 22px;
+    line-height: 1.38;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+  .byline {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lead {
+    margin: 0 0 18px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface-soft);
+    padding: 12px 14px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.6;
+  }
+  p.news-p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    color: var(--body);
+    line-height: 1.78;
+    word-break: keep-all;
+  }
+  p.news-p a.inline-link {
+    color: var(--link);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  h2.sub-title {
+    margin: 26px 0 10px;
+    font-size: 17.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+  figure.article-fig {
+    margin: 18px 0 20px;
+    padding: 0;
+  }
+  figure.article-fig img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    border: 1px solid var(--border);
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  figcaption a {
+    color: var(--link);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  .related-box {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1.5px solid var(--border);
+  }
+  .related-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .related-item {
+    display: block;
+    text-decoration: none;
+    color: var(--body);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .related-item span.sub {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .disclosure {
+    margin-top: 20px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <span class="masthead-name">데일리 경제 · 라이프</span>
+  <span class="masthead-date">2026년 12월 20일 (일)</span>
+</header>
+
+<main class="wrap">
+  <div class="category">경제 · 생활물가</div>
+  <h1 class="headline">영하 6도 한파 속 고환율·고유가 겹쳐… "보일러 대신 '입는 보온템'으로 난방비 줄인다"</h1>
+  <div class="byline">생활경제부 · 입력 2026.12.20 08:30</div>
+
+  <div class="lead">
+    원·달러 환율 1,343원대, 국제유가 배럴당 90달러 선이 이어지는 가운데 영하권 강추위까지 겹치면서 가정과 사무실의 체감 난방비 부담을 낮추는 실속형 방한용품이 주목받고 있다.
+  </div>
+
+  <p class="news-p">
+    20일 기상청에 따르면 서울과 수도권 아침 최저기온이 영하 6도까지 떨어지며 매서운 겨울 추위가 이어지고 있다. 간밤 뉴욕 시장에서 브렌트유가 배럴당 90.02달러에 마감하고 원·달러 환율도 1,343.5원 수준을 유지하면서, 올겨울 전기·가스 요금 부담을 체감하는 가구와 직장인이 크게 늘었다.
+  </p>
+
+  <p class="news-p">
+    실제로 유통업계에서는 집이나 사무실에서 실내 온도를 1~2도 낮추는 대신 간편하게 체온을 유지할 수 있는 보온 소품 판매가 급증하는 추세다. 특히 일반 무릎담요는 움직일 때마다 흘러내리는 불편함이 있었던 반면, 어깨까지 감싸고 단추로 고정하는 <a class="inline-link" href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">똑딱이 극세사 망토담요(5,900원대)</a>는 손을 자유롭게 쓰면서도 따뜻함을 유지할 수 있어 1,600건이 넘는 이용자 후기가 쌓이며 입소문을 타고 있다.
+  </p>
+
+  <figure class="article-fig">
+    <img src="gumdokkaebi.png" alt="어깨와 무릎을 함께 덮는 똑딱이 망토담요">
+    <figcaption>
+      ▲ 어깨에 걸쳐 단추로 고정할 수 있어 사무실·차량·거실에서 활용도가 높은 극세사 망토담요.
+      <br><a href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">▶ 체크 똑딱이 망토담요(5,900원) 상세 정보 보기</a>
+    </figcaption>
+  </figure>
+
+  <h2 class="sub-title">연말 지인 선물·아이들 방한용으로도 1만 원 이하 '가성비' 쏠림</h2>
+  <p class="news-p">
+    고물가 기조 속에 연말 선물 시장 역시 부담 없는 가격대와 실용성을 갖춘 제품이 강세다. 포근한 극세사 소재에 친근한 캐릭터 패턴을 더한 <a class="inline-link" href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">곰토끼 똑딱이 망토 담요(44% 할인가 9,900원)</a>처럼 1만 원 안팎으로 직장 동료나 가족에게 건네기 좋은 제품들이 인기를 끌고 있다.
+  </p>
+
+  <figure class="article-fig">
+    <img src="citylife.png" alt="곰토끼 패턴 극세사 망토담요">
+    <figcaption>
+      ▲ 보온성과 디자인을 함께 갖춰 연말 실속 선물로 주목받는 곰토끼 극세사 망토담요.
+      <br><a href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">▶ 곰토끼 똑딱이 망토 담요(9,900원) 할인가 확인하기</a>
+    </figcaption>
+  </figure>
+
+  <h2 class="sub-title">2026년 새해 금융·보험 제도 변화… "연말 내 생활비·보장 재점검 필요"</h2>
+  <p class="news-p">
+    한편 내년 1월부터 보험사 부동산 PF 한도 제한 규제가 시행되고 정년연장·주택연금 개편 논의가 본격화되면서, 전문가들은 연말을 맞아 가정의 고정 지출과 보험 보장을 함께 점검해 볼 시점이라고 강조한다.
+  </p>
+  <p class="news-p">
+    생활 속에서는 <a class="inline-link" href="https://smartstore.naver.com/gyeongsil_gage" target="_blank" rel="noopener">겨울 한파 대비 최저가 생활용품 기획전(핫팩·누빔패딩·수면양말 등 33종)</a>을 통해 불필요한 소비를 줄이고, 보험은 <a class="inline-link" href="tel:010-9407-5114">KGA에셋 채움지사 이경실 지사장(010-9407-5114)</a>의 34개 보험사 통합 비교 상담으로 중복 보험료를 덜어내는 것이 새해 가계부를 지키는 현실적인 방법으로 꼽힌다.
+  </p>
+
+  <div class="related-box">
+    <div class="related-head">함께 확인하면 좋은 정보</div>
+    <a class="related-item" href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">
+      [생활특가] 리뷰 1,687건 똑딱이 극세사 망토담요 5,900원
+      <span class="sub">사무실·차량·거실용 · 80×135cm 넉넉한 사이즈</span>
+    </a>
+    <a class="related-item" href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">
+      [연말선물] 극세사 곰토끼 망토담요 44% 할인 9,900원
+      <span class="sub">보들보들 극세사 · 아이·여성 선물 추천</span>
+    </a>
+    <a class="related-item" href="https://smartstore.naver.com/gyeongsil_gage" target="_blank" rel="noopener">
+      [기획전] 겨울 방한용품·판촉물 33종 최저가 모음 바로가기
+      <span class="sub">국산 핫팩 50개 · 경량 누빔패딩 · 수면양말 세트</span>
+    </a>
+  </div>
+
+  <p class="disclosure">
+    ※ 이 기사에 포함된 일부 상품 링크는 네이버 쇼핑 커넥트 제휴 링크로, 구매 시 작성자에게 일정액의 수수료가 제공될 수 있습니다.
+  </p>
+</main>
+
+</body>
+</html>

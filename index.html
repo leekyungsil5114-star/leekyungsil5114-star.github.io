@@ -1,253 +1,354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko" data-wide>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>데일리 라이프 경제 · 오늘의 이슈</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>매일경제 부동산 특집 · 생활 특가</title>
 <style>
   :root {
-    --bg: #f8f9fa;
-    --surface: #ffffff;
-    --surface-soft: #f4f5f7;
-    --ink: #191c20;
-    --body: #2d3239;
-    --muted: #6c737d;
-    --accent: #1a4b8c;
-    --link: #0f52ba;
-    --border: #e5e8ec;
+    --bg: #faf9f6;
+    --paper: #ffffff;
+    --ink: #18181b;
+    --muted: #52525b;
+    --line: #e4e4e7;
+    --accent: #b91c1c;
+    --navy: #0f172a;
+    --soft: #fef2f2;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111317;
-      --surface: #181b20;
-      --surface-soft: #21252c;
-      --ink: #f1f3f5;
-      --body: #d3d7de;
-      --muted: #9aa1ab;
-      --accent: #7aa7e8;
-      --link: #8bb4f2;
-      --border: #2b303a;
-    }
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.75;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.72;
     padding-bottom: calc(36px + env(safe-area-inset-bottom));
   }
-  .masthead {
-    background: var(--surface);
-    border-bottom: 2px solid var(--ink);
-    padding: 12px 16px;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-  .masthead-name {
-    font-family: 'Hahmlet', serif;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
-  .masthead-date {
-    font-size: 12px;
-    color: var(--muted);
-  }
   .wrap {
-    max-width: 680px;
+    max-width: 780px;
     margin: 0 auto;
-    background: var(--surface);
-    padding: 22px 18px 32px;
+    background: var(--paper);
+    min-height: 100vh;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
   }
-  .category {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-  h1.headline {
-    font-family: 'Hahmlet', serif;
-    margin: 0 0 12px;
-    font-size: 22px;
-    line-height: 1.38;
-    font-weight: 700;
-    letter-spacing: -0.4px;
-  }
-  .byline {
-    font-size: 12.5px;
-    color: var(--muted);
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .lead {
-    margin: 0 0 18px;
-    font-size: 15.5px;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--surface-soft);
-    padding: 12px 14px;
-    border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
-    line-height: 1.6;
-  }
-  p.news-p {
-    margin: 0 0 16px;
-    font-size: 16px;
-    color: var(--body);
-    line-height: 1.78;
-    word-break: keep-all;
-  }
-  p.news-p a.inline-link {
-    color: var(--link);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  h2.sub-title {
-    margin: 26px 0 10px;
-    font-size: 17.5px;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -0.2px;
-  }
-  figure.article-fig {
-    margin: 18px 0 20px;
-    padding: 0;
-  }
-  figure.article-fig img {
-    width: 100%;
-    max-height: 360px;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-    border: 1px solid var(--border);
-  }
-  figcaption {
-    margin-top: 8px;
+  .masthead {
+    border-bottom: 2px solid var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     font-size: 13px;
     color: var(--muted);
-    line-height: 1.5;
   }
-  figcaption a {
-    color: var(--link);
+  .masthead strong {
+    color: var(--navy);
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  article {
+    padding: 24px 20px 16px;
+  }
+  .kicker {
+    color: var(--accent);
     font-weight: 700;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 4px;
+    font-size: 13px;
+    margin-bottom: 8px;
   }
-  .related-box {
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1.5px solid var(--border);
+  h1 {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: clamp(22px, 4.5vw, 30px);
+    line-height: 1.35;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
   }
-  .related-head {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .related-item {
-    display: block;
-    text-decoration: none;
-    color: var(--body);
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-  .related-item span.sub {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 400;
+  .byline {
+    font-size: 13px;
     color: var(--muted);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .lead {
+    background: #f4f4f5;
+    border-left: 3px solid var(--navy);
+    padding: 12px 14px;
+    font-size: 14.5px;
+    color: #27272a;
+    margin-bottom: 20px;
+  }
+  p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    word-break: keep-all;
+  }
+  .inline-pick {
+    margin: 22px 0;
+    border: 1px solid #fecaca;
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .inline-pick .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid #fca5a5;
+    border-radius: 999px;
+    padding: 2px 9px;
+    margin-bottom: 8px;
+  }
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .pick-card {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .pick-card img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .pick-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .pick-sub {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
     margin-top: 3px;
   }
-  .disclosure {
-    margin-top: 20px;
-    font-size: 11.5px;
+  .catalog {
+    margin: 26px 20px 0;
+    padding-top: 22px;
+    border-top: 2px solid var(--navy);
+  }
+  .catalog h2 {
+    font-size: 19px;
+    margin: 0 0 6px;
+  }
+  .catalog .desc {
+    font-size: 13.5px;
     color: var(--muted);
-    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .filter-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .prod-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+  .prod-row:hover { background: #f8fafc; }
+  .prod-cat {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+  }
+  .prod-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .prod-price {
+    text-align: right;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--navy);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .buy-btn {
+    display: inline-block;
+    margin-left: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .notice {
+    margin: 20px;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
   }
 </style>
 </head>
 <body>
-
-<header class="masthead">
-  <span class="masthead-name">데일리 경제 · 라이프</span>
-  <span class="masthead-date">2026년 12월 20일 (일)</span>
-</header>
-
-<main class="wrap">
-  <div class="category">경제 · 생활물가</div>
-  <h1 class="headline">영하 6도 한파 속 고환율·고유가 겹쳐… "보일러 대신 '입는 보온템'으로 난방비 줄인다"</h1>
-  <div class="byline">생활경제부 · 입력 2026.12.20 08:30</div>
-
-  <div class="lead">
-    원·달러 환율 1,343원대, 국제유가 배럴당 90달러 선이 이어지는 가운데 영하권 강추위까지 겹치면서 가정과 사무실의 체감 난방비 부담을 낮추는 실속형 방한용품이 주목받고 있다.
+<div class="wrap">
+  <div class="masthead">
+    <strong>매경 · 데일리 라이프 경제</strong>
+    <span>2026.12.20 일요일 · 부동산 특집</span>
   </div>
 
-  <p class="news-p">
-    20일 기상청에 따르면 서울과 수도권 아침 최저기온이 영하 6도까지 떨어지며 매서운 겨울 추위가 이어지고 있다. 간밤 뉴욕 시장에서 브렌트유가 배럴당 90.02달러에 마감하고 원·달러 환율도 1,343.5원 수준을 유지하면서, 올겨울 전기·가스 요금 부담을 체감하는 가구와 직장인이 크게 늘었다.
-  </p>
+  <article>
+    <div class="kicker">부동산 · 생활경제</div>
+    <h1>1~2년간 미친 듯 오르더니…44개월 만에 ‘최대 낙폭’ 서울 집값, 주목할 점은</h1>
+    <div class="byline">원문 출처: 매일경제 안서진 기자 (2026.12.20 09:08) · 생활경제 큐레이션: 경실네가게</div>
 
-  <p class="news-p">
-    실제로 유통업계에서는 집이나 사무실에서 실내 온도를 1~2도 낮추는 대신 간편하게 체온을 유지할 수 있는 보온 소품 판매가 급증하는 추세다. 특히 일반 무릎담요는 움직일 때마다 흘러내리는 불편함이 있었던 반면, 어깨까지 감싸고 단추로 고정하는 <a class="inline-link" href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">똑딱이 극세사 망토담요(5,900원대)</a>는 손을 자유롭게 쓰면서도 따뜻함을 유지할 수 있어 1,600건이 넘는 이용자 후기가 쌓이며 입소문을 타고 있다.
-  </p>
+    <div class="lead">
+      토지거래허가구역 등 강력한 부동산 규제로 서울 일부 선호 지역과 정비사업지 급매물이 늘며 주간 하락폭이 3년 8개월 만에 최대치를 기록했습니다. 다만 서민·중산층 주거지 전반으로 하락세가 번졌다고 보기는 이르다는 분석입니다.
+    </div>
 
-  <figure class="article-fig">
-    <img src="gumdokkaebi.png" alt="어깨와 무릎을 함께 덮는 똑딱이 망토담요">
-    <figcaption>
-      ▲ 어깨에 걸쳐 단추로 고정할 수 있어 사무실·차량·거실에서 활용도가 높은 극세사 망토담요.
-      <br><a href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">▶ 체크 똑딱이 망토담요(5,900원) 상세 정보 보기</a>
-    </figcaption>
-  </figure>
+    <p>20일 한국부동산원 등에 따르면 지난 17일 발표된 주간 아파트 가격 동향에서 서울 아파트 매매가격은 3년 8개월 만에 최대 낙폭을 기록했습니다. 대출 문턱 상향과 토지거래허가구역·투기과열지구 등 다층적 규제가 동시에 작동하면서 매수 심리가 급격히 위축된 결과입니다.</p>
 
-  <h2 class="sub-title">연말 지인 선물·아이들 방한용으로도 1만 원 이하 '가성비' 쏠림</h2>
-  <p class="news-p">
-    고물가 기조 속에 연말 선물 시장 역시 부담 없는 가격대와 실용성을 갖춘 제품이 강세다. 포근한 극세사 소재에 친근한 캐릭터 패턴을 더한 <a class="inline-link" href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">곰토끼 똑딱이 망토 담요(44% 할인가 9,900원)</a>처럼 1만 원 안팎으로 직장 동료나 가족에게 건네기 좋은 제품들이 인기를 끌고 있다.
-  </p>
+    <div class="inline-pick">
+      <span class="tag">🔥 한파·집콕 생활비 절약 특가</span>
+      <div style="font-size:13.5px;color:#3f3f46;margin-bottom:6px;">주거비·난방비 부담이 커지는 겨울, 실내 보온으로 난방비를 줄여주는 실속 방한템</div>
+      <div class="pick-grid">
+        <a class="pick-card" href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">
+          <img src="citylife.png" alt="곰토끼 망토담요" />
+          <div>
+            <div class="pick-title">극세사 곰토끼 똑딱이 망토담요</div>
+            <div class="pick-sub">9,900원 (44% 할인) →</div>
+          </div>
+        </a>
+        <a class="pick-card" href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">
+          <img src="gumdokkaebi.png" alt="체크 망토담요" />
+          <div>
+            <div class="pick-title">똑딱이 망토담요 극세사 체크</div>
+            <div class="pick-sub">5,900원 (29% 할인) →</div>
+          </div>
+        </a>
+      </div>
+    </div>
 
-  <figure class="article-fig">
-    <img src="citylife.png" alt="곰토끼 패턴 극세사 망토담요">
-    <figcaption>
-      ▲ 보온성과 디자인을 함께 갖춰 연말 실속 선물로 주목받는 곰토끼 극세사 망토담요.
-      <br><a href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">▶ 곰토끼 똑딱이 망토 담요(9,900원) 할인가 확인하기</a>
-    </figcaption>
-  </figure>
+    <p>하지만 시장 일각에서는 지표 해석에 신중해야 한다는 목소리가 큽니다. 최근 1~2년간 서울 아파트값이 가파르게 오른 누적 상승폭을 감안해야 하며, 규제 직전 고점과의 단순 비교만으로 시장 전체의 급락이나 침체로 규정하는 것은 통계적 착시를 낳을 수 있다는 지적입니다.</p>
 
-  <h2 class="sub-title">2026년 새해 금융·보험 제도 변화… "연말 내 생활비·보장 재점검 필요"</h2>
-  <p class="news-p">
-    한편 내년 1월부터 보험사 부동산 PF 한도 제한 규제가 시행되고 정년연장·주택연금 개편 논의가 본격화되면서, 전문가들은 연말을 맞아 가정의 고정 지출과 보험 보장을 함께 점검해 볼 시점이라고 강조한다.
-  </p>
-  <p class="news-p">
-    생활 속에서는 <a class="inline-link" href="https://smartstore.naver.com/gyeongsil_gage" target="_blank" rel="noopener">겨울 한파 대비 최저가 생활용품 기획전(핫팩·누빔패딩·수면양말 등 33종)</a>을 통해 불필요한 소비를 줄이고, 보험은 <a class="inline-link" href="tel:010-9407-5114">KGA에셋 채움지사 이경실 지사장(010-9407-5114)</a>의 34개 보험사 통합 비교 상담으로 중복 보험료를 덜어내는 것이 새해 가계부를 지키는 현실적인 방법으로 꼽힌다.
-  </p>
+    <p>실제 서울 전역으로 넓혀보면 여전히 보합이나 강세를 유지하는 자치구와 단지가 대부분입니다. 이은형 대한건설정책연구원 연구위원은 “주간 낙폭 확대는 규제의 직격탄을 맞은 주요 지역과 정비사업지 급매물이 반영된 결과”라며 “단기 지수보다 연간 변동률로 흐름을 판단하는 것이 적절하다”고 진단했습니다.</p>
 
-  <div class="related-box">
-    <div class="related-head">함께 확인하면 좋은 정보</div>
-    <a class="related-item" href="https://naver.me/xG03XfBG" target="_blank" rel="noopener">
-      [생활특가] 리뷰 1,687건 똑딱이 극세사 망토담요 5,900원
-      <span class="sub">사무실·차량·거실용 · 80×135cm 넉넉한 사이즈</span>
-    </a>
-    <a class="related-item" href="https://naver.me/FSvZNxsc" target="_blank" rel="noopener">
-      [연말선물] 극세사 곰토끼 망토담요 44% 할인 9,900원
-      <span class="sub">보들보들 극세사 · 아이·여성 선물 추천</span>
-    </a>
-    <a class="related-item" href="https://smartstore.naver.com/gyeongsil_gage" target="_blank" rel="noopener">
-      [기획전] 겨울 방한용품·판촉물 33종 최저가 모음 바로가기
-      <span class="sub">국산 핫팩 50개 · 경량 누빔패딩 · 수면양말 세트</span>
-    </a>
+    <div class="inline-pick">
+      <span class="tag">✨ 겨울 피부·연말 홈케어 BEST</span>
+      <div class="pick-grid">
+        <a class="pick-card" href="https://naver.me/FoXKg8zN" target="_blank" rel="noopener">
+          <div>
+            <div class="pick-title">잇퓨 율무 순율 크림 50ml × 3개 세트</div>
+            <div class="pick-sub">54,000원 (48% 할인 · 무료배송) →</div>
+          </div>
+        </a>
+        <a class="pick-card" href="https://smartstore.naver.com/gyeongsilstores" target="_blank" rel="noopener">
+          <div>
+            <div class="pick-title">경실네가게 겨울 보온·연말 특가전</div>
+            <div class="pick-sub">스토어 전체 구경하기 →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <section class="catalog">
+    <h2>🛒 경실네가게 전체 상품 모아보기 (35종)</h2>
+    <div class="desc">기사와 함께 보는 오늘의 생활·겨울·선물 특가입니다. 원하시는 상품을 누르면 네이버 스마트스토어 구매 화면으로 바로 열립니다.</div>
+    <div class="filter-bar" id="filters">
+      <button class="filter-btn active" data-cat="ALL">전체 (35)</button>
+      <button class="filter-btn" data-cat="패션">패션·방한</button>
+      <button class="filter-btn" data-cat="생활">생활·주방</button>
+      <button class="filter-btn" data-cat="가구">인테리어·장식</button>
+      <button class="filter-btn" data-cat="식품">간식·선물</button>
+    </div>
+    <div id="prod-list">
+      <a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13964555258" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션/방한</span><div class="prod-name">극세사 똑딱이 망토담요 1+1 세트</div></div><div class="prod-price">10,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13964548200" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션/방한</span><div class="prod-name">극세사 똑딱이 망토담요 (경실네가게)</div></div><div class="prod-price">7,300원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13959669827" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">가구/인테리어</span><div class="prod-name">크리스마스 원형 리스 현관문 벽걸이 장식 눈꽃베리 골드리본</div></div><div class="prod-price">8,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13959652783" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">가구/인테리어</span><div class="prod-name">골드 트리볼 9P 크리스마스 오너먼트 트리장식 볼 세트</div></div><div class="prod-price">16,200원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13959645382" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">가구/인테리어</span><div class="prod-name">실버 트리볼 12P 크리스마스 오너먼트 트리장식 볼 세트</div></div><div class="prod-price">16,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958941551" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">소망 5P 종합선물세트 카놀라유2+런천미트3</div></div><div class="prod-price">16,300원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958929228" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">극세사 양면 주방행주 5p 박스포장+쇼핑백 2세트</div></div><div class="prod-price">11,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958586563" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">가구/인테리어</span><div class="prod-name">개업·거래처 선물 액막이 명태 인테리어 소품</div></div><div class="prod-price">11,200원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958580668" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">무스베어 귀여운 휴대용 여행티슈 20개입</div></div><div class="prod-price">16,300원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958563638" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">식품</span><div class="prod-name">국산 대용량 오란다 750g 바삭한 옛날과자</div></div><div class="prod-price">8,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958555791" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">식품</span><div class="prod-name">국산 옥수수과자 이브콘 500g 대용량 옛날과자</div></div><div class="prod-price">8,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958543585" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션잡화</span><div class="prod-name">캔버스 미니 토트 파우치 4개 세트</div></div><div class="prod-price">7,200원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958534457" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">대용량 접이식 롤링 쇼핑카트 60L</div></div><div class="prod-price">17,300원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958501300" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션잡화</span><div class="prod-name">카라비너 이중창살 우산 1개</div></div><div class="prod-price">6,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958490735" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션잡화</span><div class="prod-name">소프트 니트 털 덧신 수면슬리퍼 1+1</div></div><div class="prod-price">7,800원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958482050" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션의류</span><div class="prod-name">따뜻한 양털 보온조끼 1+1 2벌 세트</div></div><div class="prod-price">11,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958473016" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션의류</span><div class="prod-name">앙쥬 투톤 모달 여성 팬티 4장 세트</div></div><div class="prod-price">7,300원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958451805" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션잡화</span><div class="prod-name">기모 안감 요술덧신 수면양말 5켤레 세트</div></div><div class="prod-price">8,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958445918" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">스포츠/레저</span><div class="prod-name">국산 따뜻 발열 양말 4켤레 세트 겨울 방한 등산양말</div></div><div class="prod-price">10,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958435021" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">스포츠/레저</span><div class="prod-name">KC인증 USB 충전식 전기 손난로 보조배터리 겸용</div></div><div class="prod-price">15,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958423571" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">스포츠/레저</span><div class="prod-name">국산 대용량 160g 핫팩 50개 1박스 겨울 방한용품</div></div><div class="prod-price">32,800원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958398032" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">크리스마스 산타 루돌프 선물 가방 주머니 모음</div></div><div class="prod-price">10,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958389222" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션잡화</span><div class="prod-name">크리스마스 수면양말 10켤레 세트 성탄절 융털양말</div></div><div class="prod-price">8,800원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958380378" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션의류</span><div class="prod-name">이너리티 웜스킨 기모 보온 발열 내의 내복 상하세트</div></div><div class="prod-price">11,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958366954" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션의류</span><div class="prod-name">피노 꽈배기 극세사 수면잠옷 상하세트 홈웨어 1+1 2벌 세트</div></div><div class="prod-price">26,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958360922" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션의류</span><div class="prod-name">밍크 극세사 기모 수면잠옷 파자마 상하세트 1+1 2벌 세트</div></div><div class="prod-price">21,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958352340" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">싱크대 음식물 거름망 스텐304 코너 바스켓 채반</div></div><div class="prod-price">11,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958345492" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">스텐 2단 찜냄비 28cm 인덕션겸용 양수냄비 전골냄비 스텐찜통</div></div><div class="prod-price">12,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958334239" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">디지털/가전</span><div class="prod-name">타올라600 상하각도조절 세라믹 미니 전기히터 사무실 발난로</div></div><div class="prod-price">27,400원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958317225" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">2027년 탁상 캘린더 작가의 풍경 작품집 중형 선물 탁상 달력</div></div><div class="prod-price">8,500원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958314178" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">2027 고급 다이어리 볼펜 쇼핑백 선물세트 새해 연말 선물</div></div><div class="prod-price">8,400원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958308940" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">2027년 모닝글로리 탁상달력 위클리 삼각대 플래너 주간계획표</div></div><div class="prod-price">7,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958302131" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">토끼털 보온 물주머니 2개 세트 대용량 겨울 온수 찜질팩 유단포</div></div><div class="prod-price">11,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958296235" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">생활/건강</span><div class="prod-name">차량용 LED 터치 냉온 컵홀더 보온 보냉 스마트 거치대</div></div><div class="prod-price">26,900원<span class="buy-btn">보기</span></div></a>
+<a class="prod-row" href="https://smartstore.naver.com/gyeongsilstores/products/13958286602" target="_blank" rel="noopener"><div class="prod-meta"><span class="prod-cat">패션의류</span><div class="prod-name">여성 경량 누빔 패딩 점퍼 가벼운 데일리 누빔잠바 겨울 아우터</div></div><div class="prod-price">29,900원<span class="buy-btn">보기</span></div></a>
+    </div>
+  </section>
+
+  <div class="notice">
+    * 일부 제휴 링크(망토담요 2종, 잇퓨 율무 크림)는 네이버 쇼핑 커넥트 활동의 일환으로, 구매 발생 시 일정 수수료를 제공받습니다.<br>
+    * 원문 기사: <a href="https://www.mk.co.kr/news/realestate/12238488" target="_blank" rel="noopener">매일경제 2026.12.20 보도 보기</a>
   </div>
+</div>
 
-  <p class="disclosure">
-    ※ 이 기사에 포함된 일부 상품 링크는 네이버 쇼핑 커넥트 제휴 링크로, 구매 시 작성자에게 일정액의 수수료가 제공될 수 있습니다.
-  </p>
-</main>
-
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('.prod-row');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      rows.forEach(r => {
+        const c = r.querySelector('.prod-cat').textContent;
+        r.style.display = (cat === 'ALL' || c.includes(cat)) ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
 </body>
 </html>

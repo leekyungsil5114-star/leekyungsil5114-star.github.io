@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>보험업계 뉴스 · 경실네가게</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-soft: #f6f8fb;
+    --ink: #171a20;
+    --muted: #606774;
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --store: #03c75a;
+    --store-dark: #029e47;
+    --store-soft: #e9fbf0;
+    --hot: #e11d48;
+    --hot-soft: #fff1f4;
+    --border: #e4e8ef;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1116;
+      --surface: #181b22;
+      --surface-soft: #222631;
+      --ink: #f1f3f7;
+      --muted: #9fa7b5;
+      --accent: #6da1ff;
+      --accent-soft: #1b2842;
+      --store: #03c75a;
+      --store-dark: #10d86a;
+      --store-soft: #122d1e;
+      --hot: #fb7185;
+      --hot-soft: #361922;
+      --border: #2a2f3b;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--store);
+    color: #fff;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .top-strip span.go {
+    background: rgba(0,0,0,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .article-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+  }
+  .press-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .press-badge {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+  }
+  .para {
+    margin: 0 0 16px;
+    font-size: 15px;
+  }
+  .inline-ad {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--store-soft);
+    border: 1.5px solid var(--store);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 16px 0;
+  }
+  .inline-ad-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .ad-pill {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--store);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ad-cta-txt {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--store-dark);
+  }
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .prod-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px;
+    min-height: 76px;
+  }
+  .prod-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--hot);
+    background: var(--hot-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  .prod-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .prod-go {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--store-dark);
+  }
+  .recruit-ad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 16px 0;
+  }
+  .recruit-ad strong {
+    display: block;
+    font-size: 14.5px;
+    margin-bottom: 2px;
+  }
+  .recruit-ad span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .recruit-btn {
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .origin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 8px;
+  }
+  .also-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .also-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .also-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .also-link:first-of-type { border-top: none; padding-top: 4px; }
+  .also-link span.arrow {
+    color: var(--store-dark);
+    font-weight: 800;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .floating-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 50;
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+  }
+  .floating-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+  }
+  .f-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .f-store {
+    flex: 1.5;
+    background: var(--store);
+    color: #fff;
+  }
+  .f-call {
+    background: var(--accent);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<a class="top-strip" href="https://smartstore.naver.com/gyeongsil_gage">
+  <span>🛒 [단독특가] 경실네가게 겨울·생활용품 최저가전</span>
+  <span class="go">구경가기 &gt;</span>
+</a>
+
+<div class="wrap">
+  <article class="article-box">
+    <div class="press-row">
+      <span class="press-badge">보험저널 요약 · 채움지사 브리핑</span>
+      <span>2026.12.18</span>
+    </div>
+    <h1>'빅3' 옛말 되나… 신한라이프에마저 추월당한 교보생명, 짙어지는 신계약·영업 위기감</h1>
+    <p class="lead">4~5년 새 삼성·한화와 설계사 2만 명 차… 보유 CSM 1조·누적 보험손익도 신한라이프에 뒤처져</p>
+
+    <p class="para">최근 4~5년간 대형 생명보험사의 실적을 가른 결정적 차이는 결국 <b>현장 설계사 조직 규모</b>였습니다. 삼성생명(3만 5천 명대)과 한화생명(3만 6천 명대)이 영업 조직을 꾸준히 키운 사이, 교보생명은 1만 5천 명대 박스권에 머물며 격차가 2만 명 이상 벌어졌습니다.</p>
+
+    <div class="inline-ad">
+      <div class="inline-ad-head">
+        <span class="ad-pill">경실네가게 추천 특가</span>
+        <span class="ad-cta-txt">전체 33종 보러가기 &gt;</span>
+      </div>
+      <div class="prod-grid">
+        <a class="prod-card" href="https://smartstore.naver.com/gyeongsil_gage/products/13958286602">
+          <span class="prod-tag">인기 1위</span>
+          <div class="prod-name">여성 경량 누빔 패딩 점퍼</div>
+          <div class="prod-go">최저가 보기 &gt;</div>
+        </a>
+        <a class="prod-card" href="https://smartstore.naver.com/gyeongsil_gage/products/13958423571">
+          <span class="prod-tag">겨울필수</span>
+          <div class="prod-name">국산 대용량 160g 핫팩 50개</div>
+          <div class="prod-go">특가 확인 &gt;</div>
+        </a>
+      </div>
+    </div>
+
+    <p class="para">영업 조직의 차이는 곧바로 수익성 역전으로 이어졌습니다. 올해 9월 말 기준 교보생명의 보유계약마진(CSM)은 7조 587억 원으로 신한라이프(8조 423억 원)에 약 1조 원 뒤처졌고, 3분기 누적 보험손익 역시 신한라이프에 추월당했습니다. 유지율 관리만으로는 한계가 있어 결국 현장 영업 체력 회복이 핵심 과제로 꼽힙니다.</p>
+
+    <a class="recruit-ad" href="tel:01094075114">
+      <div>
+        <strong>💼 결국 사람이 답입니다 · KGA에셋 채움지사</strong>
+        <span>이경실 지사장 1:1 보장분석 상담 &amp; 설계사 파트너 모집</span>
+      </div>
+      <span class="recruit-btn">전화 문의</span>
+    </a>
+
+    <a class="origin-btn" href="https://www.insjournal.co.kr/news/articleView.html?idxno=34557">🔗 보험저널 기사 원문 전체 보기</a>
+  </article>
+
+  <section class="also-box">
+    <h2 class="also-title">🔥 지금 많이 클릭하는 경실네가게 특가</h2>
+    <a class="also-link" href="https://smartstore.naver.com/gyeongsil_gage/products/13958534457">
+      <span>🛒 대용량 접이식 롤링 쇼핑카트 60L 특가</span>
+      <span class="arrow">보러가기 &gt;</span>
+    </a>
+    <a class="also-link" href="https://smartstore.naver.com/gyeongsil_gage/products/13958389222">
+      <span>🧦 크리스마스 수면양말 10켤레 세트</span>
+      <span class="arrow">보러가기 &gt;</span>
+    </a>
+    <a class="also-link" href="https://smartstore.naver.com/gyeongsil_gage">
+      <span>🎁 경실네가게 스마트스토어 전체 33종 구경하기</span>
+      <span class="arrow">전체보기 &gt;</span>
+    </a>
+  </section>
+</div>
+
+<div class="floating-bar">
+  <div class="floating-inner">
+    <a class="f-btn f-store" href="https://smartstore.naver.com/gyeongsil_gage">🛒 경실네가게 특가 바로가기</a>
+    <a class="f-btn f-call" href="tel:01094075114">📞 지사장 문의</a>
+  </div>
+</div>
+
+</body>
+</html>

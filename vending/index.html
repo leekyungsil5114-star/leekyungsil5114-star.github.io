@@ -160,7 +160,7 @@ h1, h2, p, ul { margin: 0; }
   font-family: "Do Hyeon", "Jua", "Pretendard", sans-serif; font-weight: 400;
   font-size: clamp(21px, 5.7vw, 31px); line-height: 1.12; letter-spacing: -.01em;
   color: #fff8e6;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(255, 214, 120, .16);
+  text-shadow: .5px 0 0 #fff8e6, -.5px 0 0 #fff8e6, 0 2px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(255, 214, 120, .16);
   word-break: keep-all;
 }
 .sign-sub { margin-top: 4px; font-size: 12px; font-weight: 600; color: #cfe6dd; letter-spacing: .01em; }
@@ -505,11 +505,11 @@ h1, h2, p, ul { margin: 0; }
   }
   .sheet.open { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
-.sheet-top { position: relative; flex: none; padding: 10px 16px 4px; display: flex; justify-content: center; }
+.sheet-top { position: relative; flex: none; min-height: 56px; padding: 8px 16px 6px; display: flex; justify-content: center; align-items: center; z-index: 5; }
 .sheet-grip { width: 44px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .28); }
 @media (min-width: 760px) { .sheet-grip { display: none; } }
 .sheet-close {
-  position: absolute; right: 10px; top: 8px; width: 44px; height: 44px; border-radius: 50%;
+  position: absolute; right: 10px; top: 8px; z-index: 6; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid rgba(231, 194, 107, .45); background: rgba(2, 16, 13, .55); color: #f2e6c6;
   font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center;
   touch-action: manipulation;
@@ -602,11 +602,12 @@ h1, h2, p, ul { margin: 0; }
 }
 .cta-ghost { color: #f2fbff; background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(231, 194, 107, .55); }
 .cta-call {
+  flex-wrap: wrap; row-gap: 2px;
   color: #04231b;
   background: linear-gradient(180deg, #3fd1a8, #139072);
   box-shadow: 0 4px 0 #0b5d49, 0 8px 16px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .55);
 }
-.cta-call span { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 700; opacity: .85; }
+.cta-call span { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 700; opacity: .85; white-space: nowrap; }
 .cta-link { min-height: 48px; font-size: 14px; font-weight: 700; color: #d9efe7; background: transparent; border: 1.5px solid rgba(255, 255, 255, .28); }
 .cta-link:active { background: rgba(255, 255, 255, .08); }
 .app-only { display: block; }

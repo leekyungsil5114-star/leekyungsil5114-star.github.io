@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a3a33">
+<title>채움지사 리크루팅 자판기</title>
+<script>
+  /* 같은 파일이 피클 미니앱과 GitHub Pages 독립 웹 양쪽에서 열린다.
+     독립 웹(https://leekyungsil5114-star.github.io/vending/)에서는 prompt: 대신 문자·복사 CTA를 보여준다. */
+  (function () {
+    var h = location.hostname || '';
+    var web = /(^|\.)github\.io$/i.test(h) || location.protocol === 'file:' || /[?&]web=1/.test(location.search);
+    if (web) document.documentElement.classList.add('is-web');
+  })();
+</script>
+<style>
+/* =========================================================================
+   LOOK — own-look
+   Could have been:
+     (1) a chrome diner jukebox in cherry-red neon,
+     (2) a subway-platform snack machine in off-white steel and orange,
+     (3) THIS: a bottle-green enamel vending machine at night, with
+         champagne-brass trim, a warm backlit cream display window, a mint
+         dot-matrix LED board and a brass nameplate.
+   The page IS the machine on phones (cabinet edge to edge, scrolling down
+   its front); on wide screens the same cabinet stands centred on a dusky
+   green pavement with a pool of lamp light around it.
+   Everything sits on the cabinet: signboard, LED board, lit glass window
+   with six backlit "packs", coin/keypad control column, PICK UP tray,
+   brass nameplate, engraved legal plate.
+   ========================================================================= */
+:root {
+  color-scheme: light dark;
+  --page-1: #e4eee8;
+  --page-2: #c6dad1;
+  --cab-1: #1b6658;
+  --cab-2: #0c4138;
+  --cab-3: #05231e;
+  --brass: #e7c26b;
+  --brass-hi: #f9e3ae;
+  --brass-lo: #a97f2c;
+  --cream: #fff8e6;
+  --tile-hi: #fffaef;
+  --tile: #f8eed8;
+  --tile-lo: #eddcb8;
+  --ink: #14231e;
+  --ink-soft: #33514a;
+  --mint: #8cffd4;
+  --amber: #ffd166;
+  --led-bg: #03100c;
+  --focus: #ffe08a;
+  --shell-shadow: 0 34px 70px -20px rgba(1, 14, 11, .75), 0 10px 22px rgba(1, 14, 11, .45);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-1: #081411;
+    --page-2: #030a08;
+    --cab-1: #1c6d5d;
+    --cab-2: #0b3d35;
+    --cab-3: #041c17;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+html { background: var(--page-1); }
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color: #eef7f2;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 420px at 50% -80px, rgba(255, 214, 120, .14), rgba(255, 214, 120, 0) 70%),
+    radial-gradient(1200px 600px at 50% 110%, rgba(134, 255, 210, .12), rgba(134, 255, 210, 0) 65%),
+    linear-gradient(180deg, var(--page-1), var(--page-2));
+  background-attachment: fixed;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button { font-family: inherit; }
+h1, h2, p, ul { margin: 0; }
+
+/* ---------- top LED ticker ---------- */
+.ticker {
+  position: sticky; top: 0; z-index: 50;
+  height: 36px; overflow: hidden;
+  display: flex; align-items: center;
+  background: var(--led-bg);
+  border-bottom: 1px solid rgba(134, 255, 210, .22);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .4);
+}
+.ticker-track {
+  display: flex; width: max-content; flex: none; align-items: center;
+  animation: marquee 46s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-group { display: flex; align-items: center; flex: none; }
+.ticker-item {
+  font-family: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+  color: var(--mint); text-shadow: 0 0 8px rgba(140, 255, 212, .55);
+  white-space: nowrap; padding: 0 12px;
+}
+.ticker-item b { color: var(--amber); font-weight: 800; text-shadow: 0 0 8px rgba(255, 209, 102, .55); }
+.ticker-sep { color: #2f6b5c; font-size: 10px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- stage + cabinet ---------- */
+.stage { display: flex; justify-content: center; padding: 12px 10px calc(26px + env(safe-area-inset-bottom)); }
+.machine {
+  position: relative; width: min(100%, 900px);
+  border-radius: 32px; padding: 14px 13px 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .022) 0 1px, rgba(255, 255, 255, 0) 1px 7px),
+    linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 16%),
+    linear-gradient(165deg, var(--cab-1) 0%, var(--cab-2) 42%, var(--cab-3) 100%);
+  border: 1px solid rgba(231, 194, 107, .42);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .30),
+    inset 0 -12px 28px rgba(0, 0, 0, .55),
+    inset 10px 0 22px rgba(0, 0, 0, .22),
+    inset -10px 0 22px rgba(0, 0, 0, .30),
+    var(--shell-shadow);
+  transition: box-shadow .35s ease;
+}
+.machine::before {
+  content: ""; position: absolute; inset: 6px; border-radius: 26px;
+  border: 1px solid rgba(231, 194, 107, .26); pointer-events: none; z-index: 3;
+}
+.machine.vending {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .30),
+    inset 0 -12px 28px rgba(0, 0, 0, .55),
+    inset 10px 0 22px rgba(0, 0, 0, .22),
+    inset -10px 0 22px rgba(0, 0, 0, .30),
+    0 0 0 3px rgba(134, 255, 210, .32),
+    0 0 64px rgba(134, 255, 210, .22),
+    var(--shell-shadow);
+}
+@media (min-width: 760px) {
+  .stage { padding: 26px 24px calc(40px + env(safe-area-inset-bottom)); }
+  .machine { padding: 20px 20px 22px; border-radius: 38px; }
+  .machine::before { inset: 9px; border-radius: 29px; }
+}
+
+/* ---------- signboard ---------- */
+.sign { display: flex; align-items: center; gap: 11px; padding: 6px 4px 12px; position: relative; z-index: 4; }
+.seal {
+  flex: none; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: "Barlow Condensed", "Do Hyeon", sans-serif; font-size: 16px; font-weight: 800; letter-spacing: .03em;
+  color: #0b322a;
+  background: radial-gradient(circle at 35% 30%, #ffe9ae, #e7c26b 55%, #a97f2c);
+  border: 1px solid #7d5c1c;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .75), inset 0 -3px 5px rgba(80, 55, 10, .5), 0 4px 10px rgba(0, 0, 0, .45);
+}
+.sign-text { flex: 1; min-width: 0; }
+.sign h1 {
+  font-family: "Do Hyeon", "Jua", "Pretendard", sans-serif; font-weight: 400;
+  font-size: clamp(21px, 5.7vw, 31px); line-height: 1.12; letter-spacing: -.01em;
+  color: #fff8e6;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 0 18px rgba(255, 214, 120, .16);
+  word-break: keep-all;
+}
+.sign-sub { margin-top: 4px; font-size: 12px; font-weight: 600; color: #cfe6dd; letter-spacing: .01em; }
+.icon-btn {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(231, 194, 107, .5);
+  background: rgba(2, 16, 13, .5); color: #f2e6c6; font-size: 18px; line-height: 1;
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+  touch-action: manipulation;
+}
+.icon-btn[aria-pressed="false"] { opacity: .55; }
+.icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- LED status board ---------- */
+.led-board {
+  position: relative; z-index: 4;
+  border-radius: 14px; padding: 10px 12px 9px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, rgba(255, 255, 255, 0) 1px 3px),
+    linear-gradient(180deg, #061511, #030c09);
+  border: 1px solid rgba(134, 255, 210, .26);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .1), 0 3px 8px rgba(0, 0, 0, .35);
+  overflow: hidden;
+}
+.led-row { display: flex; align-items: flex-end; gap: 14px; }
+.led-item { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.led-item.led-time { margin-left: auto; }
+.led-k {
+  font-family: "Barlow Condensed", "JetBrains Mono", sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .18em; color: #7fb3a4; white-space: nowrap;
+}
+.led-v {
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 17px; font-weight: 800;
+  color: var(--mint); text-shadow: 0 0 10px rgba(140, 255, 212, .55); letter-spacing: .02em;
+}
+.led-v.amber { color: var(--amber); text-shadow: 0 0 10px rgba(255, 209, 102, .55); }
+.led-v.dim { color: #7fb3a4; text-shadow: none; font-weight: 700; }
+.led-name {
+  margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #d9fff0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: "JetBrains Mono", "Pretendard", monospace; letter-spacing: -.01em;
+}
+.led-msg {
+  margin-top: 4px; padding-top: 5px; border-top: 1px dashed rgba(134, 255, 210, .18);
+  font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 11px; font-weight: 600;
+  color: #8ecdb9; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---------- body: window + controls ---------- */
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 11px; position: relative; z-index: 4; }
+.body > * { min-width: 0; }
+@media (min-width: 760px) { .body { grid-template-columns: minmax(0, 1fr) 218px; gap: 14px; } }
+
+/* glass window */
+.window {
+  position: relative; overflow: hidden;
+  border-radius: 22px; padding: 12px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 235, 180, .30), rgba(255, 235, 180, 0) 55%),
+    linear-gradient(180deg, #0a2a24, #061a16 70%);
+  border: 2px solid rgba(231, 194, 107, .55);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), inset 0 18px 30px rgba(0, 0, 0, .5), inset 0 -6px 18px rgba(255, 215, 130, .08), 0 4px 14px rgba(0, 0, 0, .35);
+  transition: box-shadow .35s ease;
+}
+.window::before {
+  content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 12px; z-index: 3;
+  background: linear-gradient(180deg, rgba(255, 238, 190, .95), rgba(255, 238, 190, 0));
+  filter: blur(2px); border-radius: 0 0 12px 12px; opacity: .85; pointer-events: none;
+  transition: opacity .3s ease, height .3s ease, background .3s ease;
+}
+.window::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .15) 0%, rgba(255, 255, 255, .04) 22%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, .06) 100%);
+}
+.machine.vending .window {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), inset 0 18px 30px rgba(0, 0, 0, .5), 0 0 36px rgba(134, 255, 210, .4), 0 4px 14px rgba(0, 0, 0, .35);
+}
+.machine.vending .window::before {
+  opacity: 1; height: 18px; filter: blur(1px);
+  background: linear-gradient(180deg, rgba(190, 255, 230, .98), rgba(190, 255, 230, 0));
+}
+.window-head { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 2px 2px 10px; }
+.win-k { font-family: "Barlow Condensed", "JetBrains Mono", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #f3dca4; }
+.win-s { font-size: 11px; color: #bfe0d4; line-height: 1.3; }
+
+/* slots */
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; position: relative; z-index: 2; }
+@media (min-width: 760px) { .slots { gap: 12px; } }
+.slot {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 126px; padding: 10px 10px 9px;
+  border: 0; border-radius: 15px; cursor: pointer; text-align: left;
+  color: var(--ink); font-family: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 34%),
+    linear-gradient(180deg, var(--tile-hi) 0%, var(--tile) 55%, var(--tile-lo) 100%);
+  box-shadow: 0 5px 0 #a9843f, 0 10px 16px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(120, 85, 20, .18);
+  transition: transform .13s ease, box-shadow .2s ease, filter .2s ease;
+  touch-action: manipulation;
+}
+.slot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 60%);
+  opacity: .55;
+}
+.slot:active { transform: translateY(4px); box-shadow: 0 1px 0 #a9843f, 0 3px 6px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.slot:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.slot-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; }
+.slot-no {
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  color: #fff; padding: 3px 7px; border-radius: 999px;
+  background: linear-gradient(180deg, #1a7563, #0c4b3f);
+  border: 1px solid rgba(231, 194, 107, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.slot-led { width: 9px; height: 9px; border-radius: 50%; background: #c7b58f; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35); transition: background .2s, box-shadow .2s; }
+.slot.lit .slot-led { background: #27e3a8; box-shadow: 0 0 10px #27e3a8, inset 0 0 2px #fff; }
+.slot-mid { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.slot-title {
+  font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 15.5px; line-height: 1.26;
+  letter-spacing: -.01em; color: #122621; word-break: keep-all;
+}
+@media (min-width: 760px) { .slot-title { font-size: 17px; } }
+.slot-sub { font-size: 11.5px; line-height: 1.35; color: var(--ink-soft); font-weight: 600; word-break: keep-all; }
+.slot-push {
+  position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .1em;
+  color: #d9ffe9; padding: 5px 8px; border-radius: 8px;
+  background: linear-gradient(180deg, #0d3a32, #082a24);
+  border: 1px solid rgba(134, 255, 210, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 0 rgba(0, 0, 0, .4);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.slot.lit {
+  filter: brightness(1.06); transform: translateY(1px);
+  box-shadow: 0 0 0 3px var(--mint), 0 0 28px rgba(134, 255, 210, .65), 0 6px 16px rgba(0, 0, 0, .45), inset 0 1px 0 #fff;
+}
+.slot.lit .slot-push { background: linear-gradient(180deg, #1a8f73, #0f6a56); color: #fff; border-color: #aef7df; }
+
+/* controls column */
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.controls > * { min-width: 0; }
+@media (min-width: 760px) { .controls { grid-template-columns: minmax(0, 1fr); gap: 11px; } }
+.mech {
+  border-radius: 16px; padding: 10px 11px 11px;
+  display: flex; flex-direction: column; gap: 8px;
+  background: linear-gradient(180deg, #1d6b5c, #0d4a3e 55%, #083a31);
+  border: 1px solid rgba(231, 194, 107, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -6px 12px rgba(0, 0, 0, .35), 0 6px 12px rgba(0, 0, 0, .32);
+}
+.mech-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mech-k { font-family: "Barlow Condensed", "JetBrains Mono", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #e8d6a2; white-space: nowrap; }
+.mech-s { font-size: 11px; line-height: 1.3; color: #c9e4d9; }
+.spark { color: var(--mint); font-size: 14px; text-shadow: 0 0 8px rgba(140, 255, 212, .7); }
+.coin-slot {
+  flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  background: linear-gradient(180deg, #2a1d05, #0b0702);
+  border: 1px solid rgba(231, 194, 107, .55);
+  box-shadow: inset 0 2px 5px #000;
+}
+.coin-slot::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: linear-gradient(180deg, #ffe9a8, #b3852c); box-shadow: 0 0 8px rgba(255, 214, 120, .65); }
+.coin-slot.flash { animation: slotFlash .55s ease; }
+@keyframes slotFlash {
+  0% { box-shadow: inset 0 2px 5px #000, 0 0 0 0 rgba(255, 214, 120, .9); }
+  100% { box-shadow: inset 0 2px 5px #000, 0 0 0 14px rgba(255, 214, 120, 0); }
+}
+.mech-btn {
+  min-height: 46px; border: 0; border-radius: 11px; cursor: pointer;
+  font-size: 14px; font-weight: 800; line-height: 1.25; color: #231705; word-break: keep-all;
+  background: linear-gradient(180deg, #f2c66d, #c79a3e);
+  box-shadow: 0 4px 0 #8a6420, 0 8px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .65);
+  transition: transform .1s ease, box-shadow .1s ease;
+  touch-action: manipulation;
+  padding: 8px 6px;
+}
+.mech-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a6420, 0 3px 6px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.mech-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.mech-btn.alt {
+  background: linear-gradient(180deg, #9ff5d8, #3fc39b); color: #062a21;
+  box-shadow: 0 4px 0 #1b7c63, 0 8px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+.mech-btn.alt:active { box-shadow: 0 1px 0 #1b7c63, 0 3px 6px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.keypad-mech { grid-column: 1 / -1; }
+@media (min-width: 760px) { .keypad-mech { grid-column: auto; } }
+.keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.key {
+  min-height: 46px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(231, 194, 107, .55);
+  background: linear-gradient(180deg, #0c332c, #071f1b);
+  color: #c9ffe9; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 0 #04120f, 0 5px 8px rgba(0, 0, 0, .35);
+  transition: transform .1s ease, background .15s ease, color .15s ease;
+  touch-action: manipulation;
+}
+.key:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 0 #04120f; }
+.key:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.key.lit { background: linear-gradient(180deg, #28b491, #0f6a56); color: #fff; border-color: #aef7df; }
+
+/* ---------- PICK UP chute ---------- */
+.chute {
+  position: relative; z-index: 4;
+  margin-top: 11px; border-radius: 18px; padding: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+  background: linear-gradient(180deg, #06241f, #041612);
+  border: 1.5px solid rgba(231, 194, 107, .45);
+  box-shadow: inset 0 8px 20px rgba(0, 0, 0, .65), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 6px 12px rgba(0, 0, 0, .3);
+}
+@media (min-width: 760px) {
+  .chute { grid-template-columns: minmax(0, 1fr) 270px; align-items: center; padding: 14px 16px; gap: 16px; }
+}
+.chute-copy { display: flex; flex-direction: column; gap: 5px; padding: 2px 4px; min-width: 0; }
+.chute-k { font-family: "Barlow Condensed", "JetBrains Mono", sans-serif; font-size: 18px; font-weight: 700; letter-spacing: .2em; color: #f3dca4; text-shadow: 0 0 12px rgba(243, 220, 164, .35); }
+.chute-s { font-size: 12.5px; line-height: 1.4; color: #c4e3d8; word-break: keep-all; }
+.tray {
+  position: relative; overflow: hidden; width: 100%; min-height: 140px;
+  border: 1px solid rgba(231, 194, 107, .35); border-radius: 14px; cursor: pointer; padding: 0;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 110%, rgba(255, 214, 120, .22), rgba(255, 214, 120, 0) 58%),
+    linear-gradient(180deg, #02100d, #051b17);
+  box-shadow: inset 0 10px 22px rgba(0, 0, 0, .85), inset 0 -2px 6px rgba(0, 0, 0, .5);
+  touch-action: manipulation;
+}
+.tray:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.flap {
+  position: absolute; top: 0; left: 0; right: 0; height: 34px; z-index: 2;
+  display: grid; place-items: center;
+  font-family: "Barlow Condensed", "JetBrains Mono", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .28em; color: #eaf8f2;
+  background: linear-gradient(180deg, rgba(134, 255, 210, .28), rgba(134, 255, 210, .06));
+  border-bottom: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+  transform-origin: top center;
+  transition: transform .38s cubic-bezier(.3, .7, .2, 1), opacity .3s;
+  pointer-events: none;
+}
+.tray.open .flap { transform: rotateX(82deg); opacity: .22; }
+.tray-hint { position: relative; z-index: 1; padding-top: 22px; font-size: 12px; color: #9cc2b5; transition: opacity .25s; }
+.tray.has-capsule .tray-hint { opacity: 0; }
+.tray-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(90% 70% at 50% 100%, rgba(255, 214, 120, .3), transparent 70%); opacity: 0; transition: opacity .4s; }
+.tray.open .tray-glow { opacity: 1; }
+.capsule {
+  position: absolute; z-index: 1; left: 50%; bottom: 8px; width: 84px; height: 84px; margin-left: -42px;
+  border-radius: 50%; opacity: 0; transform: translateY(-110px) scale(.8);
+  display: grid; place-items: center; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 30%),
+    linear-gradient(180deg, #25b394 0%, #0e6b59 46%, #caa24d 48%, #f4e4bd 54%, #fff8ea 100%);
+  box-shadow: inset -9px -11px 18px rgba(0, 0, 0, .35), inset 6px 8px 14px rgba(255, 255, 255, .4), 0 10px 18px rgba(0, 0, 0, .6), 0 0 22px rgba(134, 255, 210, .28);
+}
+.capsule.show { opacity: 1; animation: dropIn .92s cubic-bezier(.22, .86, .3, 1.06) both; }
+@keyframes dropIn {
+  0% { transform: translateY(-130px) scale(.82) rotate(-14deg); opacity: 0; }
+  46% { transform: translateY(2px) scale(1.04) rotate(5deg); opacity: 1; }
+  64% { transform: translateY(-13px) scale(.99) rotate(-3deg); }
+  80% { transform: translateY(2px) scale(1.01) rotate(1.5deg); }
+  92% { transform: translateY(-3px) rotate(-.6deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+.capsule-emoji {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 25px; line-height: 1;
+  background: #fffaf0;
+  box-shadow: inset 0 2px 4px rgba(80, 60, 20, .25), 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+/* ---------- brass nameplate ---------- */
+.nameplate {
+  position: relative; z-index: 4;
+  margin-top: 11px; border-radius: 16px; padding: 13px 14px;
+  display: flex; flex-direction: column; gap: 11px;
+  color: #241905;
+  background: linear-gradient(180deg, #f3e3b8, #e0c078 50%, #c8a150);
+  border: 1px solid #8f6b23;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -2px 4px rgba(80, 55, 10, .35), 0 6px 14px rgba(0, 0, 0, .35);
+}
+@media (min-width: 760px) { .nameplate { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; } }
+.np-main { min-width: 0; }
+.np-brand { font-family: "Jua", "Do Hyeon", "Pretendard", sans-serif; font-size: 18px; line-height: 1.2; color: #1c1303; letter-spacing: -.01em; }
+.np-addr { margin-top: 2px; font-size: 12.5px; font-weight: 700; color: #3a2a0d; line-height: 1.4; word-break: keep-all; }
+.np-tel { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 800; color: #0c2c24; text-decoration: none; border-bottom: 2px solid rgba(12, 44, 36, .35); line-height: 1.4; }
+.np-tel:focus-visible { outline: 3px solid #0c2c24; outline-offset: 2px; }
+.np-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(36, 25, 5, .4);
+  background: linear-gradient(180deg, #2a6f60, #0d3a32);
+  color: #f6ecd0; font-size: 12.5px; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 0 rgba(0, 0, 0, .35);
+  transition: transform .1s ease;
+  touch-action: manipulation;
+}
+.chip-btn:active { transform: translateY(1px); }
+.chip-btn:focus-visible { outline: 3px solid #0c2c24; outline-offset: 2px; }
+
+/* ---------- legal plate ---------- */
+.legal {
+  position: relative; z-index: 4;
+  margin-top: 11px; border-radius: 14px; padding: 12px 14px;
+  background: rgba(2, 16, 13, .55);
+  border: 1px solid rgba(231, 194, 107, .28);
+  color: #cfe3da;
+}
+.legal-title { margin-bottom: 6px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #e7c26b; }
+.legal ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.legal li { position: relative; padding-left: 11px; font-size: 12.5px; line-height: 1.55; word-break: keep-all; }
+.legal li::before { content: "·"; position: absolute; left: 0; top: 0; color: #e7c26b; font-weight: 800; }
+.legal b { color: #fff; }
+
+/* ---------- detail sheet ---------- */
+.backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(2, 10, 8, .66);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: 0; transition: opacity .28s ease;
+}
+.backdrop.show { opacity: 1; }
+.backdrop[hidden], .sheet[hidden] { display: none; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: flex; flex-direction: column;
+  max-height: 90dvh;
+  background: linear-gradient(180deg, #0f3d35, #082a24 30%, #051d19);
+  color: #eef7f2;
+  border-radius: 24px 24px 0 0;
+  border-top: 1.5px solid rgba(231, 194, 107, .55);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .14);
+  transform: translateY(104%);
+  transition: transform .36s cubic-bezier(.2, .85, .25, 1);
+}
+.sheet.open { transform: translateY(0); }
+@media (min-width: 760px) {
+  .sheet {
+    left: 50%; right: auto; bottom: auto; top: 50%;
+    width: min(580px, calc(100vw - 48px));
+    max-height: 88dvh;
+    border-radius: 24px; border: 1.5px solid rgba(231, 194, 107, .55);
+    transform: translate(-50%, -46%) scale(.96); opacity: 0;
+    transition: transform .3s ease, opacity .25s ease;
+  }
+  .sheet.open { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.sheet-top { position: relative; flex: none; padding: 10px 16px 4px; display: flex; justify-content: center; }
+.sheet-grip { width: 44px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .28); }
+@media (min-width: 760px) { .sheet-grip { display: none; } }
+.sheet-close {
+  position: absolute; right: 10px; top: 8px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(231, 194, 107, .45); background: rgba(2, 16, 13, .55); color: #f2e6c6;
+  font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  touch-action: manipulation;
+}
+.sheet-close:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sheet-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 16px calc(20px + env(safe-area-inset-bottom)); }
+
+.pick-card {
+  position: relative; border-radius: 18px; padding: 16px 14px 14px;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(231, 194, 107, .35), transparent 55%),
+    linear-gradient(180deg, #fffaf0, #f6ecd5 60%, #efdfbe);
+  border: 1.5px solid #d9b76a;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px rgba(120, 85, 20, .18), 0 10px 24px rgba(0, 0, 0, .4);
+}
+.pick-head { display: flex; gap: 12px; align-items: center; }
+.pick-capsule {
+  flex: none; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 32%),
+    linear-gradient(180deg, #25b394 0%, #0e6b59 46%, #caa24d 48%, #f4e4bd 54%, #fff8ea 100%);
+  box-shadow: inset -6px -7px 12px rgba(0, 0, 0, .3), inset 4px 6px 10px rgba(255, 255, 255, .4), 0 6px 12px rgba(0, 0, 0, .28);
+}
+.pick-capsule span {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 21px; line-height: 1; background: #fffaf0;
+  box-shadow: inset 0 1px 3px rgba(80, 60, 20, .25);
+}
+.pick-headtext { min-width: 0; }
+.pick-code { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #6b4a10; }
+#sheetTitle {
+  margin-top: 4px; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400;
+  font-size: 21px; line-height: 1.25; letter-spacing: -.01em; color: #10221d; word-break: keep-all;
+}
+.pick-lead { margin: 12px 0 10px; font-size: 14.5px; line-height: 1.6; font-weight: 600; color: #22362f; word-break: keep-all; }
+.pick-points { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 7px; }
+.pick-points li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.5; color: #1d302a; word-break: keep-all; }
+.pick-points li::before {
+  content: ""; position: absolute; left: 2px; top: 5px; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3fd1a8, #0f6a56);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .25);
+}
+.pick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.pick-tag { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #0f4a3f; color: #dff7ee; border: 1px solid rgba(231, 194, 107, .5); }
+.pick-note { padding-top: 9px; border-top: 1px dashed #c9ae74; font-size: 12.5px; line-height: 1.5; color: #4d5d55; word-break: keep-all; }
+
+.memo { margin-top: 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(231, 194, 107, .35); }
+.memo summary {
+  display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 12px 14px; cursor: pointer;
+  list-style: none; font-size: 13.5px; font-weight: 700; color: #f2e6c6;
+}
+.memo summary::-webkit-details-marker { display: none; }
+.memo summary span { font-weight: 500; font-size: 12px; color: #b9d6cb; }
+.memo summary::after { content: "▾"; margin-left: auto; color: var(--brass); transition: transform .2s; }
+.memo[open] summary::after { transform: rotate(180deg); }
+.memo summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 14px; }
+.memo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0 14px 14px; }
+.memo-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: #cfe6dd; }
+.memo-wide { grid-column: 1 / -1; }
+.memo input, .memo select {
+  width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(231, 194, 107, .4);
+  background-color: #08201c; color: #f4fbf8; font-family: inherit; font-size: 14.5px;
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+.memo select {
+  padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, #e7c26b 50%), linear-gradient(135deg, #e7c26b 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+}
+.memo input::placeholder { color: #7fa398; }
+.memo input:focus, .memo select:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(134, 255, 210, .25); }
+
+.cta-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 12px 14px; border-radius: 14px; border: 0;
+  font-size: 15px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; word-break: keep-all;
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .1s ease, filter .15s ease;
+}
+.cta:active { transform: translateY(1px); }
+.cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cta-primary {
+  color: #241804;
+  background: linear-gradient(180deg, #ffe08e, #e7b64c);
+  box-shadow: 0 4px 0 #9a7223, 0 8px 16px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+.cta-ghost { color: #f2fbff; background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(231, 194, 107, .55); }
+.cta-call {
+  color: #04231b;
+  background: linear-gradient(180deg, #3fd1a8, #139072);
+  box-shadow: 0 4px 0 #0b5d49, 0 8px 16px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.cta-call span { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 700; opacity: .85; }
+.cta-link { min-height: 48px; font-size: 14px; font-weight: 700; color: #d9efe7; background: transparent; border: 1.5px solid rgba(255, 255, 255, .28); }
+.cta-link:active { background: rgba(255, 255, 255, .08); }
+.app-only { display: block; }
+.web-only { display: none; }
+html.is-web .app-only { display: none !important; }
+html.is-web .web-only { display: flex; flex-direction: column; gap: 9px; }
+.prompt-link[hidden] { display: none; }
+.sheet-foot { margin: 12px 2px 0; text-align: center; font-size: 11.5px; line-height: 1.55; color: #b6d3c9; word-break: keep-all; }
+
+/* ---------- toast / coin / copy fallback ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 120;
+  max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 999px;
+  background: rgba(4, 18, 14, .95); color: #f2fff9; border: 1px solid rgba(134, 255, 210, .5);
+  font-size: 13.5px; font-weight: 700; text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
+  opacity: 0; pointer-events: none; transform: translate(-50%, 16px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.coin-fly {
+  position: fixed; z-index: 110; width: 26px; height: 26px; border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 800; color: #5a3d08;
+  background: radial-gradient(circle at 34% 28%, #fff3c4, #f2c66d 45%, #b8862c 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), inset 0 0 0 4px rgba(120, 80, 15, .35), 0 4px 10px rgba(0, 0, 0, .45);
+}
+.copy-fallback {
+  position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 130;
+  padding: 12px; border-radius: 16px;
+  background: #06241f; border: 1.5px solid rgba(231, 194, 107, .6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .6);
+}
+.copy-fallback[hidden] { display: none; }
+.cf-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #f2e6c6; }
+.cf-head button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(231, 194, 107, .5); background: transparent; color: #f2e6c6; font-size: 16px; cursor: pointer; }
+#cfText { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(231, 194, 107, .4); background: #03100c; color: #eafaf3; font-family: inherit; font-size: 14px; line-height: 1.5; resize: none; user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
+.cf-hint { margin-top: 6px; font-size: 11.5px; color: #b6d3c9; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .slot, .mech-btn, .key, .chip-btn, .cta, .sheet, .backdrop, .capsule, .window, .window::before, .flap { transition: none !important; }
+  .capsule.show { animation: none; opacity: 1; transform: none; }
+  .coin-fly { display: none; }
+  .coin-slot.flash { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== top LED ticker : 채움지사 실시간 안내 ===== -->
+<div class="ticker" aria-label="채움지사 실시간 안내 전광판">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="ticker-item"><b>● LIVE</b> KGA에셋 채움지사 리크루팅 자판기</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">⏰ 시간 자유 · N잡 부업형</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">💎 솔직한 구조 · 투명 수수료</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🌱 5060 · 경력단절 새 출발</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🏥 병원 인하우스 상담 데스크</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🤖 매일 무료 AI·재테크 교육</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🖥️ 오전 내근 총무 09:30~14:30</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">☎ 이경실 지사장 <b>010-9407-5114</b></span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">보험설계사는 위촉직(프리랜서) · 수수료 기반</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">경기도 부천시 원미구 길주로 288 다운타운 703호</span>
+      <span class="ticker-sep">✦</span>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="ticker-item"><b>● LIVE</b> KGA에셋 채움지사 리크루팅 자판기</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">⏰ 시간 자유 · N잡 부업형</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">💎 솔직한 구조 · 투명 수수료</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🌱 5060 · 경력단절 새 출발</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🏥 병원 인하우스 상담 데스크</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🤖 매일 무료 AI·재테크 교육</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">🖥️ 오전 내근 총무 09:30~14:30</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">☎ 이경실 지사장 <b>010-9407-5114</b></span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">보험설계사는 위촉직(프리랜서) · 수수료 기반</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">경기도 부천시 원미구 길주로 288 다운타운 703호</span>
+      <span class="ticker-sep">✦</span>
+    </div>
+  </div>
+</div>
+
+<main class="stage">
+  <section class="machine" id="machine" aria-label="KGA에셋 채움지사 리크루팅 자판기">
+
+    <!-- signboard -->
+    <header class="sign">
+      <div class="seal" aria-hidden="true">KGA</div>
+      <div class="sign-text">
+        <h1>채움지사 리크루팅 자판기</h1>
+        <p class="sign-sub">KGA에셋 채움지사 · 부천 다운타운 703호</p>
+      </div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="효과음 끄기">🔊</button>
+    </header>
+
+    <!-- LED status board -->
+    <div class="led-board">
+      <div class="led-row">
+        <div class="led-item"><span class="led-k">SELECT</span><span class="led-v" id="ledCode">--</span></div>
+        <div class="led-item"><span class="led-k">CREDIT</span><span class="led-v amber" id="ledCredit">0</span></div>
+        <div class="led-item led-time"><span class="led-k">TIME</span><span class="led-v dim" id="ledClock">--:--</span></div>
+      </div>
+      <div class="led-name" id="ledName" aria-live="polite">READY · 원하는 칸을 눌러 주세요</div>
+      <div class="led-msg" id="ledMsg">● 채움지사 무료 리크루팅 자판기 · 결제 없이 누구나</div>
+    </div>
+
+    <!-- glass window + controls -->
+    <div class="body">
+      <div class="window">
+        <div class="window-head">
+          <span class="win-k">CHAEUM SELECT · 6 CHOICES</span>
+          <span class="win-s">원하는 칸을 누르면 동전이 들어가고 카드가 나와요</span>
+        </div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <div class="controls">
+        <div class="mech coin-mech">
+          <div class="mech-top">
+            <span class="mech-k">COIN · 동전 투입</span>
+            <div class="coin-slot" id="coinSlot" aria-hidden="true"></div>
+          </div>
+          <button class="mech-btn" id="coinBtn" type="button">🪙 동전 넣기</button>
+          <span class="mech-s">무료 · 결제 없음</span>
+        </div>
+
+        <div class="mech random-mech">
+          <div class="mech-top">
+            <span class="mech-k">1-TOUCH · 원터치</span>
+            <span class="spark" aria-hidden="true">✦</span>
+          </div>
+          <button class="mech-btn alt" id="randomBtn" type="button">🎲 원터치로 바로 뽑기</button>
+          <span class="mech-s">동전 넣고 랜덤 선택</span>
+        </div>
+
+        <div class="mech keypad-mech">
+          <div class="mech-top"><span class="mech-k">KEYPAD · 번호로 뽑기</span></div>
+          <div class="keypad" id="keypad"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PICK UP chute -->
+    <div class="chute" id="chute">
+      <div class="chute-copy">
+        <span class="chute-k">PICK UP · 꺼내기</span>
+        <span class="chute-s" id="chuteSub">뽑힌 카드가 이곳으로 툭 떨어져요. 카드를 누르면 자세히 보여요.</span>
+      </div>
+      <button class="tray" id="tray" type="button" aria-label="뽑힌 카드 확인하기">
+        <span class="flap" aria-hidden="true">PICK UP</span>
+        <span class="tray-glow" aria-hidden="true"></span>
+        <span class="tray-hint" id="trayHint">누르면 여기로 툭!</span>
+        <span class="capsule" id="capsule" aria-hidden="true"><span class="capsule-emoji" id="capsuleEmoji">🥤</span></span>
+      </button>
+    </div>
+
+    <!-- brass nameplate -->
+    <div class="nameplate">
+      <div class="np-main">
+        <div class="np-brand">KGA에셋 채움지사</div>
+        <div class="np-addr">경기도 부천시 원미구 길주로 288 다운타운 703호</div>
+        <a class="np-tel" href="tel:01094075114">이경실 지사장 · 010-9407-5114</a>
+      </div>
+      <div class="np-btns">
+        <button class="chip-btn" id="copyPhone" type="button">📋 번호 복사</button>
+        <button class="chip-btn" id="copyMsg" type="button">💬 문자·카톡 문구 복사</button>
+        <a class="chip-btn" href="https://leekyungsil5114-star.github.io/insurance/" target="_blank" rel="noopener">🏢 채움지사 안내</a>
+      </div>
+    </div>
+
+    <!-- compliance plate -->
+    <div class="legal">
+      <div class="legal-title">모집 안내 및 유의사항</div>
+      <ul>
+        <li>보험설계사는 <b>위촉직(프리랜서)</b>이며 정규직·내근직이 아닙니다. 자유 출퇴근·전업/부업/N잡이 가능합니다.</li>
+        <li>수수료·정착지원·시책은 계약 상품과 실적에 따라 달라지며 고정급이 아닙니다. 소득은 개인의 노력과 활동에 따라 달라지고 특정 금액을 보장하지 않습니다.</li>
+        <li>‘오전 내근 총무(09:30~14:30)’는 별도 안내된 직무이며, 근무 조건·고용 형태는 면담 시 협의합니다.</li>
+        <li>모집 주체: KGA에셋 채움지사 · 경기도 부천시 원미구 길주로 288 다운타운 703호 · 문의: 이경실 지사장 010-9407-5114</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ===== picked card detail sheet ===== -->
+<div class="backdrop" id="backdrop" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-top">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-scroll" id="sheetScroll">
+    <div class="pick-card">
+      <div class="pick-head">
+        <div class="pick-capsule" aria-hidden="true"><span id="sheetCapsuleEmoji">🥤</span></div>
+        <div class="pick-headtext">
+          <span class="pick-code" id="sheetCode">NO.01 · PICKED</span>
+          <h2 id="sheetTitle">제목</h2>
+        </div>
+      </div>
+      <p class="pick-lead" id="sheetLead"></p>
+      <ul class="pick-points" id="sheetPoints"></ul>
+      <div class="pick-tags" id="sheetTags"></div>
+      <p class="pick-note" id="sheetNote"></p>
+    </div>
+
+    <details class="memo" id="memoBox">
+      <summary>📝 내 조건 적기 <span>(선택 · 문자·복사에 들어가요)</span></summary>
+      <div class="memo-grid">
+        <label>호칭
+          <input id="memoName" type="text" placeholder="예: 김미영" autocomplete="name" maxlength="30">
+        </label>
+        <label>연락처
+          <input id="memoPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel" maxlength="20">
+        </label>
+        <label class="memo-wide">통화 가능 시간
+          <select id="memoTime">
+            <option value="">선택 안 함</option>
+            <option>평일 오전 (09:30~12:00)</option>
+            <option>평일 오후 (12:00~18:00)</option>
+            <option>평일 저녁 (18:00 이후)</option>
+            <option>주말</option>
+            <option>문자로 먼저 연락</option>
+          </select>
+        </label>
+      </div>
+    </details>
+
+    <div class="cta-stack">
+      <!-- 피클 미니앱: prompt: 로 1:1 상담 신청 -->
+      <div class="app-only prompt-stack" id="promptStack">
+        <a class="cta cta-primary prompt-link" data-slot="1" href="prompt:채움지사 리크루팅 자판기에서 01번 '⏰ 시간 자유 · N잡 부업형' 칸을 뽑았어. 이 조건으로 1:1 상담 신청할 수 있게 정리해 줘.">📝 내 조건으로 1:1 상담 신청하기</a>
+        <a class="cta cta-primary prompt-link" data-slot="2" href="prompt:채움지사 리크루팅 자판기에서 02번 '💎 솔직한 구조 · 투명 수수료' 칸을 뽑았어. 이 조건으로 1:1 상담 신청할 수 있게 정리해 줘." hidden>📝 내 조건으로 1:1 상담 신청하기</a>
+        <a class="cta cta-primary prompt-link" data-slot="3" href="prompt:채움지사 리크루팅 자판기에서 03번 '🌱 5060 · 경력단절 새 출발' 칸을 뽑았어. 이 조건으로 1:1 상담 신청할 수 있게 정리해 줘." hidden>📝 내 조건으로 1:1 상담 신청하기</a>
+        <a class="cta cta-primary prompt-link" data-slot="4" href="prompt:채움지사 리크루팅 자판기에서 04번 '🏥 병원 인하우스 상담 데스크' 칸을 뽑았어. 이 조건으로 1:1 상담 신청할 수 있게 정리해 줘." hidden>📝 내 조건으로 1:1 상담 신청하기</a>
+        <a class="cta cta-primary prompt-link" data-slot="5" href="prompt:채움지사 리크루팅 자판기에서 05번 '🤖 매일 무료 AI·재테크 교육' 칸을 뽑았어. 이 조건으로 1:1 상담 신청할 수 있게 정리해 줘." hidden>📝 내 조건으로 1:1 상담 신청하기</a>
+        <a class="cta cta-primary prompt-link" data-slot="6" href="prompt:채움지사 리크루팅 자판기에서 06번 '🖥️ 오전 내근 총무 (09:30~14:30)' 칸을 뽑았어. 이 조건으로 1:1 상담 신청할 수 있게 정리해 줘." hidden>📝 내 조건으로 1:1 상담 신청하기</a>
+      </div>
+
+      <!-- 독립 웹: 문자 보내기 + 신청 요약 복사 -->
+      <div class="web-only web-cta">
+        <a class="cta cta-primary" id="smsApply" role="button">💬 문자로 1:1 상담 신청</a>
+        <button class="cta cta-ghost" id="copyApply" type="button">📋 신청 요약 복사</button>
+      </div>
+
+      <a class="cta cta-call" href="tel:01094075114">📞 이경실 지사장에게 바로 전화 <span>010-9407-5114</span></a>
+      <a class="cta cta-link" href="https://leekyungsil5114-star.github.io/insurance/" target="_blank" rel="noopener">🏢 채움지사 안내 보기</a>
+    </div>
+    <p class="sheet-foot">보험설계사는 위촉직(프리랜서)이며 수수료 기반입니다. 소득을 보장하지 않습니다.<br>KGA에셋 채움지사 · 경기도 부천시 원미구 길주로 288 다운타운 703호</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="copy-fallback" id="copyFallback" hidden>
+  <div class="cf-head">
+    <span>길게 눌러 복사하세요</span>
+    <button type="button" id="cfClose" aria-label="닫기">✕</button>
+  </div>
+  <textarea id="cfText" readonly rows="4"></textarea>
+  <div class="cf-hint">문자·카톡에 붙여넣을 내용이에요. 길게 눌러 전체 선택한 뒤 복사하세요.</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PHONE = '010-9407-5114';
+  var STORE_LAST = 'chaeum_vending_last_pick';
+  var STORE_SOUND = 'chaeum_vending_sound';
+  var STORE_COUNT = 'chaeum_vending_count_';
+  var STORE_MEMO = { memoName: 'chaeum_vending_memo_name', memoPhone: 'chaeum_vending_memo_phone', memoTime: 'chaeum_vending_memo_time' };
+  var IS_WEB = document.documentElement.classList.contains('is-web');
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var SLOTS = [
+    {
+      id: 1, code: '01', emoji: '⏰',
+      title: '시간 자유 · N잡 부업형',
+      short: '육아·직장 병행 · 자유 출퇴근',
+      lead: '육아·직장과 병행하며 내 시간에 맞춰 활동하는 자유 출퇴근형입니다. 병원 내 인하우스 상담 데스크와 웹 영업 툴을 무상 지원합니다.',
+      points: [
+        '육아·직장 병행 가능 — 자유 출퇴근',
+        '전업 / 부업 / N잡 모두 가능',
+        '병원 내 인하우스 상담 데스크 & 웹 영업 툴 무상 지원',
+        '위촉직(프리랜서)으로 활동 시간은 본인이 조율'
+      ],
+      tags: ['육아 병행', '직장인 부업', 'N잡'],
+      note: '보험설계사는 위촉직(프리랜서)이며, 소득은 활동 실적에 따른 수수료 기반입니다.'
+    },
+    {
+      id: 2, code: '02', emoji: '💎',
+      title: '솔직한 구조 · 투명 수수료',
+      short: '수수료·시책 구조 공개 · 강제 할당 없음',
+      lead: '수수료·정착지원·해외여행 시책 구조를 투명하게 공개합니다. 부당한 강제 할당은 없습니다.',
+      points: [
+        '수수료·정착지원·해외여행 시책 구조 투명 공개',
+        '부당한 강제 할당 없음',
+        '내 속도와 조건에 맞춰 활동',
+        '시작 전에 구조부터 확인하세요'
+      ],
+      tags: ['구조 공개', '강제 할당 없음', '자율 활동'],
+      note: '수수료·시책은 상품과 실적에 따라 달라지며 고정급이 아닙니다. 소득을 보장하지 않습니다.'
+    },
+    {
+      id: 3, code: '03', emoji: '🌱',
+      title: '5060 · 경력단절 새 출발',
+      short: '초보자·5060·경단녀 환영 · 1:1 케어',
+      lead: '초보자·5060·경력단절 여성 모두 환영합니다. 자격 시험 준비 1:1 밀착 케어와 매일 무료 AI·재테크 실무 교육까지 함께합니다.',
+      points: [
+        '초보자·5060·경력단절 여성 환영',
+        '자격 시험 준비 1:1 밀착 케어',
+        '매일 무료 AI·재테크 실무 교육',
+        '경력과 인맥을 살리는 상담 중심 활동'
+      ],
+      tags: ['5060', '경단녀', '초보 환영'],
+      note: '보험설계사는 위촉직(프리랜서)으로, 소득은 개인의 활동과 노력에 따라 달라집니다.'
+    },
+    {
+      id: 4, code: '04', emoji: '🏥',
+      title: '병원 인하우스 상담 데스크',
+      short: '개척 영업 대신 · 안정적인 상담 환경',
+      lead: '낯선 개척 영업 대신 병원 내 상담 데스크 배정을 지원합니다. 안정적인 상담 환경에서 시작해 보세요.',
+      points: [
+        '병원 내 상담 데스크 배정 지원',
+        '낯선 개척 영업 부담 최소화',
+        '안정적인 상담 환경',
+        '현장에서 바로 상담 실습'
+      ],
+      tags: ['병원 데스크', '상담 중심', '개척 영업 최소화'],
+      note: '데스크 배정은 일정과 현장 협의에 따라 달라질 수 있습니다.'
+    },
+    {
+      id: 5, code: '05', emoji: '🤖',
+      title: '매일 무료 AI·재테크 교육',
+      short: 'AI 영업 · 제안서·콘텐츠 제작 무료 교육',
+      lead: 'AI 활용 영업부터 제안서·콘텐츠 제작, 실무 노하우까지 매일 무료로 교육합니다.',
+      points: [
+        'AI 활용 영업·상담 준비',
+        '제안서·콘텐츠 제작 실습',
+        '매일 무료 실무 교육',
+        '초보자도 따라오는 단계별 커리큘럼'
+      ],
+      tags: ['무료 교육', 'AI 영업', '콘텐츠 제작'],
+      note: '교육 일정은 지사 사정에 따라 조정될 수 있습니다.'
+    },
+    {
+      id: 6, code: '06', emoji: '🖥️',
+      title: '오전 내근 총무 (09:30~14:30)',
+      short: '시급 11,500원~ (경력 협의) · 오전 5시간',
+      lead: '오전 09:30~14:30, 가입제안서 출력 보조와 내방 고객 응대를 담당하는 오전 내근 총무입니다.',
+      points: [
+        '근무 시간: 오전 09:30 ~ 14:30',
+        '시급 11,500원~ (경력 협의)',
+        '가입제안서 출력 보조',
+        '내방 고객 응대'
+      ],
+      tags: ['오전 5시간', '시급 11,500원~', '경력 협의'],
+      note: '근무 조건·고용 형태는 면담 시 안내드립니다. (보험설계사 모집과는 별도 직무)'
+    }
+  ];
+
+  function getSlot(id) {
+    id = String(id);
+    for (var i = 0; i < SLOTS.length; i++) if (String(SLOTS[i].id) === id) return SLOTS[i];
+    return null;
+  }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- sound (Web Audio, guarded) ---------- */
+  var soundOn = storeGet(STORE_SOUND) !== 'off';
+  var actx = null;
+  function audioCtx() {
+    if (!soundOn) return null;
+    try {
+      if (!actx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        actx = new AC();
+      }
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function beep(freq, dur, type, gain, delay, slideTo) {
+    var c = audioCtx();
+    if (!c) return;
+    try {
+      var t0 = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function sfxCoin() { beep(1320, 0.09, 'sine', 0.05, 0); beep(1760, 0.14, 'sine', 0.045, 0.07); beep(2637, 0.10, 'triangle', 0.022, 0.14); }
+  function sfxTap() { beep(520, 0.05, 'square', 0.018, 0); }
+  function sfxMotor() { beep(84, 0.5, 'sawtooth', 0.03, 0, 70); beep(168, 0.4, 'triangle', 0.018, 0, 140); }
+  function sfxClunk() { beep(92, 0.22, 'sine', 0.11, 0, 46); beep(180, 0.07, 'square', 0.026, 0); }
+  function sfxChime() { beep(659, 0.12, 'sine', 0.04, 0); beep(880, 0.12, 'sine', 0.04, 0.11); beep(1319, 0.26, 'sine', 0.045, 0.22); }
+
+  var soundBtn = document.getElementById('soundBtn');
+  function renderSound() {
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? '효과음 끄기' : '효과음 켜기');
+  }
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    storeSet(STORE_SOUND, soundOn ? 'on' : 'off');
+    renderSound();
+    if (soundOn) sfxTap();
+  });
+  renderSound();
+
+  /* ---------- clock on LED board ---------- */
+  function renderClock() {
+    var d = new Date();
+    var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+    document.getElementById('ledClock').textContent = hh + ':' + mm;
+  }
+  renderClock();
+  setInterval(renderClock, 20000);
+
+  /* ---------- LED helpers ---------- */
+  var ledCode = document.getElementById('ledCode');
+  var ledCredit = document.getElementById('ledCredit');
+  var ledName = document.getElementById('ledName');
+  var ledMsg = document.getElementById('ledMsg');
+  function setLed(o) {
+    if (o.code !== undefined) ledCode.textContent = o.code;
+    if (o.credit !== undefined) ledCredit.textContent = o.credit;
+    if (o.name !== undefined) ledName.textContent = o.name;
+    if (o.msg !== undefined) ledMsg.textContent = o.msg;
+  }
+
+  /* ---------- build slots + keypad ---------- */
+  var slotsEl = document.getElementById('slots');
+  var keypadEl = document.getElementById('keypad');
+  SLOTS.forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'slot';
+    b.dataset.id = String(s.id);
+    b.setAttribute('aria-label', 'NO.' + s.code + ' ' + s.title + ' — 터치해서 뽑기');
+
+    var top = document.createElement('span');
+    top.className = 'slot-top';
+    var no = document.createElement('span'); no.className = 'slot-no'; no.textContent = 'NO.' + s.code;
+    var led = document.createElement('span'); led.className = 'slot-led'; led.setAttribute('aria-hidden', 'true');
+    top.appendChild(no); top.appendChild(led);
+
+    var mid = document.createElement('span'); mid.className = 'slot-mid';
+    var ttl = document.createElement('span'); ttl.className = 'slot-title'; ttl.textContent = s.emoji + ' ' + s.title;
+    var sub = document.createElement('span'); sub.className = 'slot-sub'; sub.textContent = s.short;
+    mid.appendChild(ttl); mid.appendChild(sub);
+
+    var push = document.createElement('span'); push.className = 'slot-push'; push.setAttribute('aria-hidden', 'true');
+    var p1 = document.createElement('span'); p1.textContent = 'PUSH';
+    var p2 = document.createElement('span'); p2.textContent = s.code + ' ▸';
+    push.appendChild(p1); push.appendChild(p2);
+
+    b.appendChild(top); b.appendChild(mid); b.appendChild(push);
+    b.addEventListener('click', function () { requestPick(s.id, b); });
+    slotsEl.appendChild(b);
+
+    var k = document.createElement('button');
+    k.type = 'button';
+    k.className = 'key';
+    k.dataset.id = String(s.id);
+    k.textContent = s.code;
+    k.setAttribute('aria-label', s.code + '번 칸 뽑기');
+    k.addEventListener('click', function () { requestPick(s.id, k); });
+    keypadEl.appendChild(k);
+  });
+
+  /* ---------- elements ---------- */
+  var machineEl = document.getElementById('machine');
+  var coinSlotEl = document.getElementById('coinSlot');
+  var trayEl = document.getElementById('tray');
+  var capsuleEl = document.getElementById('capsule');
+  var capsuleEmojiEl = document.getElementById('capsuleEmoji');
+  var chuteEl = document.getElementById('chute');
+  var chuteSubEl = document.getElementById('chuteSub');
+  var trayHintEl = document.getElementById('trayHint');
+  var coinBtn = document.getElementById('coinBtn');
+  var randomBtn = document.getElementById('randomBtn');
+
+  var busy = false;
+  var currentPick = null;
+
+  function pulseCoinSlot() {
+    coinSlotEl.classList.remove('flash');
+    void coinSlotEl.offsetWidth;
+    coinSlotEl.classList.add('flash');
+  }
+
+  function flyCoin(fromEl, toEl) {
+    if (REDUCED || !fromEl || !toEl) { return; }
+    try {
+      var a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+      var coin = document.createElement('div');
+      coin.className = 'coin-fly';
+      coin.textContent = '1';
+      coin.style.left = (a.left + a.width / 2 - 13) + 'px';
+      coin.style.top = (a.top + a.height / 2 - 13) + 'px';
+      document.body.appendChild(coin);
+      var dx = b.left + b.width / 2 - 13 - (a.left + a.width / 2 - 13);
+      var dy = b.top + b.height / 2 - 13 - (a.top + a.height / 2 - 13);
+      var anim = coin.animate([
+        { transform: 'translate(0,0) scale(.6) rotate(0deg)', opacity: 0, offset: 0 },
+        { transform: 'translate(' + (dx * 0.45) + 'px,' + (dy * 0.35 - 72) + 'px) scale(1.15) rotate(-160deg)', opacity: 1, offset: 0.45 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.62) rotate(-400deg)', opacity: 0.9, offset: 1 }
+      ], { duration: 620, easing: 'cubic-bezier(.35,.05,.35,1)' });
+      anim.onfinish = function () { coin.remove(); pulseCoinSlot(); };
+    } catch (e) {}
+  }
+
+  function lightSlots(id) {
+    var sId = String(id);
+    var all = document.querySelectorAll('.slot');
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle('lit', all[i].dataset.id === sId);
+    var keys = document.querySelectorAll('.key');
+    for (var j = 0; j < keys.length; j++) keys[j].classList.toggle('lit', keys[j].dataset.id === sId);
+  }
+
+  function insertCoinOnly(fromEl) {
+    if (busy) return;
+    sfxCoin();
+    flyCoin(fromEl || coinBtn, coinSlotEl);
+    setLed({ code: '--', credit: '1', name: 'COIN IN · 원하는 칸을 터치하세요', msg: '● 동전 1개 투입 · 1~6번 칸을 터치하면 바로 뽑혀요' });
+  }
+
+  function requestPick(id, fromEl) {
+    if (busy) return;
+    var slot = getSlot(id);
+    if (!slot) return;
+    busy = true;
+    closeSheet(true);
+    currentPick = slot.id;
+    storeSet(STORE_LAST, String(slot.id));
+    var prev = parseInt(storeGet(STORE_COUNT + slot.code) || '0', 10) || 0;
+    storeSet(STORE_COUNT + slot.code, String(prev + 1));
+
+    lightSlots(slot.id);
+    machineEl.classList.add('vending');
+    trayEl.classList.remove('open', 'has-capsule');
+    capsuleEl.classList.remove('show');
+
+    setLed({ code: slot.code, credit: '1', name: '● ' + slot.short, msg: '● 동전 투입 · 뽑는 중...' });
+    sfxCoin();
+    flyCoin(fromEl || document.querySelector('.slot[data-id="' + slot.id + '"]'), coinSlotEl);
+
+    var t1 = REDUCED ? 40 : 540;
+    var t2 = REDUCED ? 130 : 1000;
+    var t3 = REDUCED ? 280 : 1560;
+
+    setTimeout(function () {
+      setLed({ credit: 'OUT', msg: '● VENDING · 아래 배출구로 내려오는 중' });
+      sfxMotor();
+      try { chuteEl.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
+    }, t1);
+
+    setTimeout(function () {
+      capsuleEmojiEl.textContent = slot.emoji;
+      trayEl.classList.add('open');
+      capsuleEl.classList.add('show');
+      trayEl.classList.add('has-capsule');
+      chuteSubEl.textContent = 'NO.' + slot.code + ' · ' + slot.emoji + ' ' + slot.title + ' — 카드를 누르면 다시 열려요.';
+      setLed({ name: slot.emoji + ' ' + slot.title, msg: '● PICK UP! 배출구에서 카드를 꺼내세요' });
+      sfxClunk();
+      setTimeout(sfxChime, REDUCED ? 60 : 380);
+    }, t2);
+
+    setTimeout(function () {
+      busy = false;
+      machineEl.classList.remove('vending');
+      openSheet(slot.id);
+    }, t3);
+  }
+
+  coinBtn.addEventListener('click', function () { insertCoinOnly(coinBtn); });
+
+  randomBtn.addEventListener('click', function () {
+    if (busy) return;
+    var ids = SLOTS.map(function (s) { return s.id; });
+    var chosen = ids[Math.floor(Math.random() * ids.length)];
+    if (ids.length > 1 && currentPick === chosen && Math.random() < 0.7) {
+      chosen = ids[(ids.indexOf(chosen) + 1) % ids.length];
+    }
+    var target = document.querySelector('.slot[data-id="' + chosen + '"]');
+    if (REDUCED) { requestPick(chosen, target); return; }
+
+    busy = true;
+    var i = 0;
+    var iv = setInterval(function () {
+      lightSlots(ids[i % ids.length]);
+      sfxTap();
+      i++;
+      if (i >= 7) {
+        clearInterval(iv);
+        busy = false;
+        lightSlots(null);
+        requestPick(chosen, target);
+      }
+    }, 70);
+  });
+
+  trayEl.addEventListener('click', function () {
+    if (busy) return;
+    if (currentPick) openSheet(currentPick);
+    else showToast('먼저 위의 1~6번 칸을 눌러 뽑아 보세요!');
+  });
+
+  /* ---------- detail sheet ---------- */
+  var sheetEl = document.getElementById('sheet');
+  var backdropEl = document.getElementById('backdrop');
+  var sheetScroll = document.getElementById('sheetScroll');
+  var lastFocus = null;
+
+  function buildApplyText(slot) {
+    var name = document.getElementById('memoName').value.trim();
+    var phone = document.getElementById('memoPhone').value.trim();
+    var time = document.getElementById('memoTime').value;
+    var lines = [
+      '[KGA에셋 채움지사 · 1:1 상담 신청]',
+      '뽑은 칸: NO.' + slot.code + ' ' + slot.emoji + ' ' + slot.title,
+      '관심 내용: ' + slot.short
+    ];
+    if (name) lines.push('호칭: ' + name);
+    if (phone) lines.push('연락처: ' + phone);
+    if (time) lines.push('통화 가능 시간: ' + time);
+    lines.push('(KGA에셋 채움지사 리크루팅 자판기에서 신청)');
+    return lines.join('\n');
+  }
+
+  function refreshSms() {
+    if (!IS_WEB) return; /* 미니앱 화면은 sms: 링크를 열지 않아요 (문자·카톡 복사로 안내) */
+    var slot = getSlot(currentPick);
+    if (!slot) return;
+    var body = buildApplyText(slot);
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
+    var link = document.getElementById('smsApply');
+    link.setAttribute('href', 'sms:01094075114' + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body));
+  }
+
+  function openSheet(id) {
+    var slot = getSlot(id);
+    if (!slot) return;
+    currentPick = slot.id;
+    document.getElementById('sheetCapsuleEmoji').textContent = slot.emoji;
+    document.getElementById('sheetCode').textContent = 'NO.' + slot.code + ' · PICKED';
+    document.getElementById('sheetTitle').textContent = slot.emoji + ' ' + slot.title;
+    document.getElementById('sheetLead').textContent = slot.lead;
+    var pts = document.getElementById('sheetPoints');
+    pts.innerHTML = '';
+    slot.points.forEach(function (p) { var li = document.createElement('li'); li.textContent = p; pts.appendChild(li); });
+    var tags = document.getElementById('sheetTags');
+    tags.innerHTML = '';
+    slot.tags.forEach(function (t) { var sp = document.createElement('span'); sp.className = 'pick-tag'; sp.textContent = '#' + t; tags.appendChild(sp); });
+    document.getElementById('sheetNote').textContent = slot.note;
+
+    var links = document.querySelectorAll('.prompt-link');
+    for (var i = 0; i < links.length; i++) links[i].hidden = links[i].dataset.slot !== String(slot.id);
+
+    refreshSms();
+    lastFocus = document.activeElement;
+    backdropEl.hidden = false;
+    sheetEl.hidden = false;
+    sheetScroll.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        backdropEl.classList.add('show');
+        sheetEl.classList.add('open');
+      });
+    });
+    setTimeout(function () {
+      try { document.getElementById('sheetClose').focus({ preventScroll: true }); } catch (e) {}
+    }, 60);
+  }
+
+  function closeSheet(instant) {
+    if (sheetEl.hidden) return;
+    sheetEl.classList.remove('open');
+    backdropEl.classList.remove('show');
+    document.body.style.overflow = '';
+    var finish = function () { sheetEl.hidden = true; backdropEl.hidden = true; };
+    if (instant || REDUCED) finish();
+    else setTimeout(finish, 320);
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  document.getElementById('sheetClose').addEventListener('click', function () { closeSheet(); });
+  backdropEl.addEventListener('click', function () { closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheetEl.hidden) closeSheet();
+    if (e.key !== 'Tab' || sheetEl.hidden) return;
+    var f = sheetEl.querySelectorAll('a[href], button:not([disabled]), input, select, summary');
+    var vis = [];
+    for (var i = 0; i < f.length; i++) { if (!f[i].hidden && f[i].offsetParent !== null) vis.push(f[i]); }
+    if (!vis.length) return;
+    var first = vis[0], last = vis[vis.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* memo fields save as typed */
+  Object.keys(STORE_MEMO).forEach(function (id) {
+    var el = document.getElementById(id);
+    var key = STORE_MEMO[id];
+    var saved = storeGet(key);
+    if (saved) el.value = saved;
+    var save = function () { storeSet(key, el.value); refreshSms(); };
+    el.addEventListener('input', save);
+    el.addEventListener('change', save);
+  });
+
+  /* ---------- toast & copy ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2300);
+  }
+
+  function legacyCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(ok);
+    } catch (e) { done(false); }
+  }
+
+  function showCopyBox(text, toastMsg) {
+    var fb = document.getElementById('copyFallback');
+    var ta = document.getElementById('cfText');
+    ta.value = text;
+    fb.hidden = false;
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 40);
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function (ok) {
+      if (IS_WEB) {
+        if (ok) { showToast(okMsg || '복사했어요!'); return; }
+        showCopyBox(text, '길게 눌러 복사하세요');
+        return;
+      }
+      /* 피클 미니앱 화면에는 클립보드 API가 없어요. 복사가 되든 안 되든 길게 눌러 복사할 수 있는 글상자를 함께 띄운다. */
+      showCopyBox(text, ok ? (okMsg || '복사했어요!') : '아래 글자를 길게 눌러 복사하세요');
+    };
+    legacyCopy(text, done);
+  }
+
+  document.getElementById('cfClose').addEventListener('click', function () { document.getElementById('copyFallback').hidden = true; });
+
+  document.getElementById('copyPhone').addEventListener('click', function () {
+    copyText(PHONE, '번호 복사 완료 · 010-9407-5114');
+  });
+
+  document.getElementById('copyMsg').addEventListener('click', function () {
+    var slot = getSlot(currentPick) || SLOTS[0];
+    var text = '안녕하세요, 이경실 지사장님! KGA에셋 채움지사 리크루팅 자판기에서 \'' + slot.title + '\' 칸을 뽑고 연락드려요. 1:1 상담 신청하고 싶습니다.';
+    var name = document.getElementById('memoName').value.trim();
+    if (name) text += ' - ' + name;
+    copyText(text, '문자·카톡 문구 복사 완료!');
+  });
+
+  document.getElementById('copyApply').addEventListener('click', function () {
+    var slot = getSlot(currentPick);
+    if (!slot) return;
+    copyText(buildApplyText(slot), '신청 요약 복사 완료! 문자·카톡에 붙여넣으세요');
+  });
+
+  /* ---------- restore last pick (saved per key in localStorage) ---------- */
+  function restoreLast() {
+    var raw = storeGet(STORE_LAST);
+    if (!raw) return;
+    var slot = getSlot(raw);
+    if (!slot) return;
+    currentPick = slot.id;
+    capsuleEmojiEl.textContent = slot.emoji;
+    capsuleEl.classList.add('show');
+    trayEl.classList.add('has-capsule');
+    chuteSubEl.textContent = '지난번 뽑은 카드 · NO.' + slot.code + ' ' + slot.emoji + ' ' + slot.title + ' — 눌러서 다시 보기';
+    lightSlots(slot.id);
+    setLed({ code: slot.code, name: slot.emoji + ' ' + slot.title, credit: '0', msg: '● 최근 뽑은 칸을 불러왔어요 · 카드를 눌러 다시 확인하세요' });
+  }
+  restoreLast();
+
+})();
+</script>
+</body>
+</html>

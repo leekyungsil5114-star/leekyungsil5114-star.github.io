@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보험 화법 자판기</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --ok: #12805C;
+  --ok-bg: #E8F5EF;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --bad: #C02626;
+  --bad-bg: #FEECEC;
+  --accent: #1D4ED8;
+  --accent-bg: #EFF6FF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --ok: #4ADE80;
+    --ok-bg: rgb(74 222 128 / .14);
+    --warn: #FBBF24;
+    --warn-bg: rgb(251 191 36 / .14);
+    --bad: #F87171;
+    --bad-bg: rgb(248 113 113 / .14);
+    --accent: #60A5FA;
+    --accent-bg: rgb(96 165 250 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: 16px 16px calc(48px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+header { padding: 4px 2px 0; }
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.panel {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+label, .lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+}
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+textarea { min-height: 88px; resize: vertical; line-height: 1.45; }
+.strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.strip::-webkit-scrollbar { display: none; }
+.chip {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 13px;
+  min-height: 38px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: transform 120ms ease-out;
+}
+.chip:active, .btn:active, .icon-btn:active { transform: scale(.97); }
+.chip.on {
+  background: var(--key);
+  color: var(--on-key);
+}
+.tone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.count-lbl {
+  font-size: 12.5px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.script-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.s-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.s-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.tag.cat {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.s-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--quiet);
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.icon-btn.fav {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.s-body {
+  margin: 0;
+  white-space: pre-wrap;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.s-tip {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-radius: 10px;
+  padding: 8px 11px;
+  line-height: 1.4;
+}
+.s-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  appearance: none;
+  border: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.btn.primary {
+  background: var(--key);
+  color: var(--on-key);
+  flex: 1;
+}
+.btn.secondary {
+  background: var(--fill);
+  color: var(--text);
+}
+.btn.danger {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.empty {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.add-toggle {
+  width: 100%;
+  background: var(--card);
+  color: var(--text);
+  border: 0;
+  min-height: 48px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hidden { display: none !important; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key);
+  color: var(--on-key);
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 30;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.note-line {
+  font-size: 12px;
+  color: var(--faint);
+  line-height: 1.45;
+  padding: 0 4px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>보험 화법 자판기</h1>
+    <p class="subtitle">상황·톤만 고르면 바로 복사해 쓸 수 있는 실전 멘트가 나와요. 고객명·내 이름을 넣으면 자동 치환됩니다.</p>
+  </header>
+
+  <section class="panel">
+    <div class="grid">
+      <div class="field">
+        <label for="custName">고객명 (자동 치환)</label>
+        <input id="custName" type="text" placeholder="예: 김미영 (비우면 고객님)">
+      </div>
+      <div class="field">
+        <label for="agentName">내 이름 (자동 치환)</label>
+        <input id="agentName" type="text" placeholder="예: 이경실">
+      </div>
+    </div>
+
+    <div class="field">
+      <input id="searchInput" type="search" placeholder="키워드 검색 (예: 비싸다, 생각해볼게, 지인, 화재, 만기)">
+    </div>
+
+    <div class="strip" id="catStrip"></div>
+
+    <div class="tone-row">
+      <div class="strip" id="toneStrip" style="flex:1"></div>
+      <span class="count-lbl" id="countLbl">0개</span>
+    </div>
+  </section>
+
+  <button type="button" class="add-toggle" id="randomBtn">오늘의 랜덤 화법 1개 뽑기</button>
+
+  <div id="scriptList" class="script-list"></div>
+
+  <section class="panel">
+    <div class="tone-row">
+      <strong style="font-size:15px">나만의 화법 추가</strong>
+      <button type="button" class="btn secondary" id="toggleAddBtn" style="min-height:36px;padding:0 12px;font-size:13px">열기</button>
+    </div>
+    <div id="addForm" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+      <div class="grid">
+        <div class="field">
+          <label for="newCat">카테고리</label>
+          <select id="newCat">
+            <option value="첫인사/안부">첫인사/안부</option>
+            <option value="보장분석">보장분석</option>
+            <option value="거절응대">거절응대</option>
+            <option value="차보험→장기">차보험→장기</option>
+            <option value="암·뇌·심장">암·뇌·심장</option>
+            <option value="간병·치매">간병·치매</option>
+            <option value="화재보험">화재보험</option>
+            <option value="리크루팅">리크루팅</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newTone">톤</label>
+          <select id="newTone">
+            <option value="친근">친근</option>
+            <option value="정중">정중</option>
+            <option value="짧은 카톡">짧은 카톡</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newTitle">제목</label>
+        <input id="newTitle" type="text" placeholder="예: 실손 갱신 안내 후 점검 제안">
+      </div>
+      <div class="field">
+        <label for="newBody">화법 본문 (`{고객}`, `{설계사}` 사용 가능)</label>
+        <textarea id="newBody" placeholder="{고객}님, 안녕하세요. {설계사}입니다. ..."></textarea>
+      </div>
+      <div class="field">
+        <label for="newTip">사용 팁 (선택)</label>
+        <input id="newTip" type="text" placeholder="예: 상대가 짧게 답할 때 바로 다음 질문 연결">
+      </div>
+      <button type="button" class="btn primary" id="saveCustomBtn">이 화법 저장하기</button>
+    </div>
+  </section>
+
+  <p class="note-line">안내: 모든 화법은 참고용 예시이며, 실제 안내 시에는 가입 상품 약관·상품설명서 기준에 맞게 설명하시고 과장·단정 표현이나 리베이트 제공 약속은 피해 주세요.</p>
+</div>
+
+<div id="toast" class="toast">복사됐어요!</div>
+
+<script>
+(function () {
+  const FAV_KEY = 'sales_script_favs_v1';
+  const CUSTOM_KEY = 'sales_script_custom_v1';
+  const NAME_KEY = 'sales_script_names_v1';
+
+  const CATEGORIES = ['전체','즐겨찾기','첫인사/안부','보장분석','거절응대','차보험→장기','암·뇌·심장','간병·치매','화재보험','리크루팅'];
+  const TONES = ['전체','친근','정중','짧은 카톡'];
+
+  const BUILTIN = [
+    {
+      id: 'g1', cat: '첫인사/안부', tone: '짧은 카톡',
+      title: '연말/계절 안부 + 부담 없는 점검 제안',
+      body: '{고객}님, 안녕하세요! {설계사}입니다.\n요즘 날씨가 꽤 추워졌는데 감기 조심하세요.\n혹시 올해 안에 병원 다녀오실 일이나 보험 정리해 보고 싶은 부분 있으시면 편하게 말씀해 주세요. 제가 가볍게 체크만 도와드릴게요 :)',
+      tip: '바로 판매 얘기 없이 3줄로 끝내면 답장률이 가장 높습니다.'
+    },
+    {
+      id: 'g2', cat: '첫인사/안부', tone: '친근',
+      title: '오랜만에 연락하는 지인 오프닝',
+      body: '{고객}님, 잘 지내시죠? {설계사}예요!\n문득 생각나서 안부 인사드려요.\n특별한 일 있는 건 아니고, 요즘 보험 관련해서 바뀐 것들 정리하다가 {고객}님께도 도움될 내용 있으면 한 번 공유해 드리려고요. 시간 되실 때 차 한 잔 하실래요?',
+      tip: '상대 근황을 먼저 듣고 2~3마디 공감 뒤에 본론을 꺼내세요.'
+    },
+    {
+      id: 'g3', cat: '첫인사/안부', tone: '정중',
+      title: '신규/소개 고객 첫 인사 문자',
+      body: '안녕하세요, {고객}님. KGA에셋 채움지사 {설계사}입니다.\n소개(문의) 감사드립니다.\n기존 보험을 무조건 바꾸라고 말씀드리지 않고, 현재 중복되거나 빠진 부분만 객관적으로 정리해 드리겠습니다. 통화 가능하신 시간 알려 주시면 그때 연락드리겠습니다.',
+      tip: '강매 걱정을 먼저 낮추는 한 줄("무조건 바꾸지 않음")이 핵심입니다.'
+    },
+    {
+      id: 'a1', cat: '보장분석', tone: '정중',
+      title: '기존 보험료는 그대로, 누수 찾기 제안',
+      body: '{고객}님, 매달 나가는 보험료가 적지 않으실 텐데요.\n새로 가입하시라는 게 아니라, 지금 내시는 돈 안에서 중복으로 나가는 특약이나 예전 기준이라 보장이 약한 부분만 1장짜리 표로 정리해 드리려고 합니다.\n혹시 증권 사진이나 내보험다보여 화면만 보내 주시면 깔끔하게 봐 드릴까요?',
+      tip: '제출 허들을 낮추려면 "증권 전체 말고 캡처 한 장"처럼 구체적으로 요청하세요.'
+    },
+    {
+      id: 'a2', cat: '보장분석', tone: '짧은 카톡',
+      title: '1장 비교표로 가볍게 제안',
+      body: '{고객}님, 기존 보험 그대로 두실지 조정하실지 판단만 하실 수 있게 [장점/부족한 점] 딱 1장으로 정리해 드릴까요?\n보시고 괜찮으시면 유지하셔도 됩니다. 비용은 없습니다!',
+      tip: '바쁜 직장인·자영업자에게 부담 없이 답을 받기 좋은 문장입니다.'
+    },
+    {
+      id: 'a3', cat: '보장분석', tone: '친근',
+      title: '보장분석 미팅 약속 잡는 질문',
+      body: '{고객}님, 건강검진도 매년 받으시잖아요. 보험도 3년에 한 번은 검진이 꼭 필요하더라고요.\n오래 안 걸리고 20분이면 딱 끝나는데, 이번 주 목요일 오후랑 금요일 오전 중 언제가 편하세요?',
+      tip: '"언제 시간 되세요?"보다 양자택일로 물으면 약속이 훨씬 잘 잡힙니다.'
+    },
+    {
+      id: 'o1', cat: '거절응대', tone: '정중',
+      title: '"보험료가 너무 비싸요" 응대',
+      body: '네, {고객}님. 매달 고정비로 나가는 거라 당연히 부담되실 수 있습니다.\n보통은 전체 보험료를 올리는 게 아니라, 중복되거나 효율 낮은 특약을 빼고 꼭 필요한 보장만 남기면 오히려 금액은 비슷하거나 줄어드는 경우가 많습니다.\n월 예산 얼마 안쪽이면 부담 없으실까요?',
+      tip: '가격 반론은 "예산 기준"을 먼저 받아야 대안 설계가 쉬워집니다.'
+    },
+    {
+      id: 'o2', cat: '거절응대', tone: '친근',
+      title: '"좀 생각해 볼게요" 응대',
+      body: '물론이죠, {고객}님! 한 번 가입하면 오래 가져가는 거라 당연히 고민해 보셔야죠.\n혹시 제일 걸리시는 게 ①월 보험료, ②보장 내용, ③기존 보험 정리 중 어느 부분일까요?\n그 부분만 제가 짧게 정리해 두면 고민하시는 데 훨씬 편하실 거예요.',
+      tip: '막연한 보류를 3가지 선택지로 좁히면 진짜 이유를 쉽게 들을 수 있습니다.'
+    },
+    {
+      id: 'o3', cat: '거절응대', tone: '정중',
+      title: '"아는 사람한테 이미 들어 놨어요" 응대',
+      body: '잘해 두셨네요, {고객}님. 믿고 맡기시는 분이 계시다니 다행입니다.\n기존 계약을 건드리시라는 건 아니고, 요즘 보장 기준과 비교해서 빠진 부분만 제3자 입장에서 한 번 체크해 보셔도 좋습니다.\n괜찮으시면 점검 결과만 드릴 테니 기존 담당자분과 상의하셔도 됩니다.',
+      tip: '기존 설계사를 깎아내리지 않고 존중할수록 신뢰가 크게 올라갑니다.'
+    },
+    {
+      id: 'o4', cat: '거절응대', tone: '짧은 카톡',
+      title: '"지금은 바빠요" 응대',
+      body: '네, {고객}님! 바쁘실 텐데 붙잡아 죄송합니다.\n말씀드린 핵심 내용만 3줄로 카톡에 남겨 둘 테니 편하실 때 한 번만 봐 주세요. 급하시면 다음 주 초에 짧게 다시 여쭤보겠습니다!',
+      tip: '통화를 바로 끊어 주면 다음 연락 거부감이 확 줄어듭니다.'
+    },
+    {
+      id: 'o5', cat: '거절응대', tone: '정중',
+      title: '"보험은 원래 안 믿어요 / 필요 없어요" 응대',
+      body: '그렇게 느끼시는 분들 정말 많습니다. 막상 쓸 일이 없으면 아깝고, 약관도 복잡하니까요.\n그래서 저는 큰돈 넣는 보험보다, 실제로 병원비 부담이 커지는 핵심 구간(실손·3대 진단비·수술비)만 최소한으로 막아 두시는 쪽을 권해 드립니다.\n예전에 불편했던 경험이 있으셨다면 편하게 말씀해 주세요.',
+      tip: '방어적인 고객에게는 설득보다 "과거 불편 경험"을 듣는 게 먼저입니다.'
+    },
+    {
+      id: 'c1', cat: '차보험→장기', tone: '짧은 카톡',
+      title: '자동차보험 견적 전달 후 자연스러운 전환',
+      body: '{고객}님, 자동차보험 비교 견적 정리해서 보내 드립니다!\n혹시 차보험 보시는 김에 운전자 특약이나 일상생활배상책임이 현재 보험에 제대로 들어 있는지도 같이 봐 드릴까요? 사고 났을 때 정말 큰 차이가 나는 부분입니다.',
+      tip: '차보험만 안내하고 끝내지 말고 "운전자·일배책"을 다리 질문으로 붙이세요.'
+    },
+    {
+      id: 'c2', cat: '차보험→장기', tone: '정중',
+      title: '만기 고객 갱신 비교 + 건강보험 점검 연결',
+      body: '{고객}님, 자동차보험 만기가 다가와 보험사별 비교 결과 안내드립니다.\n자동차보험은 1년마다 챙기시지만, 정작 10~20년 가는 건강·운전자보험은 놓치기 쉽습니다.\n이번에 만기 처리하시면서 증권 한 번만 같이 보내 주시면 운전자·보장 공백까지 한 번에 체크해 드리겠습니다.',
+      tip: '만기 30일 전 1차, 14일 전 2차로 나눠 보내면 성약률이 높아집니다.'
+    },
+    {
+      id: 'c3', cat: '차보험→장기', tone: '친근',
+      title: '법규 강화·스쿨존 화법 연결',
+      body: '{고객}님, 차보험 갱신 잘 챙겨 드릴게요!\n그런데 차보험은 상대방 피해 보상이 중심이라, 운전자인 {고객}님 본인의 형사합의·변호사선임비 등은 운전자보험으로 따로 막아 두셔야 합니다.\n예전에 가입한 운전자보험이 최근 기준에도 맞는지 딱 1분만 확인해 드릴까요?',
+      tip: '공포 마케팅 대신 "차보험 vs 운전자보험 역할 차이"로 담백하게 설명하세요.'
+    },
+    {
+      id: 'm1', cat: '암·뇌·심장', tone: '정중',
+      title: '뇌·심장 범위 점검 화법',
+      body: '{고객}님, 예전 보험에는 보통 "뇌출혈·급성심근경색"처럼 범위가 좁은 특약만 들어 있는 경우가 많습니다.\n실제로 많이 발생하는 뇌경색(뇌혈관)이나 협심증(허혈성심장)은 따로 안 잡혀 있을 수도 있어서, 지금 증권에 범위가 어디까지인지 확인만 한 번 해 보시면 좋겠습니다.',
+      tip: '숫자보다 "예전 특약 범위 vs 현재 특약 범위" 비교가 가장 잘 먹힙니다.'
+    },
+    {
+      id: 'm2', cat: '암·뇌·심장', tone: '친근',
+      title: '진단비 + 생활비 관점 설명',
+      body: '{고객}님, 암이나 큰 병 걸리면 병원비는 실손이 꽤 도와주는데요.\n진짜 힘든 건 6개월~1년 일 못 하면서 생기는 생활비 공백이더라고요.\n그래서 진단비를 "치료비"가 아니라 "쉬는 동안 버티는 월급"으로 생각해 보시면 기준이 훨씬 명확해집니다.',
+      tip: '진단비 적정 금액을 "연봉 또는 월 생활비 × 6~12개월"로 잡으면 납득이 빠릅니다.'
+    },
+    {
+      id: 'm3', cat: '암·뇌·심장', tone: '짧은 카톡',
+      title: '수술비·표적항암 가볍게 환기',
+      body: '{고객}님, 요즘은 입원보다 당일·단기 치료나 비급여 신치료가 많아져서 예전 암·뇌·심장 설계랑 달라진 부분이 꽤 있어요.\n기존 건 해지 말고 부족한 부분만 가볍게 보완할 수 있는지 확인해 드릴까요?',
+      tip: '기존 해지 없이 "보완" 관점으로 제안하면 심리적 장벽이 낮습니다.'
+    },
+    {
+      id: 'n1', cat: '간병·치매', tone: '정중',
+      title: '가족 간병 부담 관점 화법',
+      body: '{고객}님, 나이 들수록 제일 걱정되는 건 병원비보다 "누가 옆에서 돌볼까" 하는 부분입니다.\n하루 간병비가 적지 않아 한 달만 이어져도 가족분들 부담이 정말 커지거든요.\n간병인 사용일당이나 요양 대비가 현재 준비돼 있는지 한 번 점검해 보시겠습니까?',
+      tip: '본인 걱정보다 "자녀·가족에게 짐 주지 않기" 메시지가 공감이 큽니다.'
+    },
+    {
+      id: 'n2', cat: '간병·치매', tone: '친근',
+      title: '5060 고객용 현실 대화',
+      body: '{고객}님, 주변 보면 부모님 간병 한 번 겪고 나서 본인 걸 바로 알아보시는 분들이 많더라고요.\n다행히 요즘은 건강하실 때 미리 준비하면 부담을 많이 나눌 수 있어요.\n간병비 기준으로 가볍게 한 장 비교해서 보여 드릴까요?',
+      tip: '부모님·지인 경험 얘기가 나오면 바로 이어 가기 좋은 멘트입니다.'
+    },
+    {
+      id: 'f1', cat: '화재보험', tone: '정중',
+      title: '상가·점포 사장님 첫 제안',
+      body: '사장님, 안녕하세요. KGA에셋 채움지사 {설계사}입니다.\n가게 운영하시면서 화재는 확률이 낮아도 한 번 나면 내 가게뿐 아니라 옆집·건물 배상까지 크게 이어질 수 있습니다.\n건축물대장 기준으로 임대/임차 조건에 맞게 꼭 필요한 배상책임·시설·집기만 빠짐없이 설계해 드릴까요?',
+      tip: '주택·상가 모두 "내 피해 + 남의 피해(배상)" 두 축으로 설명하세요.'
+    },
+    {
+      id: 'f2', cat: '화재보험', tone: '짧은 카톡',
+      title: '임차인/건물주 구분 체크 문자',
+      body: '{고객}님, 화재보험은 자가·임차·임대(건물주)에 따라 꼭 넣어야 할 특약이 달라집니다.\n아래 주소·면적·업종만 알려 주시면 보험사별 비교 견적을 깔끔하게 뽑아 드릴게요!',
+      tip: '화재보험 설계의뢰서 자판기 링크를 함께 보내면 바로 회신이 옵니다.'
+    },
+    {
+      id: 'f3', cat: '화재보험', tone: '친근',
+      title: '아파트·주택 급배수 누수 화법',
+      body: '{고객}님, 집에서 화재만큼 자주 터지는 게 윗집·아랫집 누수 사고더라고요.\n관리비에 포함된 단체 화재보험은 내 집 가재도구나 누수 배상이 부족한 경우가 많아서, 집에 맞는 개인 주택화재로 한 번만 체크해 보셔도 정말 안심됩니다.',
+      tip: '아파트 고객은 "불"보다 "누수·아랫집 배상" 얘기에 훨씬 크게 반응합니다.'
+    },
+    {
+      id: 'r1', cat: '리크루팅', tone: '친근',
+      title: '시간 자유·N잡 관심자 첫 연락',
+      body: '{고객}님, 안녕하세요! KGA에셋 채움지사 {설계사}입니다.\n요즘 본업 외에 시간 자유롭게 일할 수 있는 일 알아보시는 분들이 많더라고요.\n채움지사에서는 처음부터 강요나 부담 없이, 차근차근 배우면서 일하는 방식으로 운영하고 있습니다. 궁금하신 점 있으면 가볍게 차 한 잔하며 얘기 나눠 보실래요?',
+      tip: '소득을 과장하지 말고 "배우는 방식·시간 유연성·함께하는 분위기"를 강조하세요.'
+    },
+    {
+      id: 'r2', cat: '리크루팅', tone: '정중',
+      title: '투명한 정산·체계적 교육 강조',
+      body: '안녕하세요, {고객}님. KGA에셋 채움지사 {설계사}입니다.\n보험 업무에 관심이 있으셔도 혼자 시작하기 막막하실 수 있습니다.\n저희 지사는 수수료 정산 기준을 투명하게 안내드리고, 초보 설계사분들도 고객 상담과 설계를 바로 익히실 수 있게 동행 코칭을 지원합니다. 편하신 시간에 지사 분위기 한 번 보러 오시겠습니까?',
+      tip: '특정 수당률 단정 대신 "투명한 정산 기준 안내"로 안전하게 표현하세요.'
+    },
+    {
+      id: 'r3', cat: '리크루팅', tone: '짧은 카톡',
+      title: '경력단절/5060 새 출발 문자',
+      body: '{고객}님, 그동안 쌓으신 인생 경험과 사람 대하는 센스가 그대로 힘이 되는 일이 있습니다.\n정년 걱정 없이 내 일정에 맞춰 오래 할 수 있는 일, 한 번 가볍게 들어 보실 생각 있으신가요?',
+      tip: '긴 설명보다 "내 일정에 맞춰 오래 하는 일" 한 줄로 대화를 여세요.'
+    }
+  ];
+
+  let activeCat = '전체';
+  let activeTone = '전체';
+  let favs = [];
+  let customScripts = [];
+
+  try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch (_) {}
+  try { customScripts = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); } catch (_) {}
+  try {
+    const names = JSON.parse(localStorage.getItem(NAME_KEY) || '{}');
+    if (names.cust) document.getElementById('custName').value = names.cust;
+    if (names.agent) document.getElementById('agentName').value = names.agent;
+  } catch (_) {}
+
+  function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (_) {} }
+  function saveCustom() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customScripts)); } catch (_) {} }
+  function saveNames() {
+    try {
+      localStorage.setItem(NAME_KEY, JSON.stringify({
+        cust: document.getElementById('custName').value,
+        agent: document.getElementById('agentName').value
+      }));
+    } catch (_) {}
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function applyNames(text) {
+    const cust = document.getElementById('custName').value.trim() || '고객';
+    const agent = document.getElementById('agentName').value.trim() || '담당자';
+    return String(text || '').replace(/\{고객\}/g, cust).replace(/\{설계사\}/g, agent);
+  }
+
+  function copyText(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    toast(ok ? '복사됐어요! 카톡이나 문자에 붙여 넣으세요.' : '본문을 길게 눌러 복사해 주세요.');
+  }
+
+  function allScripts() {
+    return [...customScripts, ...BUILTIN];
+  }
+
+  function filteredScripts() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    return allScripts().filter(s => {
+      if (activeCat === '즐겨찾기' && !favs.includes(s.id)) return false;
+      if (activeCat !== '전체' && activeCat !== '즐겨찾기' && s.cat !== activeCat) return false;
+      if (activeTone !== '전체' && s.tone !== activeTone) return false;
+      if (q) {
+        const hay = `${s.cat} ${s.tone} ${s.title} ${s.body} ${s.tip || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderStrips() {
+    const catStrip = document.getElementById('catStrip');
+    catStrip.innerHTML = '';
+    CATEGORIES.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (activeCat === cat ? ' on' : '');
+      btn.textContent = cat === '즐겨찾기' ? `★ 즐겨찾기(${favs.length})` : cat;
+      btn.addEventListener('click', () => {
+        activeCat = cat;
+        renderStrips();
+        renderList();
+      });
+      catStrip.appendChild(btn);
+    });
+
+    const toneStrip = document.getElementById('toneStrip');
+    toneStrip.innerHTML = '';
+    TONES.forEach(t => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (activeTone === t ? ' on' : '');
+      btn.textContent = t === '전체' ? '모든 톤' : t;
+      btn.addEventListener('click', () => {
+        activeTone = t;
+        renderStrips();
+        renderList();
+      });
+      toneStrip.appendChild(btn);
+    });
+  }
+
+  function renderCard(s) {
+    const card = document.createElement('article');
+    card.className = 's-card';
+    const isFav = favs.includes(s.id);
+    const bodyText = applyNames(s.body);
+
+    const top = document.createElement('div');
+    top.className = 's-top';
+
+    const left = document.createElement('div');
+    left.style.minWidth = '0';
+    const meta = document.createElement('div');
+    meta.className = 's-meta';
+    const cTag = document.createElement('span');
+    cTag.className = 'tag cat';
+    cTag.textContent = s.cat;
+    const tTag = document.createElement('span');
+    tTag.className = 'tag';
+    tTag.textContent = s.tone;
+    meta.append(cTag, tTag);
+    if (s.custom) {
+      const myTag = document.createElement('span');
+      myTag.className = 'tag';
+      myTag.textContent = '내 화법';
+      meta.appendChild(myTag);
+    }
+
+    const title = document.createElement('h2');
+    title.className = 's-title';
+    title.textContent = s.title;
+    left.append(meta, title);
+
+    const favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = 'icon-btn' + (isFav ? ' fav' : '');
+    favBtn.setAttribute('aria-label', isFav ? '즐겨찾기 해제' : '즐겨찾기 추가');
+    favBtn.textContent = isFav ? '★' : '☆';
+    favBtn.addEventListener('click', () => {
+      const idx = favs.indexOf(s.id);
+      if (idx >= 0) favs.splice(idx, 1);
+      else favs.push(s.id);
+      saveFavs();
+      renderStrips();
+      renderList();
+    });
+
+    top.append(left, favBtn);
+
+    const body = document.createElement('p');
+    body.className = 's-body';
+    body.textContent = bodyText;
+
+    card.append(top, body);
+
+    if (s.tip) {
+      const tip = document.createElement('p');
+      tip.className = 's-tip';
+      tip.textContent = `팁: ${s.tip}`;
+      card.appendChild(tip);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 's-actions';
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn primary';
+    copyBtn.textContent = '이 화법 복사하기';
+    copyBtn.addEventListener('click', () => copyText(bodyText));
+    actions.appendChild(copyBtn);
+
+    if (s.custom) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn danger';
+      delBtn.textContent = '삭제';
+      delBtn.addEventListener('click', () => {
+        customScripts = customScripts.filter(x => x.id !== s.id);
+        favs = favs.filter(id => id !== s.id);
+        saveCustom();
+        saveFavs();
+        renderStrips();
+        renderList();
+        toast('내 화법을 삭제했어요.');
+      });
+      actions.appendChild(delBtn);
+    }
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  function renderList(onlyOne) {
+    const list = document.getElementById('scriptList');
+    const items = onlyOne ? [onlyOne] : filteredScripts();
+    document.getElementById('countLbl').textContent = `${items.length}개`;
+    list.innerHTML = '';
+    if (items.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = '조건에 맞는 화법이 없어요. 다른 카테고리나 검색어를 눌러 보세요.';
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(s => list.appendChild(renderCard(s)));
+  }
+
+  document.getElementById('custName').addEventListener('input', () => { saveNames(); renderList(); });
+  document.getElementById('agentName').addEventListener('input', () => { saveNames(); renderList(); });
+  document.getElementById('searchInput').addEventListener('input', () => renderList());
+
+  document.getElementById('randomBtn').addEventListener('click', () => {
+    const pool = filteredScripts();
+    const src = pool.length ? pool : allScripts();
+    const pick = src[Math.floor(Math.random() * src.length)];
+    renderList(pick);
+    toast('랜덤 화법 1개를 뽑았어요! 다시 전체를 보려면 필터를 누르세요.');
+  });
+
+  const addForm = document.getElementById('addForm');
+  const toggleAddBtn = document.getElementById('toggleAddBtn');
+  toggleAddBtn.addEventListener('click', () => {
+    const hidden = addForm.classList.toggle('hidden');
+    toggleAddBtn.textContent = hidden ? '열기' : '접기';
+  });
+
+  document.getElementById('saveCustomBtn').addEventListener('click', () => {
+    const cat = document.getElementById('newCat').value;
+    const tone = document.getElementById('newTone').value;
+    const title = document.getElementById('newTitle').value.trim();
+    const body = document.getElementById('newBody').value.trim();
+    const tip = document.getElementById('newTip').value.trim();
+    if (!title || !body) {
+      toast('제목과 본문을 입력해 주세요.');
+      return;
+    }
+    customScripts.unshift({
+      id: 'u_' + Date.now(),
+      cat, tone, title, body, tip, custom: true
+    });
+    saveCustom();
+    document.getElementById('newTitle').value = '';
+    document.getElementById('newBody').value = '';
+    document.getElementById('newTip').value = '';
+    activeCat = '전체';
+    activeTone = '전체';
+    renderStrips();
+    renderList();
+    toast('나만의 화법이 저장됐어요!');
+  });
+
+  renderStrips();
+  renderList();
+})();
+</script>
+</body>
+</html>

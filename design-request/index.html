@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보험가입 설계의뢰 자판기</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --ok: #12805C;
+  --ok-bg: #E8F5EF;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --bad: #C02626;
+  --bad-bg: #FEECEC;
+  --accent: #1D4ED8;
+  --accent-bg: #EFF6FF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --ok: #4ADE80;
+    --ok-bg: rgb(74 222 128 / .14);
+    --warn: #FBBF24;
+    --warn-bg: rgb(251 191 36 / .14);
+    --bad: #F87171;
+    --bad-bg: rgb(248 113 113 / .14);
+    --accent: #60A5FA;
+    --accent-bg: rgb(96 165 250 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: 16px 16px calc(120px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+header {
+  padding: 4px 2px 2px;
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.safe-note {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.card-warn {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--bad);
+  background: var(--bad-bg);
+  padding: 8px 11px;
+  border-radius: 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 420px) {
+  .grid.stack-sm { grid-template-columns: 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field.full { grid-column: 1 / -1; }
+label, .lbl {
+  font-size: 12.5px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+textarea {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  outline: none;
+  transition: box-shadow 140ms ease-out;
+}
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.seg {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 0 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.chip:active, .btn:active, .toggle-pill:active { transform: scale(.97); }
+.chip.on {
+  background: var(--key);
+  color: var(--on-key);
+}
+.toggle-pill {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out;
+}
+.toggle-pill.on {
+  background: var(--key);
+  color: var(--on-key);
+}
+.hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hist-item {
+  background: var(--ground);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hist-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.del-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--bad);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+.add-btn {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.add-btn:active { transform: scale(.98); }
+.preview {
+  white-space: pre-wrap;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  min-height: 120px;
+  margin: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn {
+  appearance: none;
+  border: 0;
+  min-height: 50px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.btn.primary {
+  background: var(--key);
+  color: var(--on-key);
+  grid-column: 1 / -1;
+}
+.btn.secondary {
+  background: var(--fill);
+  color: var(--text);
+}
+.btn.danger {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--ground);
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+}
+.sticky-inner {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  gap: 10px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key);
+  color: var(--on-key);
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 30;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.hidden { display: none !important; }
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.confirm-box {
+  background: var(--bad-bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--bad);
+}
+.confirm-row {
+  display: flex;
+  gap: 8px;
+}
+.confirm-row button {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm-cancel { background: var(--card); color: var(--text); }
+.confirm-ok { background: var(--bad); color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>보험가입 설계의뢰 자판기</h1>
+    <p class="subtitle">종이 설계의뢰서 양식 그대로, 필요한 항목만 눌러서 카톡·문자 전송용 텍스트를 바로 만들어요.</p>
+  </header>
+
+  <div class="safe-note">
+    <strong>비밀번호</strong> 칸은 뺐으며, 입력한 <strong>주민등록번호 전체(13자리)</strong>는 서버나 클라우드에 저장되지 않고 이 화면 안에서만 만들어집니다. 카톡·문자 전송 전 받는 사람을 꼭 확인하시고, 사용 후에는 <strong>처음부터 비우기</strong>를 눌러 주세요.
+  </div>
+
+  <!-- 1. 설계사 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">담당 설계사</h2>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="agentName">설계사 성명</label>
+        <input id="agentName" type="text" placeholder="예: 이경실">
+      </div>
+      <div class="field">
+        <label for="agentCode">설계사 코드 (선택)</label>
+        <input id="agentCode" type="text" placeholder="필요 시 입력">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 계약자 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">계약자</h2>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="cName">성명</label>
+        <input id="cName" type="text" placeholder="홍길동">
+      </div>
+      <div class="field full">
+        <label for="cRrn">주민등록번호 (13자리)</label>
+        <input id="cRrn" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="예: 750315-1234567">
+      </div>
+      <div class="field full">
+        <span class="lbl">성별</span>
+        <div class="seg" data-group="cGender">
+          <button type="button" class="chip" data-val="남">남</button>
+          <button type="button" class="chip" data-val="여">여</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cHeight">키 (cm)</label>
+        <input id="cHeight" type="number" inputmode="decimal" placeholder="예: 170">
+      </div>
+      <div class="field">
+        <label for="cWeight">몸무게 (kg)</label>
+        <input id="cWeight" type="number" inputmode="decimal" placeholder="예: 65">
+      </div>
+      <div class="field full">
+        <label for="cPhone">연락처</label>
+        <input id="cPhone" type="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label for="cJob">직업</label>
+        <input id="cJob" type="text" placeholder="예: 사무직">
+      </div>
+      <div class="field">
+        <label for="cDuty">하는 일</label>
+        <input id="cDuty" type="text" placeholder="예: 내근·관리">
+      </div>
+      <div class="field full">
+        <span class="lbl">운전 유무</span>
+        <div class="seg" data-group="cDrive">
+          <button type="button" class="chip" data-val="유">유</button>
+          <button type="button" class="chip" data-val="무">무</button>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="cAddr">주소</label>
+        <input id="cAddr" type="text" placeholder="시/구/동까지만 적으셔도 돼요">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 피보험자 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">피보험자</h2>
+      <button type="button" id="sameInsuredBtn" class="toggle-pill on">계약자와 동일</button>
+    </div>
+    <div id="insuredFields" class="grid hidden">
+      <div class="field">
+        <label for="iName">성명</label>
+        <input id="iName" type="text" placeholder="피보험자 성명">
+      </div>
+      <div class="field full">
+        <label for="iRrn">주민등록번호 (13자리)</label>
+        <input id="iRrn" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="예: 020510-3456789">
+      </div>
+      <div class="field full">
+        <span class="lbl">성별</span>
+        <div class="seg" data-group="iGender">
+          <button type="button" class="chip" data-val="남">남</button>
+          <button type="button" class="chip" data-val="여">여</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="iHeight">키 (cm)</label>
+        <input id="iHeight" type="number" inputmode="decimal" placeholder="예: 162">
+      </div>
+      <div class="field">
+        <label for="iWeight">몸무게 (kg)</label>
+        <input id="iWeight" type="number" inputmode="decimal" placeholder="예: 55">
+      </div>
+      <div class="field full">
+        <label for="iPhone">연락처</label>
+        <input id="iPhone" type="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label for="iJob">직업</label>
+        <input id="iJob" type="text" placeholder="예: 학생·주부">
+      </div>
+      <div class="field">
+        <label for="iDuty">하는 일</label>
+        <input id="iDuty" type="text" placeholder="세부 업무">
+      </div>
+      <div class="field full">
+        <span class="lbl">운전 유무</span>
+        <div class="seg" data-group="iDrive">
+          <button type="button" class="chip" data-val="유">유</button>
+          <button type="button" class="chip" data-val="무">무</button>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="iAddr">주소</label>
+        <input id="iAddr" type="text" placeholder="시/구/동까지만 적으셔도 돼요">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 보험기간 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">보험기간</h2>
+    </div>
+    <div class="field">
+      <span class="lbl">납입기간</span>
+      <div class="seg" data-quick="payPeriod">
+        <button type="button" class="chip" data-val="10년">10년</button>
+        <button type="button" class="chip" data-val="15년">15년</button>
+        <button type="button" class="chip" data-val="20년">20년</button>
+        <button type="button" class="chip" data-val="25년">25년</button>
+        <button type="button" class="chip" data-val="30년">30년</button>
+        <button type="button" class="chip" data-val="전기납">전기납</button>
+      </div>
+      <input id="payPeriod" type="text" placeholder="직접 입력 (예: 20년)">
+    </div>
+    <div class="field">
+      <span class="lbl">보험기간</span>
+      <div class="seg" data-quick="insPeriod">
+        <button type="button" class="chip" data-val="80세">80세</button>
+        <button type="button" class="chip" data-val="90세">90세</button>
+        <button type="button" class="chip" data-val="100세">100세</button>
+        <button type="button" class="chip" data-val="종신">종신</button>
+        <button type="button" class="chip" data-val="20년">20년</button>
+      </div>
+      <input id="insPeriod" type="text" placeholder="직접 입력 (예: 100세)">
+    </div>
+    <div class="field">
+      <span class="lbl">환급 유무</span>
+      <div class="seg" data-group="refund">
+        <button type="button" class="chip" data-val="유">유 (해약환급형)</button>
+        <button type="button" class="chip" data-val="무">무 (무해지/순수)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 병력사항 - 최근 3개월 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">최근 3개월 이내 병원 방문</h2>
+      <button type="button" id="h3NoneBtn" class="toggle-pill on">없음</button>
+    </div>
+    <p class="card-desc">언제, 치료부위(왼·오 구분), 치료내용·횟수, 드시는 약, 질병명(고혈압·고지혈·당뇨 포함)</p>
+    <p class="card-warn">대장 용종, 백내장 등 모두 기재해 주세요.</p>
+    <div id="h3Area" class="hidden">
+      <div class="seg" style="margin-bottom:10px">
+        <button type="button" class="chip quick-h3" data-val="고혈압">+ 고혈압</button>
+        <button type="button" class="chip quick-h3" data-val="고지혈증">+ 고지혈증</button>
+        <button type="button" class="chip quick-h3" data-val="당뇨">+ 당뇨</button>
+        <button type="button" class="chip quick-h3" data-val="대장 용종">+ 대장 용종</button>
+        <button type="button" class="chip quick-h3" data-val="백내장">+ 백내장</button>
+      </div>
+      <div id="h3List" class="hist-list"></div>
+      <button type="button" id="addH3Btn" class="add-btn" style="margin-top:10px">+ 방문 이력 추가</button>
+    </div>
+  </section>
+
+  <!-- 6. 병력사항 - 5년 이내 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">5년 이내 입원 / 수술 / 드시는 약</h2>
+      <button type="button" id="h5NoneBtn" class="toggle-pill on">없음</button>
+    </div>
+    <p class="card-desc">언제, 치료부위(왼·오 구분), 치료내용, 입원·수술 여부, 질병명</p>
+    <p class="card-warn">5년 이내 암, 뇌, 심장, 만성 간경변, 신장투석 관련 내용 필수 고지</p>
+    <div id="h5Area" class="hidden">
+      <div class="seg" style="margin-bottom:10px">
+        <button type="button" class="chip quick-h5" data-val="암">+ 암</button>
+        <button type="button" class="chip quick-h5" data-val="뇌혈관질환">+ 뇌혈관</button>
+        <button type="button" class="chip quick-h5" data-val="심장질환">+ 심장</button>
+        <button type="button" class="chip quick-h5" data-val="만성 간경변">+ 만성 간경변</button>
+        <button type="button" class="chip quick-h5" data-val="신장투석">+ 신장투석</button>
+      </div>
+      <div id="h5List" class="hist-list"></div>
+      <button type="button" id="addH5Btn" class="add-btn" style="margin-top:10px">+ 입원·수술·약 이력 추가</button>
+    </div>
+  </section>
+
+  <!-- 7. 담보특약 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">담보특약</h2>
+    </div>
+    <p class="card-desc">추가하고 싶은 보장을 누르거나 직접 적어 주세요.</p>
+    <div class="seg" id="riderChips">
+      <button type="button" class="chip" data-val="암 진단비">암 진단비</button>
+      <button type="button" class="chip" data-val="뇌·심장 진단비">뇌·심장 진단비</button>
+      <button type="button" class="chip" data-val="질병·상해 수술비">수술비</button>
+      <button type="button" class="chip" data-val="입원일당">입원일당</button>
+      <button type="button" class="chip" data-val="간병인/간병비">간병인</button>
+      <button type="button" class="chip" data-val="운전자특약">운전자특약</button>
+      <button type="button" class="chip" data-val="치매/요양">치매/요양</button>
+      <button type="button" class="chip" data-val="실손보험">실손보험</button>
+    </div>
+    <textarea id="riderMemo" placeholder="원하시는 보장 금액·특약·예산(월 보험료) 등을 자유롭게 적어 주세요."></textarea>
+  </section>
+
+  <!-- 8. 결과 미리보기 -->
+  <section class="card" id="previewCard">
+    <div class="card-head">
+      <h2 class="card-title">완성본 미리보기</h2>
+      <button type="button" id="maskRrnBtn" class="toggle-pill">전체 표시 중</button>
+    </div>
+    <pre id="preview" class="preview"></pre>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copyBtn">카톡·문자용 내용 복사하기</button>
+      <a class="btn secondary" id="downloadBtn" download="보험가입_설계의뢰서.txt" href="#">텍스트 파일 저장</a>
+      <button type="button" class="btn danger" id="resetAskBtn">처음부터 비우기</button>
+    </div>
+    <div id="resetConfirm" class="confirm-box hidden">
+      <span>입력한 내용을 모두 비울까요?</span>
+      <div class="confirm-row">
+        <button type="button" class="confirm-cancel" id="resetCancelBtn">유지</button>
+        <button type="button" class="confirm-ok" id="resetOkBtn">비우기</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <button type="button" class="btn secondary" id="jumpPreviewBtn" style="flex:0 0 112px">미리보기</button>
+    <button type="button" class="btn primary" id="stickyCopyBtn" style="flex:1">설계의뢰서 복사하기</button>
+  </div>
+</div>
+
+<div id="toast" class="toast">복사됐어요! 카톡이나 문자에 붙여 넣으세요.</div>
+
+<script>
+(function () {
+  const SKEY = 'design_req_draft_v1';
+  const state = {
+    agentName: '', agentCode: '',
+    cName: '', cRrn: '', cGender: '', cHeight: '', cWeight: '', cPhone: '', cJob: '', cDuty: '', cDrive: '', cAddr: '',
+    sameInsured: true,
+    iName: '', iRrn: '', iGender: '', iHeight: '', iWeight: '', iPhone: '', iJob: '', iDuty: '', iDrive: '', iAddr: '',
+    payPeriod: '', insPeriod: '', refund: '',
+    h3None: true, h3: [],
+    h5None: true, h5: [],
+    riders: [], riderMemo: '',
+    maskRrn: false
+  };
+
+  function loadDraft() {
+    try {
+      const raw = sessionStorage.getItem(SKEY);
+      if (raw) Object.assign(state, JSON.parse(raw));
+    } catch (_) {}
+  }
+  function saveDraft() {
+    try { sessionStorage.setItem(SKEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  const textIds = [
+    'agentName','agentCode',
+    'cName','cRrn','cHeight','cWeight','cPhone','cJob','cDuty','cAddr',
+    'iName','iRrn','iHeight','iWeight','iPhone','iJob','iDuty','iAddr',
+    'payPeriod','insPeriod','riderMemo'
+  ];
+
+  function formatRrn(val) {
+    const digits = String(val || '').replace(/\D/g, '').slice(0, 13);
+    if (digits.length > 6) return `${digits.slice(0, 6)}-${digits.slice(6)}`;
+    return digits;
+  }
+
+  function displayRrn(val) {
+    const f = formatRrn(val);
+    if (!f) return '';
+    if (!state.maskRrn) return f;
+    const digits = f.replace(/\D/g, '');
+    if (digits.length <= 6) return digits;
+    return `${digits.slice(0, 6)}-${digits[6]}${'*'.repeat(Math.max(0, digits.length - 7))}`;
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function makeH3Item(disease = '') {
+    return { date: '', part: '', detail: '', med: '', disease };
+  }
+  function makeH5Item(disease = '') {
+    return { date: '', part: '', detail: '', kind: '', disease };
+  }
+
+  function renderH3() {
+    const list = document.getElementById('h3List');
+    list.innerHTML = '';
+    state.h3.forEach((row, idx) => {
+      const box = document.createElement('div');
+      box.className = 'hist-item';
+      box.innerHTML = `
+        <div class="hist-top">
+          <span>방문 이력 ${idx + 1}</span>
+          <button type="button" class="del-btn" data-del="h3" data-idx="${idx}">삭제</button>
+        </div>
+        <div class="pair">
+          <input type="text" placeholder="날짜(기간)" data-arr="h3" data-idx="${idx}" data-k="date" value="${esc(row.date)}">
+          <input type="text" placeholder="부위(좌/우)" data-arr="h3" data-idx="${idx}" data-k="part" value="${esc(row.part)}">
+        </div>
+        <input type="text" placeholder="질병명 (예: 고혈압, 위염)" data-arr="h3" data-idx="${idx}" data-k="disease" value="${esc(row.disease)}">
+        <input type="text" placeholder="치료내용 및 횟수" data-arr="h3" data-idx="${idx}" data-k="detail" value="${esc(row.detail)}">
+        <input type="text" placeholder="약 복용 여부 (예: 매일 복용 / 없음)" data-arr="h3" data-idx="${idx}" data-k="med" value="${esc(row.med)}">
+      `;
+      list.appendChild(box);
+    });
+  }
+
+  function renderH5() {
+    const list = document.getElementById('h5List');
+    list.innerHTML = '';
+    state.h5.forEach((row, idx) => {
+      const box = document.createElement('div');
+      box.className = 'hist-item';
+      box.innerHTML = `
+        <div class="hist-top">
+          <span>중요 이력 ${idx + 1}</span>
+          <button type="button" class="del-btn" data-del="h5" data-idx="${idx}">삭제</button>
+        </div>
+        <div class="pair">
+          <input type="text" placeholder="날짜(기간)" data-arr="h5" data-idx="${idx}" data-k="date" value="${esc(row.date)}">
+          <input type="text" placeholder="부위(좌/우)" data-arr="h5" data-idx="${idx}" data-k="part" value="${esc(row.part)}">
+        </div>
+        <input type="text" placeholder="질병명" data-arr="h5" data-idx="${idx}" data-k="disease" value="${esc(row.disease)}">
+        <div class="pair">
+          <input type="text" placeholder="입원/수술/약복용" data-arr="h5" data-idx="${idx}" data-k="kind" value="${esc(row.kind)}">
+          <input type="text" placeholder="치료내용" data-arr="h5" data-idx="${idx}" data-k="detail" value="${esc(row.detail)}">
+        </div>
+      `;
+      list.appendChild(box);
+    });
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function buildText() {
+    const lines = [];
+    lines.push('[보험가입 설계의뢰서]');
+    if (state.agentName || state.agentCode) {
+      const a = [state.agentName, state.agentCode ? `코드 ${state.agentCode}` : ''].filter(Boolean).join(' / ');
+      lines.push(`담당 설계사: ${a}`);
+    }
+    lines.push('');
+    lines.push('1. 계약자');
+    const cBasic = [
+      state.cName || '미입력',
+      state.cGender ? `(${state.cGender})` : ''
+    ].filter(Boolean).join(' ');
+    lines.push(`- 성명: ${cBasic}`);
+    if (state.cRrn) lines.push(`- 주민등록번호: ${displayRrn(state.cRrn)}`);
+    if (state.cHeight || state.cWeight) lines.push(`- 신체: ${state.cHeight || '-'}cm / ${state.cWeight || '-'}kg`);
+    if (state.cPhone) lines.push(`- 연락처: ${state.cPhone}`);
+    if (state.cJob || state.cDuty) lines.push(`- 직업/하는일: ${state.cJob || '-'} / ${state.cDuty || '-'}`);
+    if (state.cDrive) lines.push(`- 운전유무: ${state.cDrive}`);
+    if (state.cAddr) lines.push(`- 주소: ${state.cAddr}`);
+
+    lines.push('');
+    lines.push('2. 피보험자');
+    if (state.sameInsured) {
+      lines.push('- 계약자와 동일');
+    } else {
+      const iBasic = [
+        state.iName || '미입력',
+        state.iGender ? `(${state.iGender})` : ''
+      ].filter(Boolean).join(' ');
+      lines.push(`- 성명: ${iBasic}`);
+      if (state.iRrn) lines.push(`- 주민등록번호: ${displayRrn(state.iRrn)}`);
+      if (state.iHeight || state.iWeight) lines.push(`- 신체: ${state.iHeight || '-'}cm / ${state.iWeight || '-'}kg`);
+      if (state.iPhone) lines.push(`- 연락처: ${state.iPhone}`);
+      if (state.iJob || state.iDuty) lines.push(`- 직업/하는일: ${state.iJob || '-'} / ${state.iDuty || '-'}`);
+      if (state.iDrive) lines.push(`- 운전유무: ${state.iDrive}`);
+      if (state.iAddr) lines.push(`- 주소: ${state.iAddr}`);
+    }
+
+    lines.push('');
+    lines.push('3. 보험기간');
+    lines.push(`- 납입기간: ${state.payPeriod || '미입력'} / 보험기간: ${state.insPeriod || '미입력'} / 환급유무: ${state.refund || '미입력'}`);
+
+    lines.push('');
+    lines.push('4. 병력사항');
+    lines.push('[최근 3개월 이내 병원 방문]');
+    if (state.h3None || state.h3.length === 0) {
+      lines.push('- 없음');
+    } else {
+      state.h3.forEach((r, i) => {
+        const parts = [
+          r.date && `기간: ${r.date}`,
+          r.part && `부위: ${r.part}`,
+          r.disease && `질병명: ${r.disease}`,
+          r.detail && `치료: ${r.detail}`,
+          r.med && `약: ${r.med}`
+        ].filter(Boolean).join(' | ');
+        lines.push(`${i + 1}) ${parts || '세부 미입력'}`);
+      });
+    }
+
+    lines.push('[5년 이내 입원·수술·약 복용]');
+    if (state.h5None || state.h5.length === 0) {
+      lines.push('- 없음');
+    } else {
+      state.h5.forEach((r, i) => {
+        const parts = [
+          r.date && `기간: ${r.date}`,
+          r.part && `부위: ${r.part}`,
+          r.disease && `질병명: ${r.disease}`,
+          r.kind && `구분: ${r.kind}`,
+          r.detail && `치료: ${r.detail}`
+        ].filter(Boolean).join(' | ');
+        lines.push(`${i + 1}) ${parts || '세부 미입력'}`);
+      });
+    }
+
+    lines.push('');
+    lines.push('5. 담보특약 및 요청사항');
+    if (state.riders.length) lines.push(`- 선택 특약: ${state.riders.join(', ')}`);
+    if (state.riderMemo.trim()) lines.push(`- 추가 내용: ${state.riderMemo.trim()}`);
+    if (!state.riders.length && !state.riderMemo.trim()) lines.push('- 별도 요청 없음');
+
+    return lines.join('\n');
+  }
+
+  let dlUrl = '';
+  function syncUI() {
+    textIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.value !== (state[id] || '')) el.value = state[id] || '';
+    });
+
+    document.querySelectorAll('.seg[data-group]').forEach(seg => {
+      const k = seg.dataset.group;
+      seg.querySelectorAll('.chip').forEach(btn => {
+        btn.classList.toggle('on', state[k] === btn.dataset.val);
+      });
+    });
+
+    document.querySelectorAll('.seg[data-quick]').forEach(seg => {
+      const k = seg.dataset.quick;
+      seg.querySelectorAll('.chip').forEach(btn => {
+        btn.classList.toggle('on', state[k] === btn.dataset.val);
+      });
+    });
+
+    document.querySelectorAll('#riderChips .chip').forEach(btn => {
+      btn.classList.toggle('on', state.riders.includes(btn.dataset.val));
+    });
+
+    const sameBtn = document.getElementById('sameInsuredBtn');
+    sameBtn.classList.toggle('on', state.sameInsured);
+    sameBtn.textContent = state.sameInsured ? '계약자와 동일' : '별도 입력';
+    document.getElementById('insuredFields').classList.toggle('hidden', state.sameInsured);
+
+    const h3NoneBtn = document.getElementById('h3NoneBtn');
+    h3NoneBtn.classList.toggle('on', state.h3None);
+    h3NoneBtn.textContent = state.h3None ? '없음' : '있음 (입력)';
+    document.getElementById('h3Area').classList.toggle('hidden', state.h3None);
+
+    const h5NoneBtn = document.getElementById('h5NoneBtn');
+    h5NoneBtn.classList.toggle('on', state.h5None);
+    h5NoneBtn.textContent = state.h5None ? '없음' : '있음 (입력)';
+    document.getElementById('h5Area').classList.toggle('hidden', state.h5None);
+
+    const maskBtn = document.getElementById('maskRrnBtn');
+    maskBtn.classList.toggle('on', state.maskRrn);
+    maskBtn.textContent = state.maskRrn ? '뒷자리 가림' : '전체 표시 중';
+
+    const out = buildText();
+    document.getElementById('preview').textContent = out;
+
+    const dl = document.getElementById('downloadBtn');
+    if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = URL.createObjectURL(new Blob([out], { type: 'text/plain;charset=utf-8' }));
+    dl.href = dlUrl;
+  }
+
+  function copyOut() {
+    const out = buildText();
+    const ta = document.createElement('textarea');
+    ta.value = out;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, out.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    if (ok) {
+      toast('복사됐어요! 카톡이나 문자에 붙여 넣으세요.');
+    } else {
+      const pv = document.getElementById('preview');
+      const range = document.createRange();
+      range.selectNodeContents(pv);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      toast('전체 선택됐어요! 길게 눌러 복사하세요.');
+    }
+  }
+
+  loadDraft();
+  renderH3();
+  renderH5();
+  syncUI();
+
+  textIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (id === 'cRrn' || id === 'iRrn') {
+        const formatted = formatRrn(el.value);
+        state[id] = formatted;
+        if (el.value !== formatted) el.value = formatted;
+      } else {
+        state[id] = el.value;
+      }
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-group]').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const k = seg.dataset.group;
+      state[k] = state[k] === btn.dataset.val ? '' : btn.dataset.val;
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-quick]').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const k = seg.dataset.quick;
+      state[k] = btn.dataset.val;
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.getElementById('riderChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const v = btn.dataset.val;
+    const i = state.riders.indexOf(v);
+    if (i >= 0) state.riders.splice(i, 1);
+    else state.riders.push(v);
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('sameInsuredBtn').addEventListener('click', () => {
+    state.sameInsured = !state.sameInsured;
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('maskRrnBtn').addEventListener('click', () => {
+    state.maskRrn = !state.maskRrn;
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('h3NoneBtn').addEventListener('click', () => {
+    state.h3None = !state.h3None;
+    if (!state.h3None && state.h3.length === 0) {
+      state.h3.push(makeH3Item());
+      renderH3();
+    }
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('h5NoneBtn').addEventListener('click', () => {
+    state.h5None = !state.h5None;
+    if (!state.h5None && state.h5.length === 0) {
+      state.h5.push(makeH5Item());
+      renderH5();
+    }
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('addH3Btn').addEventListener('click', () => {
+    state.h3.push(makeH3Item());
+    renderH3();
+    saveDraft();
+    syncUI();
+  });
+  document.getElementById('addH5Btn').addEventListener('click', () => {
+    state.h5.push(makeH5Item());
+    renderH5();
+    saveDraft();
+    syncUI();
+  });
+
+  document.querySelectorAll('.quick-h3').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.h3None = false;
+      state.h3.push(makeH3Item(btn.dataset.val));
+      renderH3();
+      saveDraft();
+      syncUI();
+    });
+  });
+  document.querySelectorAll('.quick-h5').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.h5None = false;
+      state.h5.push(makeH5Item(btn.dataset.val));
+      renderH5();
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.body.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.dataset || !t.dataset.arr) return;
+    const arr = t.dataset.arr;
+    const idx = Number(t.dataset.idx);
+    const k = t.dataset.k;
+    if (state[arr] && state[arr][idx]) {
+      state[arr][idx][k] = t.value;
+      saveDraft();
+      document.getElementById('preview').textContent = buildText();
+    }
+  });
+
+  document.body.addEventListener('click', e => {
+    const btn = e.target.closest('.del-btn');
+    if (!btn) return;
+    const arr = btn.dataset.arr || btn.dataset.del;
+    const idx = Number(btn.dataset.idx);
+    state[arr].splice(idx, 1);
+    if (arr === 'h3') renderH3();
+    if (arr === 'h5') renderH5();
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', copyOut);
+  document.getElementById('stickyCopyBtn').addEventListener('click', copyOut);
+  document.getElementById('jumpPreviewBtn').addEventListener('click', () => {
+    document.getElementById('previewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('resetAskBtn').addEventListener('click', () => {
+    document.getElementById('resetConfirm').classList.remove('hidden');
+  });
+  document.getElementById('resetCancelBtn').addEventListener('click', () => {
+    document.getElementById('resetConfirm').classList.add('hidden');
+  });
+  document.getElementById('resetOkBtn').addEventListener('click', () => {
+    Object.keys(state).forEach(k => {
+      if (Array.isArray(state[k])) state[k] = [];
+      else if (k === 'maskRrn') state[k] = false;
+      else if (typeof state[k] === 'boolean') state[k] = true;
+      else state[k] = '';
+    });
+    sessionStorage.removeItem(SKEY);
+    renderH3();
+    renderH5();
+    syncUI();
+    document.getElementById('resetConfirm').classList.add('hidden');
+    toast('모두 비웠어요.');
+  });
+})();
+</script>
+</body>
+</html>

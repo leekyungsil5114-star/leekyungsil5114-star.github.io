@@ -462,9 +462,9 @@ textarea {
   <section class="card">
     <div class="card-head">
       <h2 class="card-title">피보험자</h2>
-      <button type="button" id="sameInsuredBtn" class="toggle-pill on">계약자와 동일</button>
+      <button type="button" id="sameInsuredBtn" class="toggle-pill">계약자와 동일</button>
     </div>
-    <div id="insuredFields" class="grid hidden">
+    <div id="insuredFields" class="grid">
       <div class="field">
         <label for="iName">성명</label>
         <input id="iName" type="text" placeholder="피보험자 성명">
@@ -645,11 +645,11 @@ textarea {
 
 <script>
 (function () {
-  const SKEY = 'design_req_draft_v1';
+  const SKEY = 'design_req_draft_v2';
   const state = {
     agentName: '', agentCode: '',
     cName: '', cRrn: '', cGender: '', cHeight: '', cWeight: '', cPhone: '', cJob: '', cDuty: '', cDrive: '', cAddr: '',
-    sameInsured: true,
+    sameInsured: false,
     iName: '', iRrn: '', iGender: '', iHeight: '', iWeight: '', iPhone: '', iJob: '', iDuty: '', iDrive: '', iAddr: '',
     payPeriod: '', insPeriod: '', refund: '',
     h3None: true, h3: [],
@@ -870,7 +870,7 @@ textarea {
 
     const sameBtn = document.getElementById('sameInsuredBtn');
     sameBtn.classList.toggle('on', state.sameInsured);
-    sameBtn.textContent = state.sameInsured ? '계약자와 동일' : '별도 입력';
+    sameBtn.textContent = state.sameInsured ? '계약자와 동일 ✓' : '계약자와 동일';
     document.getElementById('insuredFields').classList.toggle('hidden', state.sameInsured);
 
     const h3NoneBtn = document.getElementById('h3NoneBtn');
@@ -1081,7 +1081,7 @@ textarea {
   document.getElementById('resetOkBtn').addEventListener('click', () => {
     Object.keys(state).forEach(k => {
       if (Array.isArray(state[k])) state[k] = [];
-      else if (k === 'maskRrn') state[k] = false;
+      else if (k === 'maskRrn' || k === 'sameInsured') state[k] = false;
       else if (typeof state[k] === 'boolean') state[k] = true;
       else state[k] = '';
     });

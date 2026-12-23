@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>화재보험 설계의뢰서 자판기</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --ok: #12805C;
+  --ok-bg: #E8F5EF;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --bad: #C02626;
+  --bad-bg: #FEECEC;
+  --accent: #1D4ED8;
+  --accent-bg: #EFF6FF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --ok: #4ADE80;
+    --ok-bg: rgb(74 222 128 / .14);
+    --warn: #FBBF24;
+    --warn-bg: rgb(251 191 36 / .14);
+    --bad: #F87171;
+    --bad-bg: rgb(248 113 113 / .14);
+    --accent: #60A5FA;
+    --accent-bg: rgb(96 165 250 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: 16px 16px calc(120px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+header {
+  padding: 4px 2px 2px;
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.safe-note {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 420px) {
+  .grid.stack-sm { grid-template-columns: 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field.full { grid-column: 1 / -1; }
+label, .lbl {
+  font-size: 12.5px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+textarea {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  outline: none;
+  transition: box-shadow 140ms ease-out;
+}
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.seg {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 0 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.chip:active, .btn:active, .toggle-pill:active, .mini-btn:active { transform: scale(.97); }
+.chip.on {
+  background: var(--key);
+  color: var(--on-key);
+}
+.toggle-pill, .mini-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out;
+}
+.toggle-pill.on {
+  background: var(--key);
+  color: var(--on-key);
+}
+.preview {
+  white-space: pre-wrap;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  min-height: 120px;
+  margin: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn {
+  appearance: none;
+  border: 0;
+  min-height: 50px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.btn.primary {
+  background: var(--key);
+  color: var(--on-key);
+  grid-column: 1 / -1;
+}
+.btn.secondary {
+  background: var(--fill);
+  color: var(--text);
+}
+.btn.danger {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--ground);
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+}
+.sticky-inner {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  gap: 10px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key);
+  color: var(--on-key);
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 30;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.hidden { display: none !important; }
+.confirm-box {
+  background: var(--bad-bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--bad);
+}
+.confirm-row {
+  display: flex;
+  gap: 8px;
+}
+.confirm-row button {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm-cancel { background: var(--card); color: var(--text); }
+.confirm-ok { background: var(--bad); color: #fff; }
+.sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inline-hint {
+  font-size: 12px;
+  color: var(--faint);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>화재보험 설계의뢰서 자판기</h1>
+    <p class="subtitle">주택·상가·일반·공장 화재보험 설계 요청 내용을 폰에서 톡톡 눌러 카톡·문자 전송용으로 바로 만들어요.</p>
+  </header>
+
+  <div class="safe-note">
+    입력한 <strong>주민등록번호·사업자등록번호</strong>는 서버나 클라우드에 저장되지 않고 이 화면 안에서만 만들어집니다. 카톡·문자 전송 전 받는 사람을 꼭 확인하시고, 사용 후에는 <strong>처음부터 비우기</strong>를 눌러 주세요.
+  </div>
+
+  <!-- 1. 담당 설계사 / 유형 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">담당 설계사 · 가입 유형</h2>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="agentName">설계사 성명</label>
+        <input id="agentName" type="text" placeholder="예: 이경실">
+      </div>
+      <div class="field">
+        <label for="agentCode">설계사 코드 (선택)</label>
+        <input id="agentCode" type="text" placeholder="필요 시 입력">
+      </div>
+      <div class="field full">
+        <span class="lbl">화재보험 유형</span>
+        <div class="seg" data-group="fireType">
+          <button type="button" class="chip" data-val="주택화재">주택화재</button>
+          <button type="button" class="chip" data-val="상가·일반화재">상가·일반화재</button>
+          <button type="button" class="chip" data-val="공장·창고화재">공장·창고화재</button>
+          <button type="button" class="chip" data-val="아파트·빌라 단체">아파트·빌라 단체</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 계약자 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">계약자</h2>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="cName">성명 / 상호(법인명)</label>
+        <input id="cName" type="text" placeholder="예: 홍길동 또는 (주)채움상사">
+      </div>
+      <div class="field">
+        <label for="cPhone">연락처</label>
+        <input id="cPhone" type="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field full">
+        <label for="cId">주민등록번호(13자리) 또는 사업자등록번호(10자리)</label>
+        <input id="cId" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="예: 750315-1234567 또는 123-45-67890">
+      </div>
+      <div class="field full">
+        <label for="cAddr">주소</label>
+        <input id="cAddr" type="text" placeholder="도로명 주소 (동·호수까지)">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 피보험자 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">피보험자</h2>
+      <button type="button" id="sameInsuredBtn" class="toggle-pill">계약자와 동일</button>
+    </div>
+    <div id="insuredFields" class="grid">
+      <div class="field">
+        <label for="iName">성명 / 상호(법인명)</label>
+        <input id="iName" type="text" placeholder="피보험자 성명 또는 상호">
+      </div>
+      <div class="field">
+        <label for="iPhone">연락처</label>
+        <input id="iPhone" type="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field full">
+        <label for="iId">주민등록번호(13자리) 또는 사업자등록번호(10자리)</label>
+        <input id="iId" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="예: 800101-2345678 또는 123-45-67890">
+      </div>
+      <div class="field full">
+        <span class="lbl">계약자와의 관계</span>
+        <div class="seg" data-group="iRelation">
+          <button type="button" class="chip" data-val="본인">본인</button>
+          <button type="button" class="chip" data-val="가족">가족</button>
+          <button type="button" class="chip" data-val="임대인(건물주)">임대인(건물주)</button>
+          <button type="button" class="chip" data-val="임차인">임차인</button>
+          <button type="button" class="chip" data-val="법인/대표">법인/대표</button>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="iAddr">주소</label>
+        <input id="iAddr" type="text" placeholder="도로명 주소 (동·호수까지)">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 목적물(건물) 정보 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">목적물(건물) 정보</h2>
+      <button type="button" id="copyPropAddrBtn" class="mini-btn">계약자 주소 복사</button>
+    </div>
+    <div class="grid">
+      <div class="field full">
+        <label for="propAddr">목적물 소재지 (가입 주소)</label>
+        <input id="propAddr" type="text" placeholder="실제 보험에 가입할 건물·상가·주택 주소">
+      </div>
+      <div class="field full">
+        <span class="lbl">소유 구분</span>
+        <div class="seg" data-group="ownerType">
+          <button type="button" class="chip" data-val="자가">자가</button>
+          <button type="button" class="chip" data-val="임차">임차</button>
+          <button type="button" class="chip" data-val="임대(건물주)">임대(건물주)</button>
+        </div>
+      </div>
+      <div class="field full">
+        <span class="lbl">업종 · 용도</span>
+        <div class="seg" data-quick="usage">
+          <button type="button" class="chip" data-val="아파트/주택">아파트/주택</button>
+          <button type="button" class="chip" data-val="음식점/식당">음식점</button>
+          <button type="button" class="chip" data-val="카페/휴게음식점">카페</button>
+          <button type="button" class="chip" data-val="사무실">사무실</button>
+          <button type="button" class="chip" data-val="소매점/편의점">소매점</button>
+          <button type="button" class="chip" data-val="미용실/피부관리">미용실</button>
+          <button type="button" class="chip" data-val="학원/교습소">학원</button>
+          <button type="button" class="chip" data-val="창고">창고</button>
+          <button type="button" class="chip" data-val="공장/제조">공장</button>
+        </div>
+        <input id="usage" type="text" placeholder="직접 입력 (예: 한식 음식점, 의류 판매 등)">
+      </div>
+      <div class="field full">
+        <span class="lbl">건물 구조</span>
+        <div class="seg" data-group="structure">
+          <button type="button" class="chip" data-val="철근콘크리트조">철근콘크리트</button>
+          <button type="button" class="chip" data-val="철골조">철골조</button>
+          <button type="button" class="chip" data-val="조적조(벽돌)">조적조(벽돌)</button>
+          <button type="button" class="chip" data-val="목조">목조</button>
+          <button type="button" class="chip" data-val="샌드위치패널">샌드위치패널</button>
+          <button type="button" class="chip" data-val="기타">기타</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="areaPyeong">전용/가입 면적 (평)</label>
+        <input id="areaPyeong" type="number" inputmode="decimal" placeholder="예: 32">
+      </div>
+      <div class="field">
+        <label for="areaSqm">전용/가입 면적 (㎡)</label>
+        <input id="areaSqm" type="number" inputmode="decimal" placeholder="예: 105.7">
+      </div>
+      <div class="field">
+        <label for="totalFloors">건물 총 층수</label>
+        <input id="totalFloors" type="text" placeholder="예: 지하1층 ~ 지상5층">
+      </div>
+      <div class="field">
+        <label for="targetFloor">가입 해당 층</label>
+        <input id="targetFloor" type="text" placeholder="예: 1층 전체, 302호">
+      </div>
+      <div class="field full">
+        <label for="builtYear">사용승인일 / 준공연도 (선택)</label>
+        <input id="builtYear" type="text" placeholder="예: 2018년 5월 (건축물대장 기준)">
+      </div>
+      <div class="field full">
+        <span class="lbl">소방·방화 설비 (해당 항목 선택)</span>
+        <div class="seg" id="safetyChips">
+          <button type="button" class="chip" data-val="스프링클러">스프링클러</button>
+          <button type="button" class="chip" data-val="옥내소화전">옥내소화전</button>
+          <button type="button" class="chip" data-val="소화기 비치">소화기 비치</button>
+          <button type="button" class="chip" data-val="화재감지기">화재감지기</button>
+          <button type="button" class="chip" data-val="방화문/방화구획">방화구획</button>
+          <button type="button" class="chip" data-val="다중이용업소 해당">다중이용업소</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 가입 금액 · 보험기간 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">가입 금액 · 기간</h2>
+    </div>
+    <p class="card-desc">단위: 만원 (모르시는 칸은 비워 두시면 설계사가 산정합니다)</p>
+    <div class="grid">
+      <div class="field">
+        <label for="amtBuilding">건물 (만원)</label>
+        <input id="amtBuilding" type="text" inputmode="numeric" placeholder="예: 30,000">
+      </div>
+      <div class="field">
+        <label for="amtFacility">시설 · 집기비품 (만원)</label>
+        <input id="amtFacility" type="text" inputmode="numeric" placeholder="예: 5,000">
+      </div>
+      <div class="field">
+        <label for="amtMachine">기계장치 (만원)</label>
+        <input id="amtMachine" type="text" inputmode="numeric" placeholder="예: 3,000">
+      </div>
+      <div class="field">
+        <label for="amtStock">재고자산 · 가재도구 (만원)</label>
+        <input id="amtStock" type="text" inputmode="numeric" placeholder="예: 2,000">
+      </div>
+      <div class="field full">
+        <span class="lbl">희망 보험기간</span>
+        <div class="seg" data-quick="insPeriod">
+          <button type="button" class="chip" data-val="1년">1년</button>
+          <button type="button" class="chip" data-val="3년">3년</button>
+          <button type="button" class="chip" data-val="5년">5년</button>
+          <button type="button" class="chip" data-val="10년">10년</button>
+          <button type="button" class="chip" data-val="15년">15년</button>
+          <button type="button" class="chip" data-val="20년">20년</button>
+        </div>
+        <input id="insPeriod" type="text" placeholder="직접 입력 (예: 3년)">
+      </div>
+      <div class="field">
+        <span class="lbl">납입 주기</span>
+        <div class="seg" data-group="payCycle">
+          <button type="button" class="chip" data-val="월납">월납</button>
+          <button type="button" class="chip" data-val="연납">연납</button>
+          <button type="button" class="chip" data-val="일시납">일시납</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">환급 유형</span>
+        <div class="seg" data-group="refund">
+          <button type="button" class="chip" data-val="순수보장형">순수보장</button>
+          <button type="button" class="chip" data-val="만기환급형">만기환급</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 담보 · 특약 선택 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">담보 · 특약 선택</h2>
+    </div>
+    <p class="card-desc">필요한 특약을 모두 눌러 주세요.</p>
+    <div class="seg" id="riderChips">
+      <button type="button" class="chip" data-val="화재배상책임">화재배상책임</button>
+      <button type="button" class="chip" data-val="시설소유(관리)자배상">시설소유자배상</button>
+      <button type="button" class="chip" data-val="음식물배상책임">음식물배상</button>
+      <button type="button" class="chip" data-val="가스사고배상">가스사고배상</button>
+      <button type="button" class="chip" data-val="풍수재손해">풍수재손해</button>
+      <button type="button" class="chip" data-val="급배수설비누출">급배수누출</button>
+      <button type="button" class="chip" data-val="전기위험">전기위험</button>
+      <button type="button" class="chip" data-val="붕괴·침강·사태">붕괴·침강·사태</button>
+      <button type="button" class="chip" data-val="도난위험">도난위험</button>
+      <button type="button" class="chip" data-val="유리손해">유리손해</button>
+      <button type="button" class="chip" data-val="점포휴업손해">점포휴업손해</button>
+      <button type="button" class="chip" data-val="임시거주비">임시거주비</button>
+      <button type="button" class="chip" data-val="화재벌금">화재벌금</button>
+      <button type="button" class="chip" data-val="대위권포기(임차자)">대위권포기</button>
+    </div>
+    <div class="field">
+      <span class="lbl">최근 3년 내 화재·사고 이력</span>
+      <div class="seg" data-group="accidentHist">
+        <button type="button" class="chip" data-val="없음">없음</button>
+        <button type="button" class="chip" data-val="있음 (아래 메모 기재)">있음</button>
+      </div>
+    </div>
+    <textarea id="memo" placeholder="희망 월 보험료, 기존 가입 증권 유무, 인접 위험 업종, 사고 이력 등을 자유롭게 적어 주세요."></textarea>
+  </section>
+
+  <!-- 7. 결과 미리보기 -->
+  <section class="card" id="previewCard">
+    <div class="card-head">
+      <h2 class="card-title">완성본 미리보기</h2>
+      <button type="button" id="maskIdBtn" class="toggle-pill">전체 표시 중</button>
+    </div>
+    <pre id="preview" class="preview"></pre>
+    <div class="actions">
+      <button type="button" class="btn primary" id="copyBtn">카톡·문자용 내용 복사하기</button>
+      <a class="btn secondary" id="downloadBtn" download="화재보험_설계의뢰서.txt" href="#">텍스트 파일 저장</a>
+      <button type="button" class="btn danger" id="resetAskBtn">처음부터 비우기</button>
+    </div>
+    <div id="resetConfirm" class="confirm-box hidden">
+      <span>입력한 내용을 모두 비울까요?</span>
+      <div class="confirm-row">
+        <button type="button" class="confirm-cancel" id="resetCancelBtn">유지</button>
+        <button type="button" class="confirm-ok" id="resetOkBtn">비우기</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <button type="button" class="btn secondary" id="jumpPreviewBtn" style="flex:0 0 112px">미리보기</button>
+    <button type="button" class="btn primary" id="stickyCopyBtn" style="flex:1">설계의뢰서 복사하기</button>
+  </div>
+</div>
+
+<div id="toast" class="toast">복사됐어요! 카톡이나 문자에 붙여 넣으세요.</div>
+
+<script>
+(function () {
+  const SKEY = 'fire_design_req_draft_v1';
+  const state = {
+    agentName: '', agentCode: '', fireType: '',
+    cName: '', cPhone: '', cId: '', cAddr: '',
+    sameInsured: false,
+    iName: '', iPhone: '', iId: '', iRelation: '', iAddr: '',
+    propAddr: '', ownerType: '', usage: '', structure: '',
+    areaPyeong: '', areaSqm: '', totalFloors: '', targetFloor: '', builtYear: '',
+    safety: [],
+    amtBuilding: '', amtFacility: '', amtMachine: '', amtStock: '',
+    insPeriod: '', payCycle: '', refund: '',
+    riders: [], accidentHist: '없음', memo: '',
+    maskId: false
+  };
+
+  function loadDraft() {
+    try {
+      const raw = sessionStorage.getItem(SKEY);
+      if (raw) Object.assign(state, JSON.parse(raw));
+    } catch (_) {}
+  }
+  function saveDraft() {
+    try { sessionStorage.setItem(SKEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  const textIds = [
+    'agentName','agentCode',
+    'cName','cPhone','cId','cAddr',
+    'iName','iPhone','iId','iAddr',
+    'propAddr','usage','areaPyeong','areaSqm','totalFloors','targetFloor','builtYear',
+    'amtBuilding','amtFacility','amtMachine','amtStock',
+    'insPeriod','memo'
+  ];
+
+  function formatIdNum(val) {
+    const digits = String(val || '').replace(/\D/g, '').slice(0, 13);
+    if (digits.length === 10) {
+      return `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}`;
+    }
+    if (digits.length > 6 && digits.length !== 10) {
+      return `${digits.slice(0, 6)}-${digits.slice(6)}`;
+    }
+    return digits;
+  }
+
+  function displayIdNum(val) {
+    const f = formatIdNum(val);
+    if (!f) return '';
+    if (!state.maskId) return f;
+    const digits = f.replace(/\D/g, '');
+    if (digits.length === 10) {
+      return `${digits.slice(0, 3)}-${digits.slice(3, 5)}-*****`;
+    }
+    if (digits.length > 6) {
+      return `${digits.slice(0, 6)}-${digits[6]}${'*'.repeat(Math.max(0, digits.length - 7))}`;
+    }
+    return digits;
+  }
+
+  function formatAmount(val) {
+    const digits = String(val || '').replace(/\D/g, '');
+    if (!digits) return '';
+    return Number(digits).toLocaleString('ko-KR');
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function buildText() {
+    const lines = [];
+    lines.push('[화재보험 설계의뢰서]');
+    if (state.fireType) lines.push(`유형: ${state.fireType}`);
+    if (state.agentName || state.agentCode) {
+      const a = [state.agentName, state.agentCode ? `코드 ${state.agentCode}` : ''].filter(Boolean).join(' / ');
+      lines.push(`담당 설계사: ${a}`);
+    }
+
+    lines.push('');
+    lines.push('1. 계약자');
+    lines.push(`- 성명/상호: ${state.cName || '미입력'}`);
+    if (state.cId) lines.push(`- 주민/사업자번호: ${displayIdNum(state.cId)}`);
+    if (state.cPhone) lines.push(`- 연락처: ${state.cPhone}`);
+    if (state.cAddr) lines.push(`- 주소: ${state.cAddr}`);
+
+    lines.push('');
+    lines.push('2. 피보험자');
+    if (state.sameInsured) {
+      lines.push('- 계약자와 동일');
+    } else {
+      lines.push(`- 성명/상호: ${state.iName || '미입력'}${state.iRelation ? ` (${state.iRelation})` : ''}`);
+      if (state.iId) lines.push(`- 주민/사업자번호: ${displayIdNum(state.iId)}`);
+      if (state.iPhone) lines.push(`- 연락처: ${state.iPhone}`);
+      if (state.iAddr) lines.push(`- 주소: ${state.iAddr}`);
+    }
+
+    lines.push('');
+    lines.push('3. 목적물(건물) 정보');
+    lines.push(`- 소재지: ${state.propAddr || '미입력'}`);
+    if (state.ownerType) lines.push(`- 소유 구분: ${state.ownerType}`);
+    if (state.usage) lines.push(`- 업종/용도: ${state.usage}`);
+    if (state.structure) lines.push(`- 건물 구조: ${state.structure}`);
+    if (state.areaPyeong || state.areaSqm) {
+      const areaParts = [
+        state.areaPyeong ? `${state.areaPyeong}평` : '',
+        state.areaSqm ? `${state.areaSqm}㎡` : ''
+      ].filter(Boolean).join(' / ');
+      lines.push(`- 면적: ${areaParts}`);
+    }
+    if (state.totalFloors || state.targetFloor) {
+      lines.push(`- 층수: ${state.totalFloors || '-'} / 해당층: ${state.targetFloor || '-'}`);
+    }
+    if (state.builtYear) lines.push(`- 사용승인일/준공: ${state.builtYear}`);
+    if (state.safety.length) lines.push(`- 소방·방화 설비: ${state.safety.join(', ')}`);
+
+    lines.push('');
+    lines.push('4. 가입 금액 · 기간');
+    const amts = [
+      state.amtBuilding ? `건물 ${state.amtBuilding}만원` : '',
+      state.amtFacility ? `시설·집기 ${state.amtFacility}만원` : '',
+      state.amtMachine ? `기계 ${state.amtMachine}만원` : '',
+      state.amtStock ? `재고·가재 ${state.amtStock}만원` : ''
+    ].filter(Boolean);
+    lines.push(`- 가입 금액: ${amts.length ? amts.join(' / ') : '설계사 산정 요청'}`);
+    const conds = [
+      state.insPeriod ? `기간 ${state.insPeriod}` : '',
+      state.payCycle || '',
+      state.refund || ''
+    ].filter(Boolean);
+    if (conds.length) lines.push(`- 조건: ${conds.join(' / ')}`);
+
+    lines.push('');
+    lines.push('5. 담보 · 특약 및 요청사항');
+    if (state.riders.length) lines.push(`- 선택 특약: ${state.riders.join(', ')}`);
+    lines.push(`- 최근 3년 사고 이력: ${state.accidentHist || '없음'}`);
+    if (state.memo.trim()) lines.push(`- 메모: ${state.memo.trim()}`);
+
+    return lines.join('\n');
+  }
+
+  let dlUrl = '';
+  function syncUI() {
+    textIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.value !== (state[id] || '')) el.value = state[id] || '';
+    });
+
+    document.querySelectorAll('.seg[data-group]').forEach(seg => {
+      const k = seg.dataset.group;
+      seg.querySelectorAll('.chip').forEach(btn => {
+        btn.classList.toggle('on', state[k] === btn.dataset.val);
+      });
+    });
+
+    document.querySelectorAll('.seg[data-quick]').forEach(seg => {
+      const k = seg.dataset.quick;
+      seg.querySelectorAll('.chip').forEach(btn => {
+        btn.classList.toggle('on', state[k] === btn.dataset.val);
+      });
+    });
+
+    document.querySelectorAll('#safetyChips .chip').forEach(btn => {
+      btn.classList.toggle('on', state.safety.includes(btn.dataset.val));
+    });
+
+    document.querySelectorAll('#riderChips .chip').forEach(btn => {
+      btn.classList.toggle('on', state.riders.includes(btn.dataset.val));
+    });
+
+    const sameBtn = document.getElementById('sameInsuredBtn');
+    sameBtn.classList.toggle('on', state.sameInsured);
+    sameBtn.textContent = state.sameInsured ? '계약자와 동일 ✓' : '계약자와 동일';
+    document.getElementById('insuredFields').classList.toggle('hidden', state.sameInsured);
+
+    const maskBtn = document.getElementById('maskIdBtn');
+    maskBtn.classList.toggle('on', state.maskId);
+    maskBtn.textContent = state.maskId ? '뒷자리 가림' : '전체 표시 중';
+
+    const out = buildText();
+    document.getElementById('preview').textContent = out;
+
+    const dl = document.getElementById('downloadBtn');
+    if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = URL.createObjectURL(new Blob([out], { type: 'text/plain;charset=utf-8' }));
+    dl.href = dlUrl;
+  }
+
+  function copyOut() {
+    const out = buildText();
+    const ta = document.createElement('textarea');
+    ta.value = out;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, out.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    if (ok) {
+      toast('복사됐어요! 카톡이나 문자에 붙여 넣으세요.');
+    } else {
+      const pv = document.getElementById('preview');
+      const range = document.createRange();
+      range.selectNodeContents(pv);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      toast('전체 선택됐어요! 길게 눌러 복사하세요.');
+    }
+  }
+
+  loadDraft();
+  syncUI();
+
+  textIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (id === 'cId' || id === 'iId') {
+        const formatted = formatIdNum(el.value);
+        state[id] = formatted;
+        if (el.value !== formatted) el.value = formatted;
+      } else if (id === 'amtBuilding' || id === 'amtFacility' || id === 'amtMachine' || id === 'amtStock') {
+        const formatted = formatAmount(el.value);
+        state[id] = formatted;
+        if (el.value !== formatted) el.value = formatted;
+      } else if (id === 'areaPyeong') {
+        state[id] = el.value;
+        const n = parseFloat(el.value);
+        if (!Number.isNaN(n) && n > 0) {
+          state.areaSqm = (n * 3.3058).toFixed(1);
+        } else if (!el.value) {
+          state.areaSqm = '';
+        }
+      } else if (id === 'areaSqm') {
+        state[id] = el.value;
+        const n = parseFloat(el.value);
+        if (!Number.isNaN(n) && n > 0) {
+          state.areaPyeong = (n / 3.3058).toFixed(1);
+        } else if (!el.value) {
+          state.areaPyeong = '';
+        }
+      } else {
+        state[id] = el.value;
+      }
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-group]').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const k = seg.dataset.group;
+      state[k] = state[k] === btn.dataset.val ? '' : btn.dataset.val;
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-quick]').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const k = seg.dataset.quick;
+      state[k] = btn.dataset.val;
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  document.getElementById('safetyChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const v = btn.dataset.val;
+    const i = state.safety.indexOf(v);
+    if (i >= 0) state.safety.splice(i, 1);
+    else state.safety.push(v);
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('riderChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const v = btn.dataset.val;
+    const i = state.riders.indexOf(v);
+    if (i >= 0) state.riders.splice(i, 1);
+    else state.riders.push(v);
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('sameInsuredBtn').addEventListener('click', () => {
+    state.sameInsured = !state.sameInsured;
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('copyPropAddrBtn').addEventListener('click', () => {
+    if (!state.cAddr.trim()) {
+      toast('먼저 계약자 주소를 입력해 주세요.');
+      return;
+    }
+    state.propAddr = state.cAddr;
+    saveDraft();
+    syncUI();
+    toast('계약자 주소를 목적물 소재지로 복사했어요.');
+  });
+
+  document.getElementById('maskIdBtn').addEventListener('click', () => {
+    state.maskId = !state.maskId;
+    saveDraft();
+    syncUI();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', copyOut);
+  document.getElementById('stickyCopyBtn').addEventListener('click', copyOut);
+  document.getElementById('jumpPreviewBtn').addEventListener('click', () => {
+    document.getElementById('previewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('resetAskBtn').addEventListener('click', () => {
+    document.getElementById('resetConfirm').classList.remove('hidden');
+  });
+  document.getElementById('resetCancelBtn').addEventListener('click', () => {
+    document.getElementById('resetConfirm').classList.add('hidden');
+  });
+  document.getElementById('resetOkBtn').addEventListener('click', () => {
+    Object.keys(state).forEach(k => {
+      if (Array.isArray(state[k])) state[k] = [];
+      else if (k === 'maskId' || k === 'sameInsured') state[k] = false;
+      else if (k === 'accidentHist') state[k] = '없음';
+      else state[k] = '';
+    });
+    sessionStorage.removeItem(SKEY);
+    syncUI();
+    document.getElementById('resetConfirm').classList.add('hidden');
+    toast('모두 비웠어요.');
+  });
+})();
+</script>
+</body>
+</html>

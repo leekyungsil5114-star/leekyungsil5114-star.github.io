@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>하루 루틴 가망고객 게임</title>
+<style>
+:root{
+  --bg:#fff8f4;
+  --surface:#ffffff;
+  --surface-2:#fff2eb;
+  --ink:#1b1a2e;
+  --muted:#5e5a74;
+  --line:#f0dfd4;
+  --ok:#00a878;
+  --ok-weak:#dff9f0;
+  --radius:20px;
+  --shadow:0 8px 24px rgba(255,115,64,0.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#151121;
+    --surface:#211a33;
+    --surface-2:#2c2342;
+    --ink:#fff7fb;
+    --muted:#bfb5d4;
+    --line:#3f345d;
+    --ok:#2ed6a3;
+    --ok-weak:#12382c;
+    --shadow:0 10px 28px rgba(0,0,0,0.42);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;
+  background:radial-gradient(circle at 12% 8%,rgba(251,191,36,0.25),transparent 36%),
+             radial-gradient(circle at 90% 10%,rgba(56,189,248,0.22),transparent 36%),
+             radial-gradient(circle at 75% 88%,rgba(244,114,182,0.20),transparent 42%),
+             var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.48;font-size:15px;
+}
+body{padding-bottom:calc(38px + env(safe-area-inset-bottom));}
+.wrap{max-width:740px;margin:0 auto;padding:16px 14px 28px;}
+
+.hero{
+  background:linear-gradient(135deg,#f97316 0%,#ec4899 42%,#8b5cf6 78%,#06b6d4 100%);
+  color:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 14px 30px rgba(236,72,153,0.25);
+  margin-bottom:14px;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill{background:rgba(255,255,255,0.24);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;}
+.hero h1{margin:10px 0 4px;font-size:23px;font-weight:900;letter-spacing:-0.02em;}
+.hero p{margin:0;font-size:13px;font-weight:600;opacity:0.95;}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+.stat{background:rgba(255,255,255,0.20);border-radius:14px;padding:10px 6px;text-align:center;}
+.snum{font-size:20px;font-weight:900;}
+.slbl{font-size:11px;font-weight:700;opacity:0.92;}
+
+.prog-wrap{margin-top:12px;}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:5px;}
+.prog-track{height:11px;background:rgba(255,255,255,0.28);border-radius:999px;overflow:hidden;}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#fef08a,#ffffff);border-radius:999px;transition:width .3s ease;}
+
+.slot-card{
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+  padding:15px 14px;box-shadow:var(--shadow);margin-bottom:12px;
+}
+.slot-1{border-color:#fdba74;}
+.slot-2{border-color:#fde047;}
+.slot-3{border-color:#6ee7b7;}
+.slot-4{border-color:#93c5fd;}
+.slot-5{border-color:#f9a8d4;}
+
+.slot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.slot-title{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;}
+.slot-time{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;color:#1b1a2e;}
+.slot-1 .slot-time{background:#ffedd5;}
+.slot-2 .slot-time{background:#fef3c7;}
+.slot-3 .slot-time{background:#d1fae5;}
+.slot-4 .slot-time{background:#dbeafe;}
+.slot-5 .slot-time{background:#fce7f3;}
+
+.m-list{display:flex;flex-direction:column;gap:8px;}
+.m-item{
+  display:flex;align-items:flex-start;gap:11px;padding:11px 11px;border-radius:14px;
+  border:2px solid var(--line);background:var(--surface-2);cursor:pointer;
+  transition:transform .08s ease,background .15s ease,border-color .15s ease;
+}
+.m-item:active{transform:scale(0.98);}
+.m-item.done{background:var(--ok-weak);border-color:var(--ok);}
+.m-box{
+  width:24px;height:24px;border-radius:8px;border:2px solid #9ca3af;background:#fff;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+  font-size:14px;font-weight:900;color:#fff;
+}
+.m-item.done .m-box{background:var(--ok);border-color:var(--ok);}
+.m-body{flex:1;min-width:0;}
+.m-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
+.m-name{font-size:14px;font-weight:800;}
+.m-item.done .m-name{text-decoration:line-through;opacity:0.75;}
+.m-xp{font-size:11px;font-weight:800;color:#fff;background:#7c3aed;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.m-tip{font-size:12px;color:var(--muted);margin-top:2px;}
+
+.section{
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+  padding:15px 14px;box-shadow:var(--shadow);margin-bottom:12px;
+}
+.sec-title{margin:0 0 10px;font-size:16px;font-weight:800;}
+.row{display:flex;gap:8px;}
+.input{
+  flex:1;min-width:0;min-height:44px;border:2px solid var(--line);border-radius:12px;
+  padding:8px 12px;font-size:14px;font-family:inherit;background:var(--surface-2);color:var(--ink);
+}
+.btn{
+  appearance:none;border:none;border-radius:12px;min-height:44px;padding:0 15px;
+  font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  transition:transform .08s ease;
+}
+.btn:active{transform:scale(0.96);}
+.btn-add{background:linear-gradient(135deg,#ec4899,#f97316);color:#fff;}
+.btn-roulette{width:100%;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;min-height:48px;font-size:15px;}
+.btn-reset{width:100%;background:#ffe4e6;color:#be123c;border:2px solid #fda4af;min-height:44px;margin-top:8px;}
+
+.roulette-box{
+  margin-top:10px;padding:13px;border-radius:14px;
+  background:linear-gradient(135deg,#fff9db,#ffe8f1,#e0f2fe);border:2px solid #facc15;
+  color:#1b1a2e;font-size:14px;font-weight:800;text-align:center;
+}
+@media (prefers-color-scheme:dark){
+  .roulette-box{background:linear-gradient(135deg,#332a12,#361c2c,#14283d);color:#fff7fb;border-color:#eab308;}
+}
+
+.pros-list{display:flex;flex-direction:column;gap:7px;margin-top:10px;}
+.pros-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+  font-size:14px;font-weight:700;
+}
+.pros-del{
+  appearance:none;border:none;background:transparent;color:var(--muted);
+  font-size:12px;font-weight:700;padding:6px 8px;cursor:pointer;
+}
+.empty{font-size:13px;color:var(--muted);text-align:center;padding:8px 0;}
+
+.confetti{
+  position:fixed;top:-12px;width:9px;height:13px;border-radius:3px;
+  pointer-events:none;z-index:200;animation:fall 1.25s ease-out forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(88vh) rotate(520deg);opacity:0;}
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  background:#1b1a2e;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:210;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="pill" id="datePill">오늘</span>
+      <span class="pill" id="rankPill">🌱 가망 루키</span>
+    </div>
+    <h1>하루 루틴 가망고객 게임</h1>
+    <p>상동 집 → 중동 다운타운 703호 동선 속 5분 틈새마다 1명씩 발굴!</p>
+
+    <div class="stats">
+      <div class="stat"><div class="snum" id="xpNum">0</div><div class="slbl">오늘 XP</div></div>
+      <div class="stat"><div class="snum" id="doneNum">0/10</div><div class="slbl">완료 미션</div></div>
+      <div class="stat"><div class="snum" id="prosNum">0명</div><div class="slbl">발굴 메모</div></div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-meta">
+        <span id="progMsg">첫 미션 1개만 눌러서 시동 걸어 보세요!</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="sec-title">🎲 지금 5분 비었나요? 랜덤 미션 뽑기</h2>
+    <button type="button" class="btn btn-roulette" id="rouletteBtn">지금 바로 할 5분 미션 1개 뽑기</button>
+    <div class="roulette-box" id="rouletteBox">버튼을 누르면 딱 지금 하기 좋은 가망고객 미션이 팡 나와요!</div>
+  </section>
+
+  <div id="slotContainer"></div>
+
+  <section class="section">
+    <h2 class="sec-title">🎯 오늘 발굴한 가망고객 메모 (+50 XP)</h2>
+    <div class="row">
+      <input class="input" id="prosInput" type="text" placeholder="예: 1층 카페 사장님 (화재보험), 박지인 소개">
+      <button type="button" class="btn btn-add" id="prosAddBtn">추가</button>
+    </div>
+    <div class="pros-list" id="prosList"></div>
+    <button type="button" class="btn btn-reset" id="resetTodayBtn">오늘 체크만 새로 시작하기</button>
+  </section>
+</div>
+
+<div class="toast" id="toast">XP 적립!</div>
+
+<script>
+(function(){
+  const now = new Date();
+  const todayKey = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+  const K_CHECKS = 'prg_checks_' + todayKey;
+  const K_PROS = 'prg_pros_v1';
+
+  const SLOTS = [
+    {
+      cls:'slot-1', ico:'🌅', title:'아침 출발·워밍업', time:'06:30 ~ 08:50',
+      items:[
+        {id:'m1', name:'오늘 생일·기념일 지인 2명 안부 카톡', xp:20, tip:'영업 말 빼고 "오늘 좋은 하루 되세요" 한 줄만 보내기'},
+        {id:'m2', name:'단톡·밴드에 건강/날씨 짧은 인사 + 유용 팁 1개', xp:15, tip:'아침 브리핑 문구 살짝 다듬어 올리면 반응 오는 사람 보임'}
+      ]
+    },
+    {
+      cls:'slot-2', ico:'🏢', title:'오전 사무실 (다운타운 703호)', time:'09:00 ~ 12:00',
+      items:[
+        {id:'m3', name:'기존 고객 3명께 "구멍 체크 자판기" 링크 전송', xp:30, tip:'"요즘 청구 놓치는 게 많아 체크표 만들었어요, 1분만 눌러보세요!"'},
+        {id:'m4', name:'지난 상담·거절 고객 중 1명 재안부 터치', xp:25, tip:'계절 바뀔 때·연말연초가 제일 부담 없는 재연락 타이밍'}
+      ]
+    },
+    {
+      cls:'slot-3', ico:'🍱', title:'점심·카페 이동 틈새', time:'12:00 ~ 14:00',
+      items:[
+        {id:'m5', name:'자주 가는 식당·카페 사장님께 스몰토크 1회', xp:30, tip:'누수·화재·매장 파손 이야기 나오면 "화재보험 자판기" 체크 제안'},
+        {id:'m6', name:'같이 밥 먹는 지인에게 "요즘 주변에 병원 자주 간 분?" 질문', xp:35, tip:'직접 팔기보다 정보 묻듯 꺼내면 자연스럽게 소개 연결'}
+      ]
+    },
+    {
+      cls:'slot-4', ico:'⚡', title:'오후 골든타임', time:'14:00 ~ 17:30',
+      items:[
+        {id:'m7', name:'자동차보험 만기 다가오는 고객 2명 체크', xp:30, tip:'만기 안내하면서 운전자·일상배상·암/뇌/심장 1분 점검 연결'},
+        {id:'m8', name:'임대·관리 호실/상가 주변 명함·전단지 1곳 인사', xp:40, tip:'가게 오픈·이전·인테리어 중인 곳이 최고 가망고객'}
+      ]
+    },
+    {
+      cls:'slot-5', ico:'🌙', title:'퇴근·저녁 마무리', time:'18:00 ~ 21:00',
+      items:[
+        {id:'m9', name:'오늘 반응 온 사람 이름 1명 이상 아래 메모에 적기', xp:25, tip:'이름을 적어둬야 내일 아침 연락할 대상이 바로 보여요'},
+        {id:'m10', name:'내일 오전 1순위 연락할 3명 정해두고 끝내기', xp:20, tip:'내일 아침 고민 없이 바로 시작하면 하루 속도가 2배!'}
+      ]
+    }
+  ];
+
+  const ROULETTE_IDEAS = [
+    '지금 카톡 상단 5명 중 최근 3달간 연락 안 한 1명께 "잘 지내시죠?" 안부 보내기!',
+    '휴대폰 사진첩에서 최근 다녀온 식당·병원·미용실 1곳 떠올리고 다음 방문 때 인사 메모하기!',
+    '만족하셨던 기존 고객 1명께 "청구 서류 자판기" 링크 보내드리며 주변 소개 슬쩍 부탁하기!',
+    '단톡방에 "아랫집 누수·병원비 영수증 청구서류 필요하신 분" 하고 링크 1개 톡 남기기!',
+    '가족·친척 중 운전하거나 자영업 하시는 분 1명 체크하고 "운전자·화재보험 구멍" 떠올리기!',
+    '5분만 투자해서 "내 보험 구멍 체크 자판기" 카톡 상태메시지나 프로필에 걸어두기!'
+  ];
+
+  let checks = {};
+  let pros = [];
+  try {
+    const r = localStorage.getItem(K_CHECKS);
+    if (r) checks = JSON.parse(r) || {};
+  } catch(e){}
+  try {
+    const p = localStorage.getItem(K_PROS);
+    if (p) pros = JSON.parse(p) || [];
+  } catch(e){}
+
+  function saveChecks(){ try { localStorage.setItem(K_CHECKS, JSON.stringify(checks)); } catch(e){} }
+  function savePros(){ try { localStorage.setItem(K_PROS, JSON.stringify(pros)); } catch(e){} }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+
+  function confetti(n){
+    const colors = ['#f97316','#ec4899','#facc15','#00c49a','#38bdf8','#8b5cf6'];
+    for (let i = 0; i < n; i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = (6 + Math.random()*88) + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (0.85 + Math.random()*0.65) + 's';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 1600);
+    }
+  }
+
+  function getStats(){
+    let done = 0, xp = 0, total = 0;
+    SLOTS.forEach(s => s.items.forEach(it => {
+      total++;
+      if (checks[it.id]) { done++; xp += it.xp; }
+    }));
+    const todayPros = pros.filter(p => p.day === todayKey).length;
+    xp += todayPros * 50;
+    return {done, total, xp, todayPros};
+  }
+
+  function getRank(xp){
+    if (xp >= 300) return '👑 발굴 마스터';
+    if (xp >= 200) return '🔥 영업 불도저';
+    if (xp >= 120) return '🧲 소개 자석';
+    if (xp >= 60)  return '⚡ 시동 완료';
+    return '🌱 가망 루키';
+  }
+
+  function renderSlots(){
+    const c = document.getElementById('slotContainer');
+    c.innerHTML = '';
+    SLOTS.forEach(s => {
+      const card = document.createElement('section');
+      card.className = 'slot-card ' + s.cls;
+      const head = document.createElement('div');
+      head.className = 'slot-head';
+      head.innerHTML = '<h2 class="slot-title">'+s.ico+' '+s.title+'</h2><span class="slot-time">'+s.time+'</span>';
+      card.appendChild(head);
+
+      const list = document.createElement('div');
+      list.className = 'm-list';
+      s.items.forEach(it => {
+        const isDone = !!checks[it.id];
+        const row = document.createElement('div');
+        row.className = 'm-item' + (isDone ? ' done' : '');
+        row.innerHTML =
+          '<div class="m-box">'+(isDone ? '✓' : '')+'</div>' +
+          '<div class="m-body">' +
+            '<div class="m-top"><span class="m-name">'+it.name+'</span><span class="m-xp">+'+it.xp+' XP</span></div>' +
+            '<div class="m-tip">'+it.tip+'</div>' +
+          '</div>';
+        row.onclick = () => {
+          checks[it.id] = !isDone;
+          saveChecks();
+          if (!isDone) {
+            confetti(12);
+            showToast('미션 완료! +' + it.xp + ' XP 🎉');
+          }
+          renderAll();
+        };
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+      c.appendChild(card);
+    });
+  }
+
+  function renderPros(){
+    const list = document.getElementById('prosList');
+    list.innerHTML = '';
+    if (pros.length === 0) {
+      list.innerHTML = '<div class="empty">아직 메모한 가망고객이 없어요. 떠오르는 분 1명만 적어 보세요!</div>';
+      return;
+    }
+    pros.slice(0, 20).forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'pros-item';
+      const txt = document.createElement('span');
+      txt.textContent = '✨ ' + p.text + ' (' + p.day.slice(5) + ')';
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'pros-del';
+      del.textContent = '삭제';
+      del.onclick = () => {
+        pros = pros.filter(x => x.id !== p.id);
+        savePros(); renderAll();
+      };
+      row.appendChild(txt); row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+
+  function renderAll(){
+    const st = getStats();
+    const pct = Math.round((st.done / st.total) * 100);
+    document.getElementById('datePill').textContent = (now.getMonth()+1) + '/' + now.getDate() + ' 루틴';
+    document.getElementById('rankPill').textContent = getRank(st.xp);
+    document.getElementById('xpNum').textContent = st.xp;
+    document.getElementById('doneNum').textContent = st.done + '/' + st.total;
+    document.getElementById('prosNum').textContent = pros.length + '명';
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progMsg').textContent =
+      pct === 100 ? '오늘 루틴 올클리어! 경실 님 진짜 대단해요! 👑' :
+      pct >= 50 ? '벌써 절반 넘었어요! 조금만 더 돌파!' :
+      st.done > 0 ? '좋아요! 흐름 탔어요!' : '첫 미션 1개만 눌러서 시동 걸어 보세요!';
+    renderSlots();
+    renderPros();
+  }
+
+  document.getElementById('rouletteBtn').addEventListener('click', () => {
+    const pick = ROULETTE_IDEAS[Math.floor(Math.random()*ROULETTE_IDEAS.length)];
+    document.getElementById('rouletteBox').textContent = '🎯 ' + pick;
+    confetti(10);
+  });
+
+  document.getElementById('prosAddBtn').addEventListener('click', () => {
+    const inp = document.getElementById('prosInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    pros.unshift({id: Date.now() + '-' + Math.random().toString(36).slice(2,5), text: val, day: todayKey});
+    savePros();
+    inp.value = '';
+    confetti(16);
+    showToast('가망고객 기록! +50 XP 🎯');
+    renderAll();
+  });
+
+  document.getElementById('resetTodayBtn').addEventListener('click', () => {
+    checks = {};
+    saveChecks();
+    renderAll();
+    showToast('오늘 체크를 새로 시작했어요.');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

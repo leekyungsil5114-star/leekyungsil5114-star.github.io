@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>보험금 청구 서류 자판기</title>
+<style>
+:root{
+  --bg:#fff8f3;
+  --surface:#ffffff;
+  --surface-2:#fff2e8;
+  --ink:#1b1d2e;
+  --muted:#565b73;
+  --line:#efdcd0;
+  --ok:#00a878;
+  --ok-weak:#dff9f0;
+  --radius:20px;
+  --shadow:0 8px 24px rgba(124,58,237,0.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141022;
+    --surface:#1f1933;
+    --surface-2:#2b2345;
+    --ink:#fff7fb;
+    --muted:#bab2cf;
+    --line:#3e335e;
+    --ok:#2ed6a3;
+    --ok-weak:#12382c;
+    --shadow:0 10px 28px rgba(0,0,0,0.42);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;
+  background:radial-gradient(circle at 10% 6%,rgba(251,191,36,0.22),transparent 36%),
+             radial-gradient(circle at 90% 10%,rgba(244,114,182,0.20),transparent 38%),
+             radial-gradient(circle at 75% 84%,rgba(56,189,248,0.18),transparent 42%),
+             var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.5;font-size:15px;
+}
+body{padding-bottom:calc(38px + env(safe-area-inset-bottom));}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 28px;}
+
+.hero{
+  background:linear-gradient(135deg,#7c3aed 0%,#ec4899 38%,#fb923c 72%,#facc15 100%);
+  color:#fff;border-radius:24px;padding:22px 18px 18px;
+  box-shadow:0 14px 30px rgba(236,72,153,0.26);margin-bottom:14px;
+}
+.hero h1{margin:0 0 6px;font-size:23px;font-weight:800;letter-spacing:-0.02em;text-shadow:0 2px 10px rgba(0,0,0,0.14);}
+.hero p{margin:0;font-size:14px;font-weight:600;color:rgba(255,255,255,0.96);}
+
+.section{
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+  padding:18px 15px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.sec-1{border-color:#c4b5fd;}
+.sec-2{border-color:#93c5fd;}
+.sec-3{border-color:#6ee7b7;}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.sec-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.01em;}
+.sec-pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff;white-space:nowrap;}
+.sec-1 .sec-pill{background:#7c3aed;}
+.sec-2 .sec-pill{background:#2563eb;}
+.sec-3 .sec-pill{background:#059669;}
+
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+@media (max-width:420px){.type-grid{grid-template-columns:repeat(2,1fr);gap:8px;}}
+.type-btn{
+  appearance:none;border:2px solid rgba(0,0,0,0.06);border-radius:16px;
+  padding:13px 10px;min-height:70px;cursor:pointer;font-family:inherit;
+  text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  color:#1b1d2e;transition:transform .08s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.type-btn:active{transform:scale(0.96);}
+.type-btn .t-top{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px;}
+.type-btn .t-sub{font-size:12px;opacity:0.82;font-weight:600;}
+.type-btn.on{border-color:#1b1d2e;box-shadow:0 8px 18px rgba(27,29,46,0.18);transform:translateY(-1px);}
+@media (prefers-color-scheme:dark){
+  .type-btn.on{border-color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.45);}
+}
+.c1{background:#ffe4ec;}
+.c2{background:#ffedd5;}
+.c3{background:#fef3c7;}
+.c4{background:#d1fae5;}
+.c5{background:#dbeafe;}
+.c6{background:#ede9fe;}
+.c7{background:#fae8ff;}
+.c8{background:#cffafe;}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.sub-chip{
+  appearance:none;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);
+  border-radius:999px;padding:0 13px;min-height:42px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.sub-chip.on{background:linear-gradient(135deg,#ec4899,#fb923c);border-color:transparent;color:#fff;}
+
+.prog-wrap{margin-bottom:12px;}
+.prog-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px;}
+.prog-track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line);}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#00c9a7);border-radius:999px;transition:width .25s ease;}
+
+.doc-group-title{font-size:13px;font-weight:800;color:var(--muted);margin:12px 0 7px;}
+.doc-list{display:flex;flex-direction:column;gap:8px;}
+.doc-item{
+  display:flex;align-items:flex-start;gap:11px;padding:12px;border-radius:14px;
+  border:2px solid var(--line);background:var(--surface-2);cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;
+}
+.doc-item.checked{background:var(--ok-weak);border-color:var(--ok);}
+.doc-check{
+  width:24px;height:24px;border-radius:8px;border:2px solid #9ca3af;background:#fff;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+  font-size:14px;font-weight:900;color:#fff;
+}
+.doc-item.checked .doc-check{background:var(--ok);border-color:var(--ok);}
+.doc-body{flex:1;min-width:0;}
+.doc-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.req-tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#ff4d7d;color:#fff;}
+.opt-tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#3b82f6;color:#fff;}
+.doc-tip{font-size:13px;color:var(--muted);margin-top:2px;}
+
+.tip-box{
+  margin-top:12px;padding:12px 13px;border-radius:14px;
+  background:linear-gradient(135deg,#fff9db,#ffe8f1);border:2px solid #fcd34d;color:#1b1d2e;
+  font-size:13px;line-height:1.55;
+}
+@media (prefers-color-scheme:dark){
+  .tip-box{background:linear-gradient(135deg,#332a12,#361c2c);border-color:#a16207;color:#fff7fb;}
+}
+.tip-box strong{display:block;margin-bottom:3px;font-size:14px;}
+
+.preview{
+  background:var(--surface-2);border:2px dashed #93c5fd;border-radius:14px;
+  padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word;
+  font-family:inherit;margin-bottom:12px;
+}
+.actions{display:flex;flex-direction:column;gap:8px;}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.btn{
+  appearance:none;border:none;border-radius:14px;min-height:48px;padding:0 16px;
+  font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  transition:transform .08s ease;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,#ec4899,#fb923c);color:#fff;box-shadow:0 8px 18px rgba(236,72,153,0.26);}
+.btn-secondary{background:linear-gradient(135deg,#6366f1,#3b82f6);color:#fff;}
+.btn-call{background:linear-gradient(135deg,#00b894,#059669);color:#fff;}
+.btn-reset{background:#ffe4e6;color:#be123c;border:2px solid #fda4af;}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  background:#1b1d2e;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:99;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.notice{
+  padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  font-size:12px;color:var(--muted);line-height:1.55;
+}
+.notice strong{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>보험금 청구 서류 자판기</h1>
+    <p>사고·진료 유형만 콕 누르면 챙겨야 할 서류를 바로 체크리스트로 뽑아드려요!</p>
+  </header>
+
+  <section class="section sec-1">
+    <div class="sec-head">
+      <h2 class="sec-title">1. 어떤 일로 청구하시나요?</h2>
+      <span class="sec-pill">8가지 유형</span>
+    </div>
+    <div class="type-grid" id="typeGrid"></div>
+
+    <div class="chip-row" id="optRow"></div>
+  </section>
+
+  <section class="section sec-2">
+    <div class="sec-head">
+      <h2 class="sec-title" id="docTitle">2. 필요 서류 체크리스트</h2>
+      <span class="sec-pill" id="docCount">0 / 0 챙김</span>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-meta">
+        <span id="progStatus">눌러서 준비한 서류를 체크하세요</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="doc-group-title">기본 공통 서류</div>
+    <div class="doc-list" id="commonList"></div>
+
+    <div class="doc-group-title" id="specTitle">사고·진료별 추가 서류</div>
+    <div class="doc-list" id="specList"></div>
+
+    <div class="tip-box" id="tipBox"></div>
+  </section>
+
+  <section class="section sec-3">
+    <div class="sec-head">
+      <h2 class="sec-title">3. 카톡·문자용 안내문 복사</h2>
+      <span class="sec-pill">원클릭</span>
+    </div>
+    <div class="preview" id="previewText"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="copyBtn">체크리스트 카톡·문자용 복사하기</button>
+      <div class="btn-row">
+        <a class="btn btn-secondary" id="downloadBtn" href="#" download="보험금청구서류.txt">텍스트 파일 저장</a>
+        <a class="btn btn-call" href="tel:01094075114">도움 요청 전화</a>
+      </div>
+      <button type="button" class="btn btn-reset" id="clearChecksBtn">체크 표시만 다시 비우기</button>
+    </div>
+  </section>
+
+  <footer class="notice">
+    <strong>안내 말씀</strong><br>
+    실제 청구 시 보험사·가입 담보·청구 금액에 따라 추가 서류를 요청받을 수 있어요. 병원 발급 서류는 원본 사진(모든 모서리가 보이게)으로 준비하시면 가장 빠릅니다.<br>
+    문의: KGA에셋 채움지사 이경실 지사장 (010-9407-5114)
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사했어요!</div>
+
+<script>
+(function(){
+  const SKEY = 'claim_docs_v1';
+
+  const COMMON_DOCS = [
+    {id:'claim_form', name:'보험금 청구서', req:true, tip:'각 보험사 앱·홈페이지 작성 또는 설계사 요청 (개인정보 동의 포함)'},
+    {id:'id_card', name:'신분증 사본(사진)', req:true, tip:'주민등록증·운전면허증 (수익자·피보험자 확인용)'},
+    {id:'bank', name:'보험금 받을 통장 사본', req:true, tip:'수익자 본인 명의 계좌 (앱 청구 시 계좌번호 입력으로 갈음 가능)'}
+  ];
+
+  const EXTRA_OPTS = [
+    {id:'minor', label:'미성년 자녀 청구'},
+    {id:'proxy', label:'대리인 접수'},
+    {id:'small', label:'10만원 이하 실손'}
+  ];
+
+  const TYPES = [
+    {
+      id:'outpatient', ico:'🏥', cls:'c1', name:'통원·약제비', sub:'실손의료비 소액·외래',
+      docs:[
+        {id:'receipt', name:'진료비 계산서·영수증', req:true, tip:'카드 전표 X, 병원 원무과 발급 영수증 원본 사진'},
+        {id:'detail', name:'진료비 세부내역서', req:true, tip:'비급여 항목이 있으면 필수! (10만원 이하라도 요청될 수 있음)'},
+        {id:'rx', name:'처방전 또는 약제비 영수증', req:false, tip:'약국 결제 영수증(질병분류기호 기재) 또는 처방전(환자보관용)'}
+      ],
+      tip:'💡 <strong>통원 꿀팁</strong> 3만원~10만원 이하 소액 실손은 영수증과 처방전만으로 간편 접수되는 경우가 많아요. 단, 비급여 주사·도수치료 등은 세부내역서가 꼭 필요합니다.'
+    },
+    {
+      id:'inpatient', ico:'🛏️', cls:'c2', name:'입원·수술', sub:'입원일당·수술비·실손',
+      docs:[
+        {id:'receipt_in', name:'입원 진료비 영수증', req:true, tip:'퇴원 시 원무과 발급'},
+        {id:'detail_in', name:'진료비 세부내역서', req:true, tip:'입원 기간 전체 비급여·처치 내역 확인용'},
+        {id:'confirm_in', name:'입퇴원 확인서', req:true, tip:'질병분류기호(KCD 코드)·입퇴원일 반드시 포함'},
+        {id:'op_cert', name:'수술확인서 (수술 시)', req:false, tip:'수술명·수술일자·KCD 코드 기재 (진단서로 갈음 가능)'}
+      ],
+      tip:'💡 <strong>비용 아끼는 팁</strong> 진단서는 비싸니(1~2만원), 단순 입원·수술비는 "진단명(질병코드)·입퇴원일·수술명"이 들어간 입퇴원/수술확인서로 먼저 준비하시면 좋아요.'
+    },
+    {
+      id:'cancer', ico:'🎗️', cls:'c3', name:'암·뇌·심장 진단', sub:'3대 중대질환 진단비',
+      docs:[
+        {id:'diag', name:'진단서 원본', req:true, tip:'최종 진단명·질병분류기호(KCD)·진단일 기재 (임상적 추정 X)'},
+        {id:'path', name:'조직검사 결과지 (암)', req:false, tip:'암 진단비는 병리과 조직검사 결과지가 핵심 필수 서류'},
+        {id:'ct_mri', name:'CT·MRI·혈관조영 판독지 (뇌·심장)', req:false, tip:'영상의학과 판독 결과지 및 최초 진단 기록지'},
+        {id:'first_chart', name:'초진차트·검사결과지', req:false, tip:'가입 후 면책/감액 확인이나 최초 발병 시점 확인용'}
+      ],
+      tip:'💡 <strong>꼭 확인하세요</strong> 중대질환 진단비는 "의심·추정"이 아닌 확정 진단서와 객관적 검사 결과지(조직검사·판독지)가 함께 있어야 심사 지연이 없습니다.'
+    },
+    {
+      id:'fracture', ico:'🦴', cls:'c4', name:'골절·상해사고', sub:'골절·화상·깁스·상해',
+      docs:[
+        {id:'diag_fx', name:'진단서 또는 통원확인서', req:true, tip:'상해 날짜·병명·KCD 코드(예: S코드)·골절 여부 기재'},
+        {id:'xray', name:'X-ray / CT 판독지', req:false, tip:'단순 금(실금)이라도 판독지에 골절 소견이 있으면 확인용으로 유리'},
+        {id:'receipt_fx', name:'진료비 영수증·세부내역서', req:true, tip:'실손 동시 청구 시 함께 제출'},
+        {id:'memo_fx', name:'사고 경위 간단 메모', req:true, tip:'언제, 어디서, 어떻게 다쳤는지 (보험금 청구서 사고내용 칸)'}
+      ],
+      tip:'💡 <strong>치아파절·깁스 주의</strong> 깁스 치료비 특약은 부목(반깁스) 제외, 통깁스 여부 확인이 필요하고 치아파절은 음식물 섭취 중 사고 제외 등 약관을 확인해 주세요.'
+    },
+    {
+      id:'car', ico:'🚗', cls:'c5', name:'교통사고', sub:'자보 처리 외 상해·운전자',
+      docs:[
+        {id:'car_cert', name:'교통사고사실확인원', req:true, tip:'경찰서 또는 정부24 발급 (운전자보험·중대사고 시 필수)'},
+        {id:'car_diag', name:'진단서(초진) · 입퇴원확인서', req:true, tip:'주수(몇 주 진단) 확인용 — 부상등급·치료비 산정'},
+        {id:'car_pay', name:'자동차보험 지급결의서', req:false, tip:'상대/내 차보험에서 받은 내역 (실손·개인보험 중복 확인용)'},
+        {id:'car_settle', name:'형사합의서·공탁서 (형사건)', req:false, tip:'운전자보험 형사합의금 청구 시 경찰·검찰 제출 사본'}
+      ],
+      tip:'💡 <strong>교통사고 팁</strong> 자동차보험으로 처리한 병원비는 실손 중복 보상은 안 되지만, 가입해 둔 상해 입원·수술·부상치료비·운전자 특약은 별도 청구 가능할 수 있어요.'
+    },
+    {
+      id:'daily_liab', ico:'💧', cls:'c6', name:'일상배상책임', sub:'아랫집 누수·물건 파손',
+      docs:[
+        {id:'liab_photo', name:'피해 현장 사진·동영상', req:true, tip:'누수 흔적·파손 부위·수리 전후 사진 모두 보관!'},
+        {id:'liab_est', name:'수리 견적서·영수증', req:true, tip:'업체 사업자번호·내역·금액이 적힌 정식 견적서·세금계산서'},
+        {id:'liab_cause', name:'누수 탐지 소견서 (누수 시)', req:false, tip:'원인(급배수관 파손 등) 확인 소견서 — 본인 집 수리 범위 확인'},
+        {id:'liab_reg', name:'등기부등본·가족관계증명서', req:false, tip:'거주 주소·피보험자 범위 확인용'}
+      ],
+      tip:'💡 <strong>가장 중요한 팁</strong> 아랫집 누수는 무턱대고 먼저 고치기 전에 <strong>피해 사진 + 누수 탐지 소견서</strong>를 먼저 찍어 두시고 보험사 담당자 안내를 받으시면 분쟁이 줄어요.'
+    },
+    {
+      id:'fire', ico:'🔥', cls:'c7', name:'화재·재물 피해', sub:'주택·상가 화재·도난',
+      docs:[
+        {id:'fire_cert', name:'화재증명원', req:true, tip:'관할 소방서 또는 정부24 발급 (화재 사실·원인 확인)'},
+        {id:'fire_photo', name:'피해 사진·목록표', req:true, tip:'건물·시설·집기·재고 파손 내역과 사진 정리'},
+        {id:'fire_est', name:'복구 견적서·영수증', req:true, tip:'원상복구 공사 견적서·청소/철거 내역서'},
+        {id:'fire_biz', name:'임대차계약서·사업자등록증', req:false, tip:'상가/임대 건물일 경우 계약 관계 및 업종 확인'}
+      ],
+      tip:'💡 <strong>화재 사고 팁</strong> 화재 직후 현장 정리·폐기 전에 반드시 사진과 영상을 넉넉히 남겨두시고, 이웃집 피해가 있으면 화재배상책임 접수도 함께 확인하세요.'
+    },
+    {
+      id:'death', ico:'🕯️', cls:'c8', name:'사망·장해', sub:'유족 사망보험금·후유장해',
+      docs:[
+        {id:'death_cert', name:'사망진단서 또는 시체검안서', req:true, tip:'직접사인·사망원인·사망일시 기재 원본'},
+        {id:'death_fam', name:'가족관계증명서·기본증명서', req:true, tip:'상세 발급, 주민번호 뒷자리 포함 (법정상속인 확인)'},
+        {id:'death_id', name:'수익자 전원 신분증·위임장', req:false, tip:'수익자가 여러 명일 경우 상속인 대표 수령 동의·인감증명서'},
+        {id:'disab_cert', name:'후유장해진단서 (장해 시)', req:false, tip:'전문의 발급 (장해분류표 기준 장해율 명시)'}
+      ],
+      tip:'💡 <strong>안내 말씀</strong> 경황이 없으실 때라 서류 하나씩 챙기시기 어렵습니다. 가족관계증명서(상세)와 사망진단서부터 준비해 주시면 나머지 절차를 함께 안내해 드립니다.'
+    }
+  ];
+
+  let state = { type:'outpatient', extras:[], checked:{} };
+  try {
+    const raw = sessionStorage.getItem(SKEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && p.type) state = Object.assign(state, p);
+      if (!Array.isArray(state.extras)) state.extras = [];
+      if (!state.checked || typeof state.checked !== 'object') state.checked = {};
+    }
+  } catch(e){}
+
+  function save(){ try { sessionStorage.setItem(SKEY, JSON.stringify(state)); } catch(e){} }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=>t.classList.remove('show'), 2000);
+  }
+
+  function getCurType(){
+    return TYPES.find(x => x.id === state.type) || TYPES[0];
+  }
+
+  function getExtraDocs(){
+    const out = [];
+    if (state.extras.includes('minor')) {
+      out.push({id:'ext_fam', name:'가족관계증명서 (미성년 자녀)', req:true, tip:'부모(법정대리인) 확인용 — 정부24 무료 발급'});
+    }
+    if (state.extras.includes('proxy')) {
+      out.push({id:'ext_proxy', name:'위임장 · 인감증명서 (대리인)', req:true, tip:'피보험자/수익자 본인 서명 및 대리인 신분증 포함'});
+    }
+    if (state.extras.includes('small')) {
+      out.push({id:'ext_small', name:'소액 실손 간소화 체크', req:false, tip:'10만원 이하 외래 실손은 영수증+처방전으로 간편 접수 가능 여부 확인'});
+    }
+    return out;
+  }
+
+  function renderTypes(){
+    const box = document.getElementById('typeGrid');
+    box.innerHTML = '';
+    TYPES.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'type-btn ' + t.cls + (state.type === t.id ? ' on' : '');
+      b.innerHTML = '<span class="t-top"><span>'+t.ico+'</span><span>'+t.name+'</span></span><span class="t-sub">'+t.sub+'</span>';
+      b.onclick = () => {
+        state.type = t.id;
+        save(); renderAll();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function renderExtras(){
+    const box = document.getElementById('optRow');
+    box.innerHTML = '';
+    EXTRA_OPTS.forEach(o => {
+      const on = state.extras.includes(o.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sub-chip' + (on ? ' on' : '');
+      b.textContent = (on ? '✓ ' : '+ ') + o.label;
+      b.onclick = () => {
+        if (on) state.extras = state.extras.filter(x => x !== o.id);
+        else state.extras.push(o.id);
+        save(); renderAll();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function makeDocRow(doc, scopeKey){
+    const key = scopeKey + ':' + doc.id;
+    const isOn = !!state.checked[key];
+    const row = document.createElement('div');
+    row.className = 'doc-item' + (isOn ? ' checked' : '');
+    row.setAttribute('role','checkbox');
+    row.setAttribute('aria-checked', isOn ? 'true' : 'false');
+
+    const chk = document.createElement('div');
+    chk.className = 'doc-check';
+    chk.textContent = isOn ? '✓' : '';
+
+    const body = document.createElement('div');
+    body.className = 'doc-body';
+    const name = document.createElement('div');
+    name.className = 'doc-name';
+    name.textContent = doc.name;
+    const tag = document.createElement('span');
+    tag.className = doc.req ? 'req-tag' : 'opt-tag';
+    tag.textContent = doc.req ? '필수' : '상황별';
+    name.appendChild(tag);
+
+    const tip = document.createElement('div');
+    tip.className = 'doc-tip';
+    tip.textContent = doc.tip;
+
+    body.appendChild(name);
+    body.appendChild(tip);
+    row.appendChild(chk);
+    row.appendChild(body);
+    row.onclick = () => {
+      state.checked[key] = !isOn;
+      save(); renderDocs(); renderPreview();
+    };
+    return row;
+  }
+
+  function renderDocs(){
+    const cur = getCurType();
+    document.getElementById('docTitle').textContent = '2. ' + cur.ico + ' ' + cur.name + ' 서류';
+    document.getElementById('specTitle').textContent = cur.name + ' 추가 서류';
+
+    const cBox = document.getElementById('commonList');
+    const sBox = document.getElementById('specList');
+    cBox.innerHTML = '';
+    sBox.innerHTML = '';
+
+    const extras = getExtraDocs();
+    const specDocs = cur.docs.concat(extras);
+
+    let total = 0, done = 0;
+    COMMON_DOCS.forEach(d => {
+      total++; if (state.checked['common:' + d.id]) done++;
+      cBox.appendChild(makeDocRow(d, 'common'));
+    });
+    specDocs.forEach(d => {
+      total++; if (state.checked[cur.id + ':' + d.id]) done++;
+      sBox.appendChild(makeDocRow(d, cur.id));
+    });
+
+    const pct = total ? Math.round((done/total)*100) : 0;
+    document.getElementById('docCount').textContent = done + ' / ' + total + ' 챙김';
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progStatus').textContent =
+      done === total && total > 0 ? '모두 준비 완료! 바로 접수하실 수 있어요 🎉' : '눌러서 준비한 서류를 체크하세요';
+
+    document.getElementById('tipBox').innerHTML = cur.tip;
+  }
+
+  function buildText(){
+    const cur = getCurType();
+    const extras = getExtraDocs();
+    const lines = ['[보험금 청구 서류 안내 · ' + cur.name + ']'];
+    if (state.extras.length) {
+      const el = EXTRA_OPTS.filter(o => state.extras.includes(o.id)).map(o => o.label);
+      lines.push('추가 조건: ' + el.join(', '));
+    }
+    lines.push('');
+    lines.push('▶ 기본 공통 서류');
+    COMMON_DOCS.forEach(d => {
+      const ok = state.checked['common:' + d.id];
+      lines.push((ok ? '☑ ' : '☐ ') + d.name + (d.req ? ' (필수)' : ' (상황별)'));
+    });
+    lines.push('');
+    lines.push('▶ ' + cur.name + ' 추가 서류');
+    cur.docs.concat(extras).forEach(d => {
+      const ok = state.checked[cur.id + ':' + d.id];
+      lines.push((ok ? '☑ ' : '☐ ') + d.name + (d.req ? ' (필수)' : ' (상황별)'));
+    });
+    lines.push('');
+    lines.push('※ 사진은 모든 모서리가 보이게 흔들림 없이 찍어주세요.');
+    lines.push('※ 궁금한 점은 KGA에셋 채움지사 이경실 지사장(010-9407-5114)께 연락 주세요.');
+    return lines.join('\n');
+  }
+
+  function renderPreview(){
+    const txt = buildText();
+    document.getElementById('previewText').textContent = txt;
+    document.getElementById('downloadBtn').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
+  }
+
+  function renderAll(){
+    renderTypes();
+    renderExtras();
+    renderDocs();
+    renderPreview();
+  }
+
+  function copyFallback(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const txt = buildText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(
+        () => showToast('체크리스트를 복사했어요!'),
+        () => showToast(copyFallback(txt) ? '체크리스트를 복사했어요!' : '위 문구를 길게 눌러 복사하세요.')
+      );
+    } else {
+      showToast(copyFallback(txt) ? '체크리스트를 복사했어요!' : '위 문구를 길게 눌러 복사하세요.');
+    }
+  });
+
+  document.getElementById('clearChecksBtn').addEventListener('click', () => {
+    state.checked = {};
+    save(); renderDocs(); renderPreview();
+    showToast('체크 표시를 비웠어요.');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

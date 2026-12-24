@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>보험 목표 돌파 게임</title>
+<style>
+:root{
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --surface-2:#eef2fa;
+  --ink:#141a28;
+  --muted:#5f6b80;
+  --line:#dce2ef;
+  --accent:#ff5e3a;
+  --accent-2:#1f5eff;
+  --gold:#e59b00;
+  --gold-weak:#fff4d6;
+  --ok:#0f9160;
+  --ok-weak:#e5f7f0;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(20,26,40,0.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1118;
+    --surface:#161c27;
+    --surface-2:#1e2636;
+    --ink:#f2f5fb;
+    --muted:#9aa6ba;
+    --line:#2b3649;
+    --accent:#ff7352;
+    --accent-2:#5e90ff;
+    --gold:#f5be41;
+    --gold-weak:#382c10;
+    --ok:#3ec994;
+    --ok-weak:#123326;
+    --shadow:0 10px 28px rgba(0,0,0,0.38);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.45;font-size:15px;}
+body{padding-bottom:calc(40px + env(safe-area-inset-bottom));}
+.wrap{max-width:740px;margin:0 auto;padding:16px 14px 28px;}
+
+.hero{
+  background:linear-gradient(135deg,#1d4ed8 0%,#4f46e5 55%,#ec4899 100%);
+  color:#fff;border-radius:22px;padding:20px 18px 18px;box-shadow:0 12px 28px rgba(31,94,255,0.22);
+  margin-bottom:14px;position:relative;overflow:hidden;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.lv-pill{
+  background:rgba(255,255,255,0.22);backdrop-filter:blur(4px);
+  border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;
+}
+.streak-pill{
+  background:rgba(255,235,160,0.25);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;
+}
+.hero-title{margin:10px 0 2px;font-size:24px;font-weight:800;letter-spacing:-0.02em;}
+.hero-sub{margin:0;font-size:13px;opacity:0.92;}
+
+.xp-wrap{margin-top:14px;}
+.xp-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:0.95;margin-bottom:6px;}
+.xp-track{height:12px;background:rgba(255,255,255,0.24);border-radius:999px;overflow:hidden;}
+.xp-bar{height:100%;width:0%;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:999px;transition:width .35s cubic-bezier(.22,1,.36,1);}
+
+.goal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+.gstat{background:rgba(255,255,255,0.16);border-radius:14px;padding:10px 8px;text-align:center;}
+.gstat-num{font-size:19px;font-weight:800;}
+.gstat-lbl{font-size:11px;opacity:0.9;margin-top:1px;}
+
+.section{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.sec-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.01em;}
+.sec-sub{font-size:12px;color:var(--muted);}
+
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.qbtn{
+  appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  border-radius:14px;padding:12px 10px;min-height:66px;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+  text-align:left;transition:transform .08s ease,border-color .15s ease,background .15s ease;
+}
+.qbtn:active{transform:scale(0.96);}
+.qbtn-top{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;}
+.qbtn-xp{font-size:12px;font-weight:800;color:var(--accent-2);background:var(--surface);padding:2px 7px;border-radius:999px;border:1px solid var(--line);}
+.qbtn-desc{font-size:12px;color:var(--muted);}
+.qbtn.star{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));}
+.qbtn.star .qbtn-xp{color:var(--accent);}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+@media (max-width:480px){.form-row{grid-template-columns:1fr;}}
+.input,select{
+  width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;
+  padding:9px 12px;font-size:14px;font-family:inherit;background:var(--surface-2);color:var(--ink);
+}
+.input:focus,select:focus{outline:2px solid var(--accent-2);border-color:var(--accent-2);}
+.btn{
+  appearance:none;border:none;border-radius:12px;min-height:46px;padding:0 16px;
+  font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;width:100%;
+  transition:transform .08s ease;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--accent-2);color:#fff;}
+.btn-accent{background:var(--accent);color:#fff;}
+.btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);}
+
+.prog-item{margin-bottom:12px;}
+.prog-item:last-child{margin-bottom:0;}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin-bottom:6px;}
+.prog-val{color:var(--accent-2);font-weight:800;font-size:13px;}
+.prog-track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line);}
+.prog-fill{height:100%;width:0%;border-radius:999px;background:var(--accent-2);transition:width .3s ease;}
+.prog-fill.done{background:var(--ok);}
+.prog-fill.gold{background:linear-gradient(90deg,#f59e0b,#ff5e3a);}
+
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+@media (max-width:440px){.badges{grid-template-columns:repeat(2,1fr);}}
+.badge-card{
+  border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:center;
+  background:var(--surface-2);opacity:0.58;transition:all .2s ease;
+}
+.badge-card.on{
+  opacity:1;background:var(--gold-weak);border-color:color-mix(in srgb,var(--gold) 55%,var(--line));
+}
+.badge-ico{font-size:24px;line-height:1.1;}
+.badge-name{font-size:13px;font-weight:800;margin-top:4px;}
+.badge-cond{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.log-list{display:flex;flex-direction:column;gap:8px;}
+.log-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+}
+.log-left{min-width:0;flex:1;}
+.log-title{font-size:14px;font-weight:700;word-break:break-word;}
+.log-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.log-del{
+  appearance:none;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:700;
+  padding:8px 10px;min-height:40px;cursor:pointer;border-radius:8px;
+}
+.log-del:hover{color:#d13b3b;}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:14px 6px;}
+
+.toggle-goal{
+  appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  border-radius:999px;padding:0 12px;min-height:36px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.goal-editor{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.goal-editor.show{display:block;}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 4px;}
+
+.confirm-box{
+  display:none;margin-top:10px;padding:12px;border-radius:12px;
+  background:#fdecec;color:#141a28;border:1px solid #f5bcbc;
+}
+.confirm-box.show{display:block;}
+.confirm-box p{margin:0 0 8px;font-size:13px;font-weight:700;}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+.celebrate{
+  position:fixed;inset:0;pointer-events:none;z-index:200;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s ease;
+}
+.celebrate.show{opacity:1;}
+.cel-card{
+  background:#141a28;color:#fff;padding:18px 24px;border-radius:20px;text-align:center;
+  box-shadow:0 18px 48px rgba(0,0,0,0.42);transform:scale(.85);transition:transform .25s cubic-bezier(.22,1,.36,1);
+  max-width:300px;
+}
+.celebrate.show .cel-card{transform:scale(1);}
+.cel-ico{font-size:38px;line-height:1.1;}
+.cel-title{font-size:19px;font-weight:800;margin-top:6px;}
+.cel-sub{font-size:13px;opacity:0.9;margin-top:4px;}
+
+.confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:190;animation:fall 1.3s ease-out forwards;}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(88vh) rotate(540deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="lv-pill" id="lvPill">Lv.1 새싹 설계사</span>
+      <span class="streak-pill" id="streakPill">🔥 연속 0일</span>
+    </div>
+    <h1 class="hero-title" id="heroName">이번 달 목표 돌파!</h1>
+    <p class="hero-sub" id="heroSub">활동 하나씩 누를 때마다 XP가 쌓이고 레벨이 올라가요.</p>
+
+    <div class="xp-wrap">
+      <div class="xp-meta">
+        <span id="xpLabel">XP 0 / 100</span>
+        <span id="nextLvLabel">다음 레벨까지 100 XP</span>
+      </div>
+      <div class="xp-track"><div class="xp-bar" id="xpBar"></div></div>
+    </div>
+
+    <div class="goal-stats">
+      <div class="gstat">
+        <div class="gstat-num" id="statContracts">0</div>
+        <div class="gstat-lbl">이번 달 계약</div>
+      </div>
+      <div class="gstat">
+        <div class="gstat-num" id="statReferrals">0</div>
+        <div class="gstat-lbl">이번 달 소개</div>
+      </div>
+      <div class="gstat">
+        <div class="gstat-num" id="statPremium">0만</div>
+        <div class="gstat-lbl">누적 월보험료</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">1. 원터치 성과 기록</h2>
+      <span class="sec-sub">누르면 바로 XP 적립!</span>
+    </div>
+    <div class="quick-grid">
+      <button type="button" class="qbtn" data-type="call">
+        <span class="qbtn-top"><span>📞 안부·터치</span><span class="qbtn-xp">+15 XP</span></span>
+        <span class="qbtn-desc">고객 연락·안부 인사</span>
+      </button>
+      <button type="button" class="qbtn" data-type="consult">
+        <span class="qbtn-top"><span>📋 상담·증권분석</span><span class="qbtn-xp">+40 XP</span></span>
+        <span class="qbtn-desc">보장분석·설계 제안</span>
+      </button>
+      <button type="button" class="qbtn star" data-type="referral">
+        <span class="qbtn-top"><span>🤝 소개 받음</span><span class="qbtn-xp">+80 XP</span></span>
+        <span class="qbtn-desc">지인·고객 소개 연결</span>
+      </button>
+      <button type="button" class="qbtn star" data-type="contract">
+        <span class="qbtn-top"><span>🎉 계약 체결</span><span class="qbtn-xp">+150 XP</span></span>
+        <span class="qbtn-desc">신규 계약·갱신 완료</span>
+      </button>
+    </div>
+
+    <div class="form-row">
+      <input class="input" id="noteInput" type="text" placeholder="메모 (예: 김고객님 암·뇌심장, 박님 소개)">
+      <input class="input" id="premInput" type="number" inputmode="numeric" placeholder="월 보험료 만원 (계약 시 선택)">
+    </div>
+    <button type="button" class="btn btn-primary" id="saveCustomBtn" style="margin-top:8px;display:none;">메모 붙여서 기록하기</button>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">2. 나의 목표 게이지</h2>
+      <button type="button" class="toggle-goal" id="toggleGoalBtn">목표 수정</button>
+    </div>
+
+    <div class="prog-item">
+      <div class="prog-top"><span>계약 건수</span><span class="prog-val" id="pContractTxt">0 / 10건</span></div>
+      <div class="prog-track"><div class="prog-fill" id="pContractBar"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><span>고객 소개</span><span class="prog-val" id="pRefTxt">0 / 5명</span></div>
+      <div class="prog-track"><div class="prog-fill" id="pRefBar"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><span>월보험료 합계</span><span class="prog-val" id="pPremTxt">0 / 100만원</span></div>
+      <div class="prog-track"><div class="prog-fill gold" id="pPremBar"></div></div>
+    </div>
+
+    <div class="goal-editor" id="goalEditor">
+      <label class="lbl" for="goalTitleInput">나의 다짐 / 이번 달 이름</label>
+      <input class="input" id="goalTitleInput" type="text" placeholder="예: 12월 마무리 왕관 쓰기">
+      <div class="form-row">
+        <div>
+          <label class="lbl" for="gContractInput">계약 목표 (건)</label>
+          <input class="input" id="gContractInput" type="number" min="1">
+        </div>
+        <div>
+          <label class="lbl" for="gRefInput">소개 목표 (명)</label>
+          <input class="input" id="gRefInput" type="number" min="1">
+        </div>
+      </div>
+      <label class="lbl" for="gPremInput">월보험료 목표 (만원)</label>
+      <input class="input" id="gPremInput" type="number" min="10">
+      <button type="button" class="btn btn-accent" id="saveGoalBtn" style="margin-top:10px;">목표 저장하기</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">3. 달성 배지</h2>
+      <span class="sec-sub" id="badgeCount">0 / 6 획득</span>
+    </div>
+    <div class="badges" id="badgeGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">4. 최근 돌파 기록</h2>
+      <button type="button" class="toggle-goal" id="resetAskBtn">초기화</button>
+    </div>
+    <div class="log-list" id="logList"></div>
+    <div class="confirm-box" id="confirmReset">
+      <p>저장된 기록과 XP를 모두 처음부터 다시 시작할까요?</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="resetCancelBtn">취소</button>
+        <button type="button" class="btn btn-accent" id="resetYesBtn">초기화</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="celebrate" id="celebrate">
+  <div class="cel-card">
+    <div class="cel-ico" id="celIco">🎉</div>
+    <div class="cel-title" id="celTitle">목표 돌파!</div>
+    <div class="cel-sub" id="celSub">+150 XP 적립</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const K_GOALS = 'iq_goals_v1';
+  const K_LOGS = 'iq_logs_v1';
+
+  const TYPES = {
+    call:     {label:'안부·터치', ico:'📞', xp:15},
+    consult:  {label:'상담·증권분석', ico:'📋', xp:40},
+    referral: {label:'소개 받음', ico:'🤝', xp:80},
+    contract: {label:'계약 체결', ico:'🎉', xp:150}
+  };
+
+  const TITLES = [
+    {lv:1, xp:0,    name:'새싹 설계사'},
+    {lv:2, xp:100,  name:'불꽃 루키'},
+    {lv:3, xp:260,  name:'신뢰 메이커'},
+    {lv:4, xp:480,  name:'소개 자석'},
+    {lv:5, xp:780,  name:'계약 브레이커'},
+    {lv:6, xp:1150, name:'채움 에이스'},
+    {lv:7, xp:1600, name:'레전드 지사장'}
+  ];
+
+  const BADGES = [
+    {id:'first_touch', ico:'✨', name:'첫 발걸음', cond:'첫 기록 달성', check:s => s.total >= 1},
+    {id:'first_ref',   ico:'🤝', name:'소개의 시작', cond:'소개 1명 돌파', check:s => s.referrals >= 1},
+    {id:'first_deal',  ico:'🏆', name:'첫 계약 돌파', cond:'계약 1건 달성', check:s => s.contracts >= 1},
+    {id:'ref_3',       ico:'🧲', name:'소개 자석', cond:'소개 3명 돌파', check:s => s.referrals >= 3},
+    {id:'deal_5',      ico:'🚀', name:'5건 브레이커', cond:'계약 5건 달성', check:s => s.contracts >= 5},
+    {id:'goal_hit',    ico:'👑', name:'목표 올클리어', cond:'계약 목표 100%', check:(s,g) => s.contracts >= g.contracts}
+  ];
+
+  const defaultGoals = () => ({title:'이번 달 목표 돌파!', contracts:10, referrals:5, premium:100});
+  let goals = defaultGoals();
+  let logs = [];
+
+  try {
+    const gRaw = localStorage.getItem(K_GOALS);
+    if (gRaw) goals = Object.assign(defaultGoals(), JSON.parse(gRaw));
+  } catch(e){}
+  try {
+    const lRaw = localStorage.getItem(K_LOGS);
+    if (lRaw) {
+      const p = JSON.parse(lRaw);
+      if (Array.isArray(p)) logs = p;
+    }
+  } catch(e){}
+
+  function saveGoals(){ try { localStorage.setItem(K_GOALS, JSON.stringify(goals)); } catch(e){} }
+  function saveLogs(){ try { localStorage.setItem(K_LOGS, JSON.stringify(logs)); } catch(e){} }
+
+  function calcStats(){
+    let xp = 0, contracts = 0, referrals = 0, premium = 0;
+    const days = new Set();
+    logs.forEach(item => {
+      const t = TYPES[item.type];
+      if (t) xp += t.xp;
+      if (item.type === 'contract') {
+        contracts++;
+        premium += Number(item.premium || 0);
+      }
+      if (item.type === 'referral') referrals++;
+      if (item.day) days.add(item.day);
+    });
+    // streak counting backwards from today
+    let streak = 0;
+    const now = new Date();
+    for (let i = 0; i < 60; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() - i);
+      const key = fmtDay(d);
+      if (days.has(key)) streak++;
+      else if (i === 0) continue; // allow today not yet logged
+      else break;
+    }
+    return {xp, contracts, referrals, premium, streak, total: logs.length};
+  }
+
+  function fmtDay(d){
+    const m = String(d.getMonth()+1).padStart(2,'0');
+    const day = String(d.getDate()).padStart(2,'0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function getLevel(xp){
+    let cur = TITLES[0];
+    let next = TITLES[1] || null;
+    for (let i = 0; i < TITLES.length; i++){
+      if (xp >= TITLES[i].xp) {
+        cur = TITLES[i];
+        next = TITLES[i+1] || null;
+      }
+    }
+    return {cur, next};
+  }
+
+  function burstConfetti(count){
+    const colors = ['#fde047','#ff5e3a','#38bdf8','#34d399','#f472b6','#a78bfa'];
+    for (let i = 0; i < count; i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = (8 + Math.random()*84) + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (0.9 + Math.random()*0.7) + 's';
+      c.style.animationDelay = (Math.random()*0.15) + 's';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 1800);
+    }
+  }
+
+  function celebrate(ico, title, sub, big){
+    document.getElementById('celIco').textContent = ico;
+    document.getElementById('celTitle').textContent = title;
+    document.getElementById('celSub').textContent = sub;
+    const el = document.getElementById('celebrate');
+    el.classList.add('show');
+    if (big) burstConfetti(28);
+    else burstConfetti(10);
+    clearTimeout(celebrate._t);
+    celebrate._t = setTimeout(()=>el.classList.remove('show'), 1450);
+  }
+
+  function addLog(type){
+    const prevStats = calcStats();
+    const prevLv = getLevel(prevStats.xp).cur.lv;
+    const prevBadges = BADGES.filter(b => b.check(prevStats, goals)).map(b => b.id);
+
+    const note = document.getElementById('noteInput').value.trim();
+    const premRaw = document.getElementById('premInput').value.trim();
+    const prem = type === 'contract' && premRaw ? Math.max(0, Number(premRaw)) : 0;
+    const now = new Date();
+    const entry = {
+      id: Date.now() + '-' + Math.random().toString(36).slice(2,6),
+      type,
+      note,
+      premium: prem,
+      day: fmtDay(now),
+      time: String(now.getMonth()+1) + '/' + String(now.getDate()) + ' ' +
+            String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0')
+    };
+    logs.unshift(entry);
+    saveLogs();
+
+    document.getElementById('noteInput').value = '';
+    document.getElementById('premInput').value = '';
+
+    const nextStats = calcStats();
+    const nextLv = getLevel(nextStats.xp).cur;
+    const newBadge = BADGES.find(b => !prevBadges.includes(b.id) && b.check(nextStats, goals));
+
+    render();
+
+    if (nextLv.lv > prevLv) {
+      celebrate('🎊', '레벨 업! Lv.' + nextLv.lv, nextLv.name + ' 승급! (+'+TYPES[type].xp+' XP)', true);
+    } else if (newBadge) {
+      celebrate(newBadge.ico, '배지 획득: ' + newBadge.name, TYPES[type].label + ' +' + TYPES[type].xp + ' XP', true);
+    } else {
+      celebrate(TYPES[type].ico, TYPES[type].label + ' 돌파!', '+' + TYPES[type].xp + ' XP 적립', type === 'contract' || type === 'referral');
+    }
+  }
+
+  function render(){
+    const s = calcStats();
+    const {cur, next} = getLevel(s.xp);
+
+    document.getElementById('lvPill').textContent = 'Lv.' + cur.lv + ' ' + cur.name;
+    document.getElementById('streakPill').textContent = '🔥 연속 ' + s.streak + '일';
+    document.getElementById('heroName').textContent = goals.title || '이번 달 목표 돌파!';
+
+    if (next) {
+      const span = next.xp - cur.xp;
+      const into = s.xp - cur.xp;
+      const pct = Math.min(100, Math.round((into / span) * 100));
+      document.getElementById('xpLabel').textContent = 'XP ' + s.xp + ' / ' + next.xp;
+      document.getElementById('nextLvLabel').textContent = '다음 레벨까지 ' + (next.xp - s.xp) + ' XP';
+      document.getElementById('xpBar').style.width = pct + '%';
+    } else {
+      document.getElementById('xpLabel').textContent = 'XP ' + s.xp + ' (최고 레벨)';
+      document.getElementById('nextLvLabel').textContent = '최고 등급 달성!';
+      document.getElementById('xpBar').style.width = '100%';
+    }
+
+    document.getElementById('statContracts').textContent = s.contracts;
+    document.getElementById('statReferrals').textContent = s.referrals;
+    document.getElementById('statPremium').textContent = s.premium + '만';
+
+    // Goal bars
+    const cPct = Math.min(100, Math.round((s.contracts / Math.max(1, goals.contracts)) * 100));
+    const rPct = Math.min(100, Math.round((s.referrals / Math.max(1, goals.referrals)) * 100));
+    const pPct = Math.min(100, Math.round((s.premium / Math.max(1, goals.premium)) * 100));
+
+    document.getElementById('pContractTxt').textContent = s.contracts + ' / ' + goals.contracts + '건 (' + cPct + '%)';
+    document.getElementById('pContractBar').style.width = cPct + '%';
+    document.getElementById('pContractBar').className = 'prog-fill' + (cPct >= 100 ? ' done' : '');
+
+    document.getElementById('pRefTxt').textContent = s.referrals + ' / ' + goals.referrals + '명 (' + rPct + '%)';
+    document.getElementById('pRefBar').style.width = rPct + '%';
+    document.getElementById('pRefBar').className = 'prog-fill' + (rPct >= 100 ? ' done' : '');
+
+    document.getElementById('pPremTxt').textContent = s.premium + ' / ' + goals.premium + '만원 (' + pPct + '%)';
+    document.getElementById('pPremBar').style.width = pPct + '%';
+    document.getElementById('pPremBar').className = 'prog-fill ' + (pPct >= 100 ? 'done' : 'gold');
+
+    // Badges
+    const bg = document.getElementById('badgeGrid');
+    bg.innerHTML = '';
+    let earned = 0;
+    BADGES.forEach(b => {
+      const ok = b.check(s, goals);
+      if (ok) earned++;
+      const d = document.createElement('div');
+      d.className = 'badge-card' + (ok ? ' on' : '');
+      d.innerHTML = '<div class="badge-ico">'+b.ico+'</div><div class="badge-name">'+b.name+'</div><div class="badge-cond">'+b.cond+'</div>';
+      bg.appendChild(d);
+    });
+    document.getElementById('badgeCount').textContent = earned + ' / ' + BADGES.length + ' 획득';
+
+    // Logs
+    const ll = document.getElementById('logList');
+    ll.innerHTML = '';
+    if (logs.length === 0) {
+      ll.innerHTML = '<div class="empty">아직 기록이 없어요. 위 버튼 중 하나를 눌러 첫 XP를 받아 보세요!</div>';
+    } else {
+      logs.slice(0, 30).forEach(item => {
+        const t = TYPES[item.type] || {label:'기록', ico:'•', xp:0};
+        const row = document.createElement('div');
+        row.className = 'log-item';
+        const left = document.createElement('div');
+        left.className = 'log-left';
+        const titleTxt = t.ico + ' ' + t.label + (item.premium ? ' · ' + item.premium + '만원' : '') + (item.note ? ' — ' + item.note : '');
+        const ttl = document.createElement('div');
+        ttl.className = 'log-title';
+        ttl.textContent = titleTxt;
+        const meta = document.createElement('div');
+        meta.className = 'log-meta';
+        meta.textContent = item.time + ' · +' + t.xp + ' XP';
+        left.appendChild(ttl); left.appendChild(meta);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'log-del';
+        del.textContent = '삭제';
+        del.onclick = () => {
+          logs = logs.filter(x => x.id !== item.id);
+          saveLogs();
+          render();
+        };
+        row.appendChild(left);
+        row.appendChild(del);
+        ll.appendChild(row);
+      });
+    }
+
+    // Editor fields
+    document.getElementById('goalTitleInput').value = goals.title;
+    document.getElementById('gContractInput').value = goals.contracts;
+    document.getElementById('gRefInput').value = goals.referrals;
+    document.getElementById('gPremInput').value = goals.premium;
+  }
+
+  document.querySelectorAll('.qbtn').forEach(btn => {
+    btn.addEventListener('click', () => addLog(btn.dataset.type));
+  });
+
+  const editor = document.getElementById('goalEditor');
+  document.getElementById('toggleGoalBtn').addEventListener('click', () => {
+    editor.classList.toggle('show');
+  });
+  document.getElementById('saveGoalBtn').addEventListener('click', () => {
+    goals.title = document.getElementById('goalTitleInput').value.trim() || '이번 달 목표 돌파!';
+    goals.contracts = Math.max(1, Number(document.getElementById('gContractInput').value || 10));
+    goals.referrals = Math.max(1, Number(document.getElementById('gRefInput').value || 5));
+    goals.premium = Math.max(10, Number(document.getElementById('gPremInput').value || 100));
+    saveGoals();
+    editor.classList.remove('show');
+    render();
+    celebrate('🎯', '목표 세팅 완료!', '하나씩 돌파해 봐요!', false);
+  });
+
+  const confirmReset = document.getElementById('confirmReset');
+  document.getElementById('resetAskBtn').addEventListener('click', () => confirmReset.classList.add('show'));
+  document.getElementById('resetCancelBtn').addEventListener('click', () => confirmReset.classList.remove('show'));
+  document.getElementById('resetYesBtn').addEventListener('click', () => {
+    logs = [];
+    saveLogs();
+    confirmReset.classList.remove('show');
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

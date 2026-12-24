@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>장기보험 보상·면책 사례 자판기</title>
+<style>
+:root{
+  --bg:#fff7fb;
+  --surface:#ffffff;
+  --surface-2:#f8f0ff;
+  --ink:#1b182e;
+  --muted:#5e5875;
+  --line:#e8d9f5;
+  --ok:#00a878;
+  --ok-weak:#dff9f0;
+  --risk:#e11d48;
+  --risk-weak:#ffe4ec;
+  --radius:20px;
+  --shadow:0 8px 24px rgba(124,58,237,0.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#130f22;
+    --surface:#1e1733;
+    --surface-2:#282042;
+    --ink:#fff7fb;
+    --muted:#b9b0d1;
+    --line:#3d3161;
+    --ok:#2ed6a3;
+    --ok-weak:#12382c;
+    --risk:#fb7185;
+    --risk-weak:#3f1828;
+    --shadow:0 10px 28px rgba(0,0,0,0.42);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;
+  background:radial-gradient(circle at 10% 6%,rgba(244,114,182,0.22),transparent 36%),
+             radial-gradient(circle at 90% 12%,rgba(167,139,250,0.24),transparent 38%),
+             radial-gradient(circle at 78% 85%,rgba(45,212,191,0.18),transparent 42%),
+             var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.5;font-size:15px;
+}
+body{padding-bottom:calc(38px + env(safe-area-inset-bottom));}
+.wrap{max-width:780px;margin:0 auto;padding:16px 14px 28px;}
+
+.hero{
+  background:linear-gradient(135deg,#7c3aed 0%,#ec4899 38%,#f97316 74%,#facc15 100%);
+  color:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 14px 30px rgba(124,58,237,0.25);
+  margin-bottom:14px;
+}
+.hero h1{margin:0 0 5px;font-size:22px;font-weight:900;letter-spacing:-0.02em;text-shadow:0 2px 10px rgba(0,0,0,0.15);}
+.hero p{margin:0;font-size:13px;font-weight:600;opacity:0.96;}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;}
+.tab-btn{
+  appearance:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:14px;min-height:46px;padding:6px 4px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.tab-btn:active{transform:scale(0.96);}
+.tab-btn.on{color:#fff;border-color:transparent;}
+.tab-btn[data-tab="pay"].on{background:linear-gradient(135deg,#059669,#10b981);}
+.tab-btn[data-tab="excl"].on{background:linear-gradient(135deg,#e11d48,#f97316);}
+.tab-btn[data-tab="rule"].on{background:linear-gradient(135deg,#2563eb,#06b6d4);}
+.tab-btn[data-tab="quiz"].on{background:linear-gradient(135deg,#7c3aed,#ec4899);}
+
+.search{
+  width:100%;min-height:44px;border:2px solid var(--line);border-radius:14px;
+  padding:8px 14px;font-size:14px;font-family:inherit;background:var(--surface);color:var(--ink);
+  margin-bottom:10px;
+}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;min-width:0;}
+.chip{
+  appearance:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:0 13px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer;
+  white-space:nowrap;flex-shrink:0;font-family:inherit;
+}
+.chip.on{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-color:transparent;}
+
+.list{display:flex;flex-direction:column;gap:11px;}
+.card{
+  background:var(--surface);border:2px solid var(--line);border-radius:18px;
+  padding:15px 14px;box-shadow:var(--shadow);
+}
+.c-pay{border-color:#6ee7b7;}
+.c-excl{border-color:#fda4af;}
+.c-rule{border-color:#93c5fd;}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.card-title{margin:0;font-size:16px;font-weight:800;}
+.badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;}
+.b-cat{background:#ede9fe;color:#5b21b6;}
+.b-pay{background:#d1fae5;color:#065f46;}
+.b-excl{background:#ffe4e6;color:#9f1239;}
+.b-rule{background:#dbeafe;color:#1e40af;}
+
+.summary{font-size:14px;font-weight:700;margin:0 0 8px;}
+.detail-box{
+  background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:8px;
+}
+.mini-btn{
+  appearance:none;border:none;border-radius:10px;min-height:40px;padding:0 13px;
+  font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;
+}
+
+.quiz-card{
+  background:var(--surface);border:2px solid #c4b5fd;border-radius:20px;padding:18px 16px;box-shadow:var(--shadow);
+}
+.q-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#7c3aed;margin-bottom:10px;}
+.q-text{font-size:17px;font-weight:800;margin:0 0 14px;line-height:1.45;}
+.ox-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ox-btn{
+  appearance:none;border:none;border-radius:16px;min-height:66px;font-size:26px;font-weight:900;cursor:pointer;color:#fff;
+}
+.ox-o{background:linear-gradient(135deg,#059669,#10b981);}
+.ox-x{background:linear-gradient(135deg,#e11d48,#f97316);}
+.q-exp{margin-top:14px;padding:13px;border-radius:14px;font-size:14px;line-height:1.5;display:none;}
+.q-exp.show{display:block;}
+.q-exp.ok{background:var(--ok-weak);border:2px solid var(--ok);}
+.q-exp.ng{background:var(--risk-weak);border:2px solid var(--risk);}
+.q-next{
+  width:100%;margin-top:10px;appearance:none;border:none;border-radius:12px;min-height:46px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:15px;font-weight:800;cursor:pointer;
+}
+
+.notice{
+  margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  font-size:12px;color:var(--muted);line-height:1.55;
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  background:#1b182e;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:99;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>장기보험 보상·면책 사례 자판기</h1>
+    <p>보상 O · 면책 주의 · 면책/감액 기간 핵심 · O/X 퀴즈 한 번에 숙지!</p>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn on" data-tab="pay">✅ 보상사례</button>
+    <button type="button" class="tab-btn" data-tab="excl">⛔ 면책사례</button>
+    <button type="button" class="tab-btn" data-tab="rule">⏳ 면책·감액</button>
+    <button type="button" class="tab-btn" data-tab="quiz">🎮 O/X퀴즈</button>
+  </nav>
+
+  <input class="search" id="searchInput" type="search" placeholder="키워드 검색 (예: 암, 백내장, 누수, 도수, 깁스, 치아)">
+  <div class="chips" id="catChips"></div>
+  <main id="contentArea"></main>
+
+  <footer class="notice">
+    <strong>교육 참고 안내</strong><br>
+    이 자료는 KGA에셋 채움지사 내부 교육·상담 참고용 핵심 요약입니다. 실제 지급·면책·감액 여부는 가입 연도·보험사·상품 약관 및 심사 결과에 따라 달라집니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사했어요!</div>
+
+<script>
+(function(){
+  const CATS = ['전체','실손','암·유사암','뇌·심장','수술·입원','상해·골절','일상배상','간병·치매'];
+
+  const PAY_CASES = [
+    {cat:'실손', title:'급성 복통으로 응급실 내원 후 검사·수액 치료', summary:'치료 목적 의료비 실손 보상 O', detail:'비급여 주사·CT·혈액검사도 의사 처방 및 치료 목적이 명확하면 가입 세대 기준 자기부담금을 빼고 보상됩니다.'},
+    {cat:'암·유사암', title:'갑상선암 진단 확정 (면책·감액 기간 경과 후)', summary:'유사암 진단비 가입금액 100% 지급 O', detail:'일반암이 아니라 "유사암(갑상선·기타피부·제자리암·경계성종양)" 항목으로 지급되며, 감액 기간 경과 여부에 따라 50%/100%가 달라집니다.'},
+    {cat:'뇌·심장', title:'협심증(허혈성심장질환) 진단 및 스텐트 시술', summary:'허혈성심장질환 진단비 + 수술비 지급 O', detail:'만약 구버전 "급성심근경색" 특약만 있다면 협심증은 못 받지만, 넓은 범위인 "허혈성심장질환" 특약이면 보상됩니다.'},
+    {cat:'수술·입원', title:'내시경 중 대장 용종 절제술', summary:'질병수술비(또는 종수술비) 지급 O', detail:'건강검진 중 발견해 의사가 치료 목적으로 용종을 제거(절제)했다면 약관상 수술에 해당해 정액 수술비 청구가 가능합니다 (단순 조직검사는 제외).'},
+    {cat:'상해·골절', title:'계단에서 넘어져 손가락 실금(미세 골절)', summary:'골절진단비 지급 O', detail:'X-ray 또는 CT 판독지에 골절 소견(KCD S코드 등)이 기재되면 실금도 골절진단비 대상이 됩니다.'},
+    {cat:'일상배상', title:'아파트 우리 집 배관 누수로 아랫집 천장 피해', summary:'일상생활배상책임으로 타인 손해 보상 O', detail:'자기부담금을 빼고 아랫집 도배·복구비 등을 보상! 손해방지비용(우리 집 누수 원인 탐지·일부 수리)도 약관에 따라 인정될 수 있습니다.'},
+    {cat:'간병·치매', title:'노인장기요양보험 3등급 판정 및 간병인 사용', summary:'장기요양 진단비 + 간병인 사용일당 O', detail:'가입 특약에 따라 국민건강보험공단 장기요양등급 판정서 또는 간병인 업체 영수증·사용확인서로 청구합니다.'},
+    {cat:'상해·골절', title:'화재·뜨거운 물로 2도 이상 화상 치료', summary:'화상진단비·수술비 지급 O', detail:'대부분의 화상진단비 특약은 "심재성 2도 이상"이 기준이므로 진단서에 화상 깊이(표재성 vs 심재성) 기재를 확인하세요.'}
+  ];
+
+  const EXCL_CASES = [
+    {cat:'실손', title:'단순 피로회복·영양제·미용·건강검진 비용', summary:'치료 목적이 아니면 실손 면책 X', detail:'질병 진단이 없는 영양수액(마늘·태반주사 등), 단순 건강검진, 성형·미용 목적 시술은 보상되지 않습니다.'},
+    {cat:'암·유사암', title:'암 보험 가입 90일 이내 암 진단 확정', summary:'면책기간 내 발병 → 진단비 면책 X (계약 무효 등)', detail:'일반적으로 암은 가입 후 90일 면책기간이 있습니다(상품별 예외 확인). 반드시 보장개시일 이후 진단 여부를 체크하세요.'},
+    {cat:'뇌·심장', title:'"급성심근경색"만 있는데 협심증 진단', summary:'보장 범위 불일치로 지급 불가 X', detail:'가장 흔한 보장 구멍 사례! 구버전 뇌출혈·급성심근경색 특약은 더 넓은 뇌경색·협심증을 보장하지 않습니다.'},
+    {cat:'수술·입원', title:'단순 대장 내시경 조직검사(생검)만 시행', summary:'수술비 면책 X', detail:'절단·절제 등 치료 목적 수술이 아니라 단순 검사 목적 조직 채취는 질병·종수술비 지급 대상이 아닙니다.'},
+    {cat:'상해·골절', title:'반깁스(부목) 착용 후 깁스치료비 청구', summary:'통깁스 외 부목은 면책 X', detail:'대부분의 깁스치료비 특약은 석고·캐스트 등 통깁스(원형 부목)만 인정하고 탈부착 반깁스(부목)는 제외합니다.'},
+    {cat:'상해·골절', title:'음식물(갈비·얼음) 씹다가 치아 파절', summary:'약관상 치아파절 면책 X', detail:'일반 골절진단비 특약에서는 대부분 "치아파절 제외" 조항이 있고, 별도 치아파절 보장 특약 여부 확인이 필요합니다.'},
+    {cat:'일상배상', title:'가족(배우자·부모·자녀) 물건 파손 또는 본인 집 수리비', summary:'대물·타인 손해 아님 → 면책 X', detail:'일상배상책임은 "타인"에게 입힌 손해가 원칙! 동거 가족의 물건이나 우리 집 내부 인테리어 자체 손해는 제외됩니다.'},
+    {cat:'실손', title:'가입 전 병력 미고지 (계약 전 알릴 의무 위반)', summary:'해지 및 인과관계 있는 사고 면책 X', detail:'최근 3개월 진단/치료, 1년 추가검사, 5년 입원·수술·중대질환 등 고지의무 위반 시 보험금 지급 거절 및 강제 해지될 수 있습니다.'}
+  ];
+
+  const RULES = [
+    {cat:'암·유사암', title:'암 면책기간 90일 · 감액기간 1년', summary:'가입 다음날~90일: 지급 X / 91일~1년: 50% (상품별 상이)', detail:'일부 유사암은 면책기간이 없거나 90일 미만인 경우도 있고, 최근 상품은 2년 감액 조건도 있어 청약서·약관 확인 필수입니다.'},
+    {cat:'뇌·심장', title:'뇌·심장 진단비 감액기간', summary:'통상 면책기간 없음(또는 상품별) / 1년 이내 50% 감액 흔함', detail:'가입 직후에도 보장되는 상품이 많지만 1년(또는 2년) 이내 진단 시 가입금액의 50%만 지급되는지 꼭 설명해 주세요.'},
+    {cat:'실손', title:'실손의료비 1~4세대 핵심 차이', summary:'세대가 올라갈수록 보험료는 낮고 자기부담금·비급여 관리 강화', detail:'4세대는 비급여 청구액에 따라 다음 해 보험료가 할증될 수 있고, 5년마다 재가입 주기를 확인해야 합니다.'},
+    {cat:'수술·입원', title:'고지의무 3개월 · 1년 · 5년 핵심', summary:'3개월(진단/치료/투약) · 1년(재검사/추가검사) · 5년(입원/수술/7일이상 치료·30일이상 투약)', detail:'"기억 안 나요"로 대충 넘기지 말고 심평원·건보공단 진료이력을 함께 확인해 고지하는 게 가장 안전합니다.'}
+  ];
+
+  const QUIZZES = [
+    {q:'암 보험 가입 후 60일째에 위암 확진을 받으면 일반암 진단비의 50%를 받는다.', a:false, exp:'X! 통상 90일 면책기간 안이므로 일반암 진단비는 지급되지 않습니다.'},
+    {q:'건강검진 중 대장 용종을 의사가 치료 목적으로 제거했다면 질병수술비 청구가 가능하다.', a:true, exp:'O! 단순 조직검사는 제외되지만, 용종 절제술은 약관상 수술에 해당합니다.'},
+    {q:'탈부착이 가능한 반깁스(부목)만 했어도 일반 깁스치료비 특약을 받을 수 있다.', a:false, exp:'X! 대부분 통깁스만 인정하고 부목(반깁스)은 면책입니다.'},
+    {q:'우리 집 배관이 터져 아랫집 천장이 젖었다면 일상생활배상책임으로 보상받을 수 있다.', a:true, exp:'O! 타인(아랫집)에게 입힌 손해이므로 자기부담금 차감 후 보상됩니다.'},
+    {q:'갈비를 씹다가 앞니가 부러졌을 때 일반 골절진단비 특약에서 바로 나온다.', a:false, exp:'X! 대부분 골절진단비에서 치아파절은 제외됩니다.'},
+    {q:'급성심근경색 특약만 가입해 두었다면 협심증 진단도 보상받을 수 있다.', a:false, exp:'X! 협심증까지 받으려면 "허혈성심장질환" 특약이 있어야 합니다.'},
+    {q:'단순 피로회복용 영양수액(질병 진단 없음)은 실손의료비 청구 대상이 아니다.', a:true, exp:'O! 치료 목적이 명확하지 않은 영양·미용 주사는 실손 면책입니다.'},
+    {q:'최근 1년 안에 의사의 추가검사(재검사) 소견을 받은 것도 고지의무 대상이다.', a:true, exp:'O! 3개월·1년(추가검사)·5년 고지 항목을 빠짐없이 확인해야 합니다.'}
+  ];
+
+  let tab = 'pay';
+  let cat = '전체';
+  let query = '';
+  let qIdx = 0, qScore = 0, qAnswered = false;
+
+  function showToast(msg){
+    const t = document.getElementById('toast'); t.textContent = msg;
+    t.classList.add('show'); clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+
+  function copyText(txt){
+    const fb = () => {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-9999px'; document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, txt.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); showToast(ok ? '복사했어요!' : '길게 눌러 복사하세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(()=>showToast('복사했어요!'), fb);
+    } else fb();
+  }
+
+  function renderChips(){
+    const box = document.getElementById('catChips');
+    box.style.display = tab === 'quiz' ? 'none' : 'flex';
+    box.innerHTML = '';
+    CATS.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (cat === c ? ' on' : '');
+      b.textContent = c;
+      b.onclick = () => { cat = c; render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function matchItem(item){
+    if (cat !== '전체' && item.cat !== cat) return false;
+    if (!query) return true;
+    return [item.cat, item.title, item.summary, item.detail].join(' ').toLowerCase().includes(query);
+  }
+
+  function render(){
+    renderChips();
+    document.getElementById('searchInput').style.display = tab === 'quiz' ? 'none' : 'block';
+    const area = document.getElementById('contentArea');
+    area.innerHTML = '';
+
+    if (tab === 'pay' || tab === 'excl' || tab === 'rule') {
+      const src = tab === 'pay' ? PAY_CASES : tab === 'excl' ? EXCL_CASES : RULES;
+      const cls = tab === 'pay' ? 'c-pay' : tab === 'excl' ? 'c-excl' : 'c-rule';
+      const bcls = tab === 'pay' ? 'b-pay' : tab === 'excl' ? 'b-excl' : 'b-rule';
+      const blbl = tab === 'pay' ? '보상 O' : tab === 'excl' ? '면책 X' : '핵심 기준';
+
+      const list = document.createElement('div'); list.className = 'list';
+      const filtered = src.filter(matchItem);
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">조건에 맞는 사례가 없어요.</div>';
+      } else {
+        filtered.forEach(it => {
+          const card = document.createElement('article');
+          card.className = 'card ' + cls;
+          card.innerHTML =
+            '<div class="card-top"><h3 class="card-title">'+it.title+'</h3><div class="badges"><span class="badge b-cat">'+it.cat+'</span><span class="badge '+bcls+'">'+blbl+'</span></div></div>' +
+            '<p class="summary">'+it.summary+'</p>' +
+            '<div class="detail-box">'+it.detail+'</div>';
+          const cp = document.createElement('button'); cp.type='button'; cp.className='mini-btn';
+          cp.textContent = '사례 문구 복사';
+          cp.onclick = () => copyText('['+blbl+' · '+it.cat+'] '+it.title+'\n'+it.summary+'\n'+it.detail);
+          card.appendChild(cp); list.appendChild(card);
+        });
+      }
+      area.appendChild(list);
+    } else if (tab === 'quiz') {
+      const box = document.createElement('div'); box.className = 'quiz-card';
+      if (qIdx >= QUIZZES.length) {
+        box.innerHTML =
+          '<div class="q-meta"><span>퀴즈 완료!</span><span>점수 '+qScore+' / '+QUIZZES.length+'</span></div>' +
+          '<p class="q-text">🎉 '+qScore+'문제 맞히셨어요! '+(qScore>=7?'장기보험 보상·면책 마스터!':'헷갈린 사례는 탭에서 한 번 더 복습해 보세요!')+'</p>';
+        const r = document.createElement('button'); r.type='button'; r.className='q-next';
+        r.textContent = '처음부터 다시 풀기';
+        r.onclick = () => { qIdx = 0; qScore = 0; qAnswered = false; render(); };
+        box.appendChild(r);
+      } else {
+        const q = QUIZZES[qIdx];
+        box.innerHTML =
+          '<div class="q-meta"><span>문제 '+(qIdx+1)+' / '+QUIZZES.length+'</span><span>현재 '+qScore+'점</span></div>' +
+          '<p class="q-text">'+q.q+'</p>';
+        const row = document.createElement('div'); row.className='ox-row';
+        const oBtn = document.createElement('button'); oBtn.type='button'; oBtn.className='ox-btn ox-o'; oBtn.textContent='O';
+        const xBtn = document.createElement('button'); xBtn.type='button'; xBtn.className='ox-btn ox-x'; xBtn.textContent='X';
+        const exp = document.createElement('div'); exp.className='q-exp';
+        const next = document.createElement('button'); next.type='button'; next.className='q-next';
+        next.textContent = qIdx + 1 === QUIZZES.length ? '결과 보기' : '다음 문제';
+        next.style.display = 'none';
+        const ans = (v) => {
+          if (qAnswered) return;
+          qAnswered = true;
+          const ok = v === q.a;
+          if (ok) qScore++;
+          exp.className = 'q-exp show ' + (ok ? 'ok' : 'ng');
+          exp.textContent = (ok ? '정답! ' : '아쉬워요! ') + q.exp;
+          next.style.display = 'block';
+        };
+        oBtn.onclick = () => ans(true);
+        xBtn.onclick = () => ans(false);
+        next.onclick = () => { qIdx++; qAnswered = false; render(); };
+        row.appendChild(oBtn); row.appendChild(xBtn);
+        box.appendChild(row); box.appendChild(exp); box.appendChild(next);
+      }
+      area.appendChild(box);
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      tab = btn.dataset.tab;
+      render();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    query = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

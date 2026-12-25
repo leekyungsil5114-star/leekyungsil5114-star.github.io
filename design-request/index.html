@@ -555,42 +555,50 @@ textarea {
   <section class="card">
     <div class="card-head">
       <h2 class="card-title">최근 3개월 이내 병원 방문</h2>
-      <button type="button" id="h3NoneBtn" class="toggle-pill on">없음</button>
     </div>
     <p class="card-desc">언제, 치료부위(왼·오 구분), 치료내용·횟수, 드시는 약, 질병명(고혈압·고지혈·당뇨 포함)</p>
-    <p class="card-warn">대장 용종, 백내장 등 모두 기재해 주세요.</p>
-    <div id="h3Area" class="hidden">
-      <div class="seg" style="margin-bottom:10px">
-        <button type="button" class="chip quick-h3" data-val="고혈압">+ 고혈압</button>
-        <button type="button" class="chip quick-h3" data-val="고지혈증">+ 고지혈증</button>
-        <button type="button" class="chip quick-h3" data-val="당뇨">+ 당뇨</button>
-        <button type="button" class="chip quick-h3" data-val="대장 용종">+ 대장 용종</button>
-        <button type="button" class="chip quick-h3" data-val="백내장">+ 백내장</button>
-      </div>
+    <p class="card-warn">※ 필수 고지 안내: 대장 용종, 백내장 등 모두 기재해 주세요.</p>
+    <div class="seg" style="gap:8px">
+      <button type="button" id="h3NoneBtn" class="chip">없음</button>
+      <button type="button" id="h3HasBtn" class="chip on">있음 (병력 입력)</button>
+    </div>
+    <div class="seg" style="margin-top:2px">
+      <button type="button" class="chip quick-h3" data-val="고혈압">+ 고혈압</button>
+      <button type="button" class="chip quick-h3" data-val="고지혈증">+ 고지혈증</button>
+      <button type="button" class="chip quick-h3" data-val="당뇨">+ 당뇨</button>
+      <button type="button" class="chip quick-h3" data-val="대장 용종">+ 대장 용종</button>
+      <button type="button" class="chip quick-h3" data-val="백내장">+ 백내장</button>
+    </div>
+    <div id="h3Area">
       <div id="h3List" class="hist-list"></div>
       <button type="button" id="addH3Btn" class="add-btn" style="margin-top:10px">+ 방문 이력 추가</button>
     </div>
+    <p id="h3Hint" class="card-desc hidden" style="margin-top:2px">방문 이력이 있으면 <strong>[있음 (병력 입력)]</strong> 버튼이나 위 질병 버튼을 눌러 주세요.</p>
   </section>
 
   <!-- 6. 병력사항 - 5년 이내 -->
   <section class="card">
     <div class="card-head">
       <h2 class="card-title">5년 이내 입원 / 수술 / 드시는 약</h2>
-      <button type="button" id="h5NoneBtn" class="toggle-pill on">없음</button>
     </div>
     <p class="card-desc">언제, 치료부위(왼·오 구분), 치료내용, 입원·수술 여부, 질병명</p>
-    <p class="card-warn">5년 이내 암, 뇌, 심장, 만성 간경변, 신장투석 관련 내용 필수 고지</p>
-    <div id="h5Area" class="hidden">
-      <div class="seg" style="margin-bottom:10px">
-        <button type="button" class="chip quick-h5" data-val="암">+ 암</button>
-        <button type="button" class="chip quick-h5" data-val="뇌혈관질환">+ 뇌혈관</button>
-        <button type="button" class="chip quick-h5" data-val="심장질환">+ 심장</button>
-        <button type="button" class="chip quick-h5" data-val="만성 간경변">+ 만성 간경변</button>
-        <button type="button" class="chip quick-h5" data-val="신장투석">+ 신장투석</button>
-      </div>
+    <p class="card-warn">※ 필수 고지 안내: 5년 이내 암, 뇌, 심장, 만성 간경변, 신장투석 관련 내용</p>
+    <div class="seg" style="gap:8px">
+      <button type="button" id="h5NoneBtn" class="chip">없음</button>
+      <button type="button" id="h5HasBtn" class="chip on">있음 (병력 입력)</button>
+    </div>
+    <div class="seg" style="margin-top:2px">
+      <button type="button" class="chip quick-h5" data-val="암">+ 암</button>
+      <button type="button" class="chip quick-h5" data-val="뇌혈관질환">+ 뇌혈관</button>
+      <button type="button" class="chip quick-h5" data-val="심장질환">+ 심장</button>
+      <button type="button" class="chip quick-h5" data-val="만성 간경변">+ 만성 간경변</button>
+      <button type="button" class="chip quick-h5" data-val="신장투석">+ 신장투석</button>
+    </div>
+    <div id="h5Area">
       <div id="h5List" class="hist-list"></div>
       <button type="button" id="addH5Btn" class="add-btn" style="margin-top:10px">+ 입원·수술·약 이력 추가</button>
     </div>
+    <p id="h5Hint" class="card-desc hidden" style="margin-top:2px">입원·수술·약 복용 이력이 있으면 <strong>[있음 (병력 입력)]</strong> 버튼이나 위 질병 버튼을 눌러 주세요.</p>
   </section>
 
   <!-- 7. 담보특약 -->
@@ -645,15 +653,18 @@ textarea {
 
 <script>
 (function () {
-  const SKEY = 'design_req_draft_v2';
+  const SKEY = 'design_req_draft_v3';
+  function defaultRows(maker, count = 5) {
+    return Array.from({ length: count }, () => maker());
+  }
   const state = {
     agentName: '', agentCode: '',
     cName: '', cRrn: '', cGender: '', cHeight: '', cWeight: '', cPhone: '', cJob: '', cDuty: '', cDrive: '', cAddr: '',
     sameInsured: false,
     iName: '', iRrn: '', iGender: '', iHeight: '', iWeight: '', iPhone: '', iJob: '', iDuty: '', iDrive: '', iAddr: '',
     payPeriod: '', insPeriod: '', refund: '',
-    h3None: true, h3: [],
-    h5None: true, h5: [],
+    h3None: false, h3: [],
+    h5None: false, h5: [],
     riders: [], riderMemo: '',
     maskRrn: false
   };
@@ -663,6 +674,12 @@ textarea {
       const raw = sessionStorage.getItem(SKEY);
       if (raw) Object.assign(state, JSON.parse(raw));
     } catch (_) {}
+    if (!Array.isArray(state.h3) || state.h3.length < 5) {
+      while (state.h3.length < 5) state.h3.push(makeH3Item());
+    }
+    if (!Array.isArray(state.h5) || state.h5.length < 5) {
+      while (state.h5.length < 5) state.h5.push(makeH5Item());
+    }
   }
   function saveDraft() {
     try { sessionStorage.setItem(SKEY, JSON.stringify(state)); } catch (_) {}
@@ -803,10 +820,11 @@ textarea {
     lines.push('');
     lines.push('4. 병력사항');
     lines.push('[최근 3개월 이내 병원 방문]');
-    if (state.h3None || state.h3.length === 0) {
+    const h3Filled = (state.h3 || []).filter(r => r && (r.date || r.part || r.disease || r.detail || r.med));
+    if (state.h3None || h3Filled.length === 0) {
       lines.push('- 없음');
     } else {
-      state.h3.forEach((r, i) => {
+      h3Filled.forEach((r, i) => {
         const parts = [
           r.date && `기간: ${r.date}`,
           r.part && `부위: ${r.part}`,
@@ -814,15 +832,16 @@ textarea {
           r.detail && `치료: ${r.detail}`,
           r.med && `약: ${r.med}`
         ].filter(Boolean).join(' | ');
-        lines.push(`${i + 1}) ${parts || '세부 미입력'}`);
+        lines.push(`${i + 1}) ${parts}`);
       });
     }
 
     lines.push('[5년 이내 입원·수술·약 복용]');
-    if (state.h5None || state.h5.length === 0) {
+    const h5Filled = (state.h5 || []).filter(r => r && (r.date || r.part || r.disease || r.kind || r.detail));
+    if (state.h5None || h5Filled.length === 0) {
       lines.push('- 없음');
     } else {
-      state.h5.forEach((r, i) => {
+      h5Filled.forEach((r, i) => {
         const parts = [
           r.date && `기간: ${r.date}`,
           r.part && `부위: ${r.part}`,
@@ -830,7 +849,7 @@ textarea {
           r.kind && `구분: ${r.kind}`,
           r.detail && `치료: ${r.detail}`
         ].filter(Boolean).join(' | ');
-        lines.push(`${i + 1}) ${parts || '세부 미입력'}`);
+        lines.push(`${i + 1}) ${parts}`);
       });
     }
 
@@ -874,14 +893,18 @@ textarea {
     document.getElementById('insuredFields').classList.toggle('hidden', state.sameInsured);
 
     const h3NoneBtn = document.getElementById('h3NoneBtn');
+    const h3HasBtn = document.getElementById('h3HasBtn');
     h3NoneBtn.classList.toggle('on', state.h3None);
-    h3NoneBtn.textContent = state.h3None ? '없음' : '있음 (입력)';
+    h3HasBtn.classList.toggle('on', !state.h3None);
     document.getElementById('h3Area').classList.toggle('hidden', state.h3None);
+    document.getElementById('h3Hint').classList.toggle('hidden', !state.h3None);
 
     const h5NoneBtn = document.getElementById('h5NoneBtn');
+    const h5HasBtn = document.getElementById('h5HasBtn');
     h5NoneBtn.classList.toggle('on', state.h5None);
-    h5NoneBtn.textContent = state.h5None ? '없음' : '있음 (입력)';
+    h5HasBtn.classList.toggle('on', !state.h5None);
     document.getElementById('h5Area').classList.toggle('hidden', state.h5None);
+    document.getElementById('h5Hint').classList.toggle('hidden', !state.h5None);
 
     const maskBtn = document.getElementById('maskRrnBtn');
     maskBtn.classList.toggle('on', state.maskRrn);
@@ -990,21 +1013,27 @@ textarea {
   });
 
   document.getElementById('h3NoneBtn').addEventListener('click', () => {
-    state.h3None = !state.h3None;
-    if (!state.h3None && state.h3.length === 0) {
-      state.h3.push(makeH3Item());
-      renderH3();
-    }
+    state.h3None = true;
+    saveDraft();
+    syncUI();
+  });
+  document.getElementById('h3HasBtn').addEventListener('click', () => {
+    state.h3None = false;
+    while (state.h3.length < 5) state.h3.push(makeH3Item());
+    renderH3();
     saveDraft();
     syncUI();
   });
 
   document.getElementById('h5NoneBtn').addEventListener('click', () => {
-    state.h5None = !state.h5None;
-    if (!state.h5None && state.h5.length === 0) {
-      state.h5.push(makeH5Item());
-      renderH5();
-    }
+    state.h5None = true;
+    saveDraft();
+    syncUI();
+  });
+  document.getElementById('h5HasBtn').addEventListener('click', () => {
+    state.h5None = false;
+    while (state.h5.length < 5) state.h5.push(makeH5Item());
+    renderH5();
     saveDraft();
     syncUI();
   });
@@ -1025,7 +1054,9 @@ textarea {
   document.querySelectorAll('.quick-h3').forEach(btn => {
     btn.addEventListener('click', () => {
       state.h3None = false;
-      state.h3.push(makeH3Item(btn.dataset.val));
+      const empty = state.h3.find(r => !r.date && !r.part && !r.disease && !r.detail && !r.med);
+      if (empty) empty.disease = btn.dataset.val;
+      else state.h3.push(makeH3Item(btn.dataset.val));
       renderH3();
       saveDraft();
       syncUI();
@@ -1034,7 +1065,9 @@ textarea {
   document.querySelectorAll('.quick-h5').forEach(btn => {
     btn.addEventListener('click', () => {
       state.h5None = false;
-      state.h5.push(makeH5Item(btn.dataset.val));
+      const empty = state.h5.find(r => !r.date && !r.part && !r.disease && !r.kind && !r.detail);
+      if (empty) empty.disease = btn.dataset.val;
+      else state.h5.push(makeH5Item(btn.dataset.val));
       renderH5();
       saveDraft();
       syncUI();
@@ -1080,9 +1113,10 @@ textarea {
   });
   document.getElementById('resetOkBtn').addEventListener('click', () => {
     Object.keys(state).forEach(k => {
-      if (Array.isArray(state[k])) state[k] = [];
-      else if (k === 'maskRrn' || k === 'sameInsured') state[k] = false;
-      else if (typeof state[k] === 'boolean') state[k] = true;
+      if (k === 'h3') state[k] = defaultRows(makeH3Item, 5);
+      else if (k === 'h5') state[k] = defaultRows(makeH5Item, 5);
+      else if (Array.isArray(state[k])) state[k] = [];
+      else if (k === 'maskRrn' || k === 'sameInsured' || k === 'h3None' || k === 'h5None') state[k] = false;
       else state[k] = '';
     });
     sessionStorage.removeItem(SKEY);

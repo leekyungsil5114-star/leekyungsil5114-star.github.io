@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12324F">
+<meta name="description" content="자동차보험 설계 자판기 — 신규·갱신·차량교체·타사 비교견적용 자동차보험 설계의뢰서를 휴대폰에서 톡톡 눌러 카톡·문자로 바로 보내세요. KGA에셋 채움지사">
+<title>자동차보험 설계 자판기 | KGA에셋 채움지사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12324F;
+  --navy-2:#1B4668;
+  --navy-deep:#0E2A44;
+  --emerald:#0E9F6E;
+  --emerald-2:#10B981;
+  --emerald-soft:#E6F7F0;
+  --ground:#F3F6FA;
+  --card:#FFFFFF;
+  --fill:#EEF2F7;
+  --text:#13212F;
+  --quiet:#55657A;
+  --faint:#8B98A9;
+  --line:#DCE5EE;
+  --bad:#D14343;
+  --bad-bg:#FDECEC;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:linear-gradient(180deg,#E6EDF5 0,#F3F6FA 240px,#F3F6FA 100%);
+  color:var(--text);
+  font-family:'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size:15px; line-height:1.5;
+  word-break:keep-all; overflow-wrap:break-word;
+  padding:14px 12px calc(104px + env(safe-area-inset-bottom));
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.hidden{display:none !important;}
+
+/* ── Hero ── */
+.hero{
+  background:linear-gradient(150deg,#0E2A44 0%,#17425F 58%,#0D5B4B 128%);
+  color:#fff;border-radius:24px;padding:20px 18px 18px;
+  box-shadow:0 14px 30px rgba(14,42,68,.25);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(16,185,129,.38),transparent 70%);
+  top:-80px;right:-60px;pointer-events:none;
+}
+.hero h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.25;position:relative;}
+.hero-sub{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#C9F4E4;position:relative;}
+.hero-sub a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.hero-desc{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.84);font-weight:500;position:relative;}
+
+/* ── 안전 안내 ── */
+.safe-note{
+  background:#E7F5EF;color:#0B5B43;border:1px solid #BFE6D5;
+  border-radius:16px;padding:11px 14px;font-size:12.5px;line-height:1.55;
+}
+.safe-note strong{font-weight:800;}
+
+/* ── 탭 ── */
+.tabs{
+  position:sticky;top:6px;z-index:30;
+  display:grid;grid-template-columns:1.2fr 1fr 1.15fr;gap:4px;
+  background:rgba(243,246,250,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:16px;padding:4px;
+  box-shadow:0 4px 14px rgba(14,42,68,.08);
+}
+.tab-btn{
+  appearance:none;border:0;background:transparent;color:var(--quiet);
+  font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.25;
+  min-height:46px;border-radius:12px;padding:5px 4px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;
+  transition:background .15s, color .15s;
+}
+.tab-btn.on{background:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(14,42,68,.25);}
+.tab-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:18px;padding:0 5px;border-radius:999px;
+  background:var(--emerald);color:#fff;font-size:10.5px;font-weight:800;
+}
+.tab-btn.on .tab-badge{background:#34D399;color:#063E2E;}
+
+/* ── 카드 / 섹션 ── */
+.panel{display:flex;flex-direction:column;gap:12px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:16px 14px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 2px 10px rgba(14,42,68,.05);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.sec-head{display:flex;align-items:center;gap:8px;}
+.sec-no{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:28px;height:28px;padding:0 6px;border-radius:10px;
+  background:var(--emerald-soft);color:var(--emerald);font-size:14px;font-weight:900;
+  flex:0 0 auto;
+}
+.sec-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:1;}
+.card-desc{margin:0;font-size:12.5px;color:var(--quiet);line-height:1.5;}
+.inline-hint{margin:0;font-size:11.5px;color:var(--faint);line-height:1.45;}
+
+/* ── 폼 ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.field.full{grid-column:1/-1;}
+label,.lbl{font-size:12.5px;color:var(--quiet);font-weight:700;}
+input[type=text],input[type=tel],input[type=date],textarea{
+  appearance:none;-webkit-appearance:none;width:100%;min-height:48px;
+  padding:11px 12px;border:1.5px solid transparent;border-radius:12px;
+  background:var(--fill);color:var(--text);font-family:inherit;font-size:15.5px;
+  line-height:1.4;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(18,50,79,.12);}
+input::placeholder,textarea::placeholder{color:var(--faint);font-size:14px;}
+textarea{min-height:88px;resize:vertical;}
+
+/* ── 세그먼트 / 칩 ── */
+.seg{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{
+  appearance:none;border:1.5px solid var(--line);background:var(--fill);color:var(--text);
+  font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.25;
+  min-height:44px;padding:8px 13px;border-radius:12px;cursor:pointer;
+  transition:transform .1s, background .12s, border-color .12s, color .12s;
+  -webkit-user-select:none;user-select:none;
+}
+.chip:active{transform:scale(.96);}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.seg.multi .chip.on{background:var(--emerald);border-color:var(--emerald);color:#fff;}
+.seg.multi .chip.on::before{content:'✓ ';}
+.sub-row{
+  display:flex;flex-direction:column;gap:6px;
+  background:#F7FAFD;border:1px dashed #C9D7E5;border-radius:14px;padding:10px;
+}
+.sub-lbl{font-size:12px;font-weight:700;color:var(--navy-2);}
+
+/* ── 프리셋 ── */
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.preset{
+  appearance:none;font-family:inherit;cursor:pointer;text-align:center;
+  border:1.5px solid var(--line);background:#fff;color:var(--text);
+  border-radius:16px;padding:12px 4px;min-height:80px;
+  display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;
+  transition:transform .1s, border-color .12s, background .12s;
+}
+.preset:active{transform:scale(.97);}
+.preset b{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;}
+.preset small{font-size:10.5px;line-height:1.35;color:var(--quiet);font-weight:600;}
+.preset.on{border-color:var(--emerald);background:var(--emerald-soft);box-shadow:0 0 0 2px rgba(16,185,129,.18);}
+.preset.on b{color:#0A6B4C;}
+.preset.on small{color:#0C7A57;}
+
+.fixed-row{display:flex;gap:7px;flex-wrap:wrap;}
+.fixed-pill{
+  display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;
+  border-radius:999px;background:#EEF2F7;color:var(--navy);font-size:12.5px;font-weight:700;
+}
+.fixed-pill.emerald{background:var(--emerald-soft);color:#0A6B4C;}
+
+/* ── 미리보기 / 버튼 ── */
+.preview{
+  margin:0;background:#F5F8FB;border:1px solid var(--line);border-radius:14px;
+  padding:14px 13px;font-family:inherit;font-size:13px;line-height:1.62;
+  color:#1B2C3D;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  -webkit-user-select:text;user-select:text;min-height:120px;
+}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.btn{
+  appearance:none;border:0;min-height:52px;border-radius:14px;
+  font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;
+  transition:transform .1s;
+  -webkit-user-select:none;user-select:none;
+}
+.btn:active{transform:scale(.97);}
+.btn.primary{background:var(--navy);color:#fff;grid-column:1/-1;}
+.btn.emerald{background:var(--emerald);color:#fff;grid-column:1/-1;}
+.btn.secondary{background:#E7EEF5;color:var(--navy);}
+.preview-foot{display:flex;justify-content:center;}
+.link-btn{
+  appearance:none;border:0;background:none;color:var(--faint);font-family:inherit;
+  font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;
+  cursor:pointer;padding:8px;
+}
+.mini-btn{
+  appearance:none;border:1.5px solid var(--line);background:var(--fill);color:var(--navy);
+  font-family:inherit;font-size:12.5px;font-weight:800;min-height:38px;padding:0 12px;
+  border-radius:999px;cursor:pointer;
+}
+.mini-btn.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+/* ── 확인 박스 ── */
+.confirm-box{
+  background:var(--bad-bg);border-radius:14px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:10px;font-size:13px;font-weight:600;color:var(--bad);
+}
+.confirm-row{display:flex;gap:8px;}
+.confirm-row button{
+  flex:1;min-height:44px;border:0;border-radius:11px;font-family:inherit;
+  font-size:14px;font-weight:800;cursor:pointer;
+}
+.confirm-cancel{background:#fff;color:var(--text);}
+.confirm-ok{background:var(--bad);color:#fff;}
+
+/* ── 하단 고정바 ── */
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(243,246,250,.98) 60%,rgba(243,246,250,0));
+  pointer-events:none;
+}
+.sticky-inner{max-width:720px;margin:0 auto;display:flex;gap:8px;pointer-events:auto;}
+.sticky-inner .btn{min-height:52px;box-shadow:0 6px 18px rgba(14,42,68,.18);}
+#jumpPreviewBtn{flex:0 0 112px;font-size:14px;}
+#stickyCopyBtn{flex:1;}
+
+/* ── 토스트 ── */
+.toast{
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(10px);
+  max-width:calc(100vw - 32px);width:max-content;
+  background:#0E2A44;color:#fff;padding:11px 18px;border-radius:16px;
+  font-size:13.5px;font-weight:700;text-align:center;line-height:1.4;
+  opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;z-index:60;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── 저장 내역 ── */
+.panel-note{
+  font-size:12.5px;color:#0A5F46;background:var(--emerald-soft);
+  border-radius:14px;padding:10px 13px;line-height:1.5;font-weight:600;
+}
+.saved-list{display:flex;flex-direction:column;gap:10px;}
+.saved-item{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:14px 13px;display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 2px 8px rgba(14,42,68,.05);
+}
+.saved-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.saved-name{font-size:15px;font-weight:800;color:var(--text);min-width:0;}
+.saved-meta{font-size:12px;font-weight:600;color:var(--quiet);margin-left:4px;}
+.saved-date{font-size:11.5px;color:var(--faint);white-space:nowrap;font-weight:600;}
+.saved-text{
+  margin:0;background:#F5F8FB;border-radius:12px;padding:11px 12px;font-family:inherit;
+  font-size:12px;line-height:1.55;color:#31465A;white-space:pre-wrap;
+  word-break:break-word;overflow-wrap:anywhere;max-height:170px;overflow-y:auto;
+}
+.saved-actions{display:flex;gap:7px;}
+.mini{
+  appearance:none;border:0;flex:1;min-height:44px;border-radius:11px;font-family:inherit;
+  font-size:13px;font-weight:800;cursor:pointer;background:#E7EEF5;color:var(--navy);padding:0 6px;
+}
+.mini.copy{background:var(--navy);color:#fff;}
+.mini.del{background:var(--bad-bg);color:var(--bad);}
+.mini:active{transform:scale(.97);}
+.empty{
+  background:#fff;border:1.5px dashed #C6D4E2;border-radius:18px;
+  padding:34px 18px;text-align:center;color:var(--quiet);font-size:13.5px;line-height:1.6;
+}
+.empty .empty-ico{font-size:34px;margin-bottom:6px;}
+.empty p{margin:2px 0;}
+
+/* ── 초보 담보 가이드 ── */
+.guide-list{display:flex;flex-direction:column;gap:9px;}
+.guide-item{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--emerald);
+  border-radius:14px;padding:13px 13px 13px 14px;
+}
+.guide-item h3{
+  margin:0 0 5px;font-size:14.5px;font-weight:800;color:var(--navy);
+  display:flex;gap:7px;align-items:center;line-height:1.35;
+}
+.guide-item h3 .g-no{
+  display:inline-flex;width:22px;height:22px;border-radius:8px;background:var(--emerald-soft);
+  color:var(--emerald);align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:0 0 22px;
+}
+.guide-item p{margin:0;font-size:13px;line-height:1.6;color:#31465A;}
+.guide-item p b{color:var(--navy);font-weight:800;}
+.guide-tip{
+  background:#0E2A44;color:#D8ECF8;border-radius:16px;padding:14px 15px;
+  font-size:12.5px;line-height:1.6;
+}
+.guide-tip b{color:#7CE8C2;}
+
+/* ── 수동 복사 모달 ── */
+.modal{
+  position:fixed;inset:0;z-index:70;background:rgba(8,20,33,.58);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.modal-sheet{
+  background:#fff;width:100%;max-width:600px;border-radius:22px 22px 0 0;
+  padding:18px 16px calc(16px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:11px;max-height:88vh;
+}
+.modal-sheet h3{margin:0;font-size:17px;font-weight:800;color:var(--text);}
+.modal-desc{margin:0;font-size:12.5px;color:var(--quiet);line-height:1.5;}
+.modal-sheet textarea{flex:1;min-height:170px;max-height:46vh;font-size:12.5px;line-height:1.55;resize:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🚗 자동차보험 설계 자판기</h1>
+    <p class="hero-sub">KGA에셋 채움지사 | <a href="tel:01094075114">010-9407-5114</a></p>
+    <p class="hero-desc">신규·갱신·차량교체·타사 비교견적까지 — 톡톡 눌러서 카톡·문자용 자동차보험 설계의뢰서를 바로 만들어요.</p>
+  </header>
+
+  <div class="safe-note">
+    🔒 <strong>개인정보 안전 안내</strong> — 주민등록번호 뒷자리·계좌번호·면허번호 등 민감정보 입력칸은 없습니다. <strong>생년월일 6자리·성별</strong>만 입력해 주세요.<br>
+    <strong>주민번호 뒷자리·면허번호 등 민감정보는 담당 설계사와 전화·안전한 경로로 별도 확인합니다.</strong>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="자동차보험 설계 자판기 메뉴">
+    <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="form">📝 설계의뢰서 작성</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="saved">💾 저장 내역 <span id="savedCount" class="tab-badge hidden">0</span></button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">📚 초보 담보 가이드</button>
+  </nav>
+
+  <!-- ================= 설계의뢰서 작성 ================= -->
+  <div id="panel-form" class="panel" role="tabpanel">
+
+    <!-- ① 가입 구분 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">①</span><h2>가입 구분</h2></div>
+      <div class="seg" data-group="joinType">
+        <button type="button" class="chip" data-val="신규">신규</button>
+        <button type="button" class="chip" data-val="갱신">갱신</button>
+        <button type="button" class="chip" data-val="차량 교체">차량 교체</button>
+        <button type="button" class="chip" data-val="타사 비교견적">타사 비교견적</button>
+        <button type="button" class="chip" data-val="기존 증권 분석">기존 증권 분석</button>
+      </div>
+    </section>
+
+    <!-- ② 계약자 · 피보험자 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">②</span><h2>계약자 · 피보험자</h2></div>
+      <div class="grid">
+        <div class="field">
+          <label for="name">성명</label>
+          <input id="name" type="text" placeholder="예: 홍길동" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="birth">생년월일 (6자리)</label>
+          <input id="birth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 750315" autocomplete="off">
+        </div>
+        <div class="field">
+          <span class="lbl">성별</span>
+          <div class="seg" data-group="gender">
+            <button type="button" class="chip" data-val="남">남</button>
+            <button type="button" class="chip" data-val="여">여</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="expiry">만기일 (선택)</label>
+          <input id="expiry" type="date">
+        </div>
+        <div class="field">
+          <label for="prevInsurer">기존 가입 보험사 (선택)</label>
+          <input id="prevInsurer" type="text" list="insurerList" placeholder="예: 삼성화재">
+          <datalist id="insurerList">
+            <option value="삼성화재"></option>
+            <option value="DB손해보험"></option>
+            <option value="현대해상"></option>
+            <option value="KB손해보험"></option>
+            <option value="메리츠화재"></option>
+            <option value="한화손해보험"></option>
+            <option value="롯데손해보험"></option>
+            <option value="흥국화재"></option>
+            <option value="하나손해보험"></option>
+            <option value="AXA"></option>
+            <option value="캐롯"></option>
+          </datalist>
+        </div>
+        <div class="field full">
+          <span class="lbl">운전경력 인정 (해당 항목 모두 선택)</span>
+          <div class="seg multi" id="careerChips">
+            <button type="button" class="chip" data-val="없음">없음</button>
+            <button type="button" class="chip" data-val="군 운전경력">군 운전경력</button>
+            <button type="button" class="chip" data-val="가족종피보험자">가족종피보험자</button>
+            <button type="button" class="chip" data-val="해외 운전경력">해외 운전경력</button>
+            <button type="button" class="chip" data-val="기타 경력">기타</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 차량 정보 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">③</span><h2>차량 정보</h2></div>
+      <div class="grid">
+        <div class="field">
+          <label for="carNumber">차량번호</label>
+          <input id="carNumber" type="text" placeholder="예: 12가3456" autocapitalize="characters" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="carModel">차종 · 연식</label>
+          <input id="carModel" type="text" placeholder="예: 그랜저 2023">
+        </div>
+        <div class="field full">
+          <span class="lbl">차량 용도</span>
+          <div class="seg" data-group="usage">
+            <button type="button" class="chip" data-val="가정용">가정용</button>
+            <button type="button" class="chip" data-val="출퇴근">출퇴근</button>
+            <button type="button" class="chip" data-val="업무용">업무용</button>
+            <button type="button" class="chip" data-val="영업용">영업용</button>
+          </div>
+        </div>
+        <div class="field full">
+          <span class="lbl">할인 특약 체크 (해당 항목 모두 선택)</span>
+          <div class="seg multi" id="discountChips">
+            <button type="button" class="chip" data-disc="blackbox">블랙박스</button>
+            <button type="button" class="chip" data-disc="mileage">마일리지 주행거리</button>
+            <button type="button" class="chip" data-disc="child">자녀 할인</button>
+            <button type="button" class="chip" data-disc="navi">티맵·카카오내비 안전운전</button>
+            <button type="button" class="chip" data-disc="lane">첨단안전장치(차선이탈방지)</button>
+            <button type="button" class="chip" data-disc="fcw">첨단안전장치(전방충돌방지)</button>
+            <button type="button" class="chip" data-disc="transit">대중교통·걸음수 할인</button>
+            <button type="button" class="chip" data-disc="ev">전기차 특약</button>
+          </div>
+          <div id="mileageRow" class="sub-row hidden">
+            <span class="sub-lbl">마일리지 — 예상 주행거리</span>
+            <div class="seg" data-group="mileage">
+              <button type="button" class="chip" data-val="3천km 미만">3천km 미만</button>
+              <button type="button" class="chip" data-val="5천km 미만">5천km 미만</button>
+              <button type="button" class="chip" data-val="1만km 미만">1만km 미만</button>
+              <button type="button" class="chip" data-val="1.5만km 미만">1.5만km 미만</button>
+            </div>
+          </div>
+          <div id="childRow" class="sub-row hidden">
+            <span class="sub-lbl">자녀 할인 — 자녀 나이</span>
+            <div class="seg" data-group="childAge">
+              <button type="button" class="chip" data-val="태아~만6세">태아~만6세</button>
+              <button type="button" class="chip" data-val="만7세~만12세">만7세~만12세</button>
+              <button type="button" class="chip" data-val="만13세~만17세">만13세~만17세</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 운전자 범위 & 연령 한정 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">④</span><h2>운전자 범위 &amp; 연령 한정</h2></div>
+      <div class="field">
+        <span class="lbl">운전자 범위</span>
+        <div class="seg" data-group="driverRange">
+          <button type="button" class="chip" data-val="피보험자 1인">피보험자 1인</button>
+          <button type="button" class="chip" data-val="부부 한정">부부 한정</button>
+          <button type="button" class="chip" data-val="가족 한정">가족 한정</button>
+          <button type="button" class="chip" data-val="가족+형제자매">가족+형제자매</button>
+          <button type="button" class="chip" data-val="지정 1인 추가">지정 1인 추가</button>
+          <button type="button" class="chip" data-val="누구나">누구나</button>
+        </div>
+      </div>
+      <div class="field hidden" id="extraDriverField">
+        <label for="extraDriver">지정 운전자 (성명·관계)</label>
+        <input id="extraDriver" type="text" placeholder="예: 김영희 (배우자)">
+      </div>
+      <div class="field">
+        <span class="lbl">연령 한정</span>
+        <div class="seg" data-group="ageLimit">
+          <button type="button" class="chip" data-val="전연령">전연령</button>
+          <button type="button" class="chip" data-val="만 21세↑">만 21세↑</button>
+          <button type="button" class="chip" data-val="만 24세↑">만 24세↑</button>
+          <button type="button" class="chip" data-val="만 26세↑">만 26세↑</button>
+          <button type="button" class="chip" data-val="만 30세↑">만 30세↑</button>
+          <button type="button" class="chip" data-val="만 35세↑">만 35세↑</button>
+          <button type="button" class="chip" data-val="만 43세↑">만 43세↑</button>
+          <button type="button" class="chip" data-val="만 48세↑">만 48세↑</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="youngestBirth">최연소 운전자 생년월일 (선택, 6자리)</label>
+        <input id="youngestBirth" type="text" inputmode="numeric" maxlength="6" placeholder="예: 920814" autocomplete="off">
+      </div>
+    </section>
+
+    <!-- ⑤ 핵심 담보 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">⑤</span><h2>핵심 담보 구성</h2></div>
+      <p class="card-desc">처음이면 프리셋 하나를 누르고, 아래 세부에서 내 조건에 맞게 조정하세요.</p>
+      <div class="presets" id="presetRow">
+        <button type="button" class="preset" data-preset="든든형"><b>추천 든든형</b><small>대물 10억<br>자상 3억/1억</small></button>
+        <button type="button" class="preset" data-preset="가성비형"><b>표준 가성비형</b><small>대물 5억<br>자상 2억/5천</small></button>
+        <button type="button" class="preset" data-preset="실속형"><b>최소 실속형</b><small>대물 2억<br>자신·기본</small></button>
+      </div>
+      <div class="fixed-row">
+        <span class="fixed-pill">대인배상Ⅰ · 법정 필수</span>
+        <span class="fixed-pill emerald">대인배상Ⅱ · 무한</span>
+      </div>
+
+      <div class="field">
+        <span class="lbl">대물배상</span>
+        <div class="seg" data-group="damageLimit">
+          <button type="button" class="chip" data-val="2억">2억</button>
+          <button type="button" class="chip" data-val="3억">3억</button>
+          <button type="button" class="chip" data-val="5억">5억</button>
+          <button type="button" class="chip" data-val="10억">10억</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">내 몸 보상 — 자신 vs 자상</span>
+        <div class="seg" data-group="bodyType">
+          <button type="button" class="chip" data-val="자신">자기신체사고(자신)</button>
+          <button type="button" class="chip" data-val="자상">자동차상해(자상)</button>
+        </div>
+        <div id="bodyAmountRow" class="sub-row hidden">
+          <span class="sub-lbl">자상 보상 한도 (사망·후유장애 / 부상)</span>
+          <div class="seg" data-group="bodyAmount">
+            <button type="button" class="chip" data-val="1억/3천">1억/3천</button>
+            <button type="button" class="chip" data-val="2억/5천">2억/5천</button>
+            <button type="button" class="chip" data-val="3억/1억">3억/1억</button>
+          </div>
+        </div>
+        <p class="inline-hint">자신은 사망·후유장애·부상 기본 보상, 자상은 치료비·휴업손해·위자료까지 넓게 보장해요.</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl">무보험차상해</span>
+        <div class="seg" data-group="uninsured">
+          <button type="button" class="chip" data-val="2억">2억</button>
+          <button type="button" class="chip" data-val="5억">5억</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <span class="lbl">자기차량손해(자차)</span>
+          <div class="seg" data-group="ownCar">
+            <button type="button" class="chip" data-val="가입">가입</button>
+            <button type="button" class="chip" data-val="미가입">미가입</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">긴급출동 특약</span>
+          <div class="seg" data-group="roadside">
+            <button type="button" class="chip" data-val="기본">기본</button>
+            <button type="button" class="chip" data-val="확대">확대</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">법률비용지원</span>
+        <div class="seg" data-group="legal">
+          <button type="button" class="chip" data-val="가입">가입 (변호사선임 등)</button>
+          <button type="button" class="chip" data-val="미가입">미가입</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">물적사고 할증기준</span>
+        <div class="seg" data-group="deductThreshold">
+          <button type="button" class="chip" data-val="200만원">200만원</button>
+          <button type="button" class="chip" data-val="100만원">100만원</button>
+          <button type="button" class="chip" data-val="50만원">50만원</button>
+        </div>
+        <p class="inline-hint">할증기준이 낮을수록 사고 시 할증 부담은 줄지만 보험료는 조금 올라가요.</p>
+      </div>
+    </section>
+
+    <!-- ⑥ 비교 희망 보험사 -->
+    <section class="card">
+      <div class="card-head">
+        <div class="sec-head" style="flex:1"><span class="sec-no">⑥</span><h2>비교 희망 보험사</h2></div>
+        <button type="button" class="mini-btn" id="insurerAllBtn">전체 선택</button>
+      </div>
+      <div class="seg multi" id="insurerChips">
+        <button type="button" class="chip" data-val="삼성화재">삼성화재</button>
+        <button type="button" class="chip" data-val="DB손해보험">DB손해보험</button>
+        <button type="button" class="chip" data-val="현대해상">현대해상</button>
+        <button type="button" class="chip" data-val="KB손해보험">KB손해보험</button>
+        <button type="button" class="chip" data-val="메리츠화재">메리츠화재</button>
+        <button type="button" class="chip" data-val="한화손해보험">한화손해보험</button>
+        <button type="button" class="chip" data-val="롯데손해보험">롯데손해보험</button>
+        <button type="button" class="chip" data-val="흥국화재">흥국화재</button>
+        <button type="button" class="chip" data-val="하나손해보험">하나손해보험</button>
+        <button type="button" class="chip" data-val="AXA">AXA</button>
+        <button type="button" class="chip" data-val="캐롯">캐롯</button>
+      </div>
+    </section>
+
+    <!-- ⑦ 추가 메모 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">⑦</span><h2>추가 메모</h2></div>
+      <div class="field">
+        <span class="lbl">최근 3년 사고 이력</span>
+        <div class="seg" data-group="accidentHist">
+          <button type="button" class="chip" data-val="없음">없음</button>
+          <button type="button" class="chip" data-val="있음">있음</button>
+        </div>
+      </div>
+      <div class="field hidden" id="accidentDetailField">
+        <label for="accidentDetail">사고 건수 · 내용</label>
+        <input id="accidentDetail" type="text" placeholder="예: 2년 전 접촉사고 1건 (보험 처리)">
+      </div>
+      <div class="field">
+        <label for="memo">요청사항 (자유롭게)</label>
+        <textarea id="memo" placeholder="예: 보험료 최대한 절약하고 싶어요 / 자차 꼭 포함 / 이번 달 만기라 빨리 비교 부탁해요"></textarea>
+      </div>
+    </section>
+
+    <!-- 미리보기 -->
+    <section class="card" id="previewCard">
+      <div class="sec-head"><span class="sec-no">📄</span><h2>실시간 설계의뢰서 미리보기</h2></div>
+      <pre id="preview" class="preview" aria-live="polite"></pre>
+      <div class="actions">
+        <button type="button" class="btn primary" id="copyBtn">📋 의뢰서 복사</button>
+        <a class="btn secondary" id="smsBtn" href="sms:01094075114">💬 문자 보내기</a>
+        <a class="btn secondary" id="telBtn" href="tel:01094075114">📞 전화 문의</a>
+        <button type="button" class="btn emerald" id="saveBtn">💾 저장하기</button>
+      </div>
+      <div class="preview-foot">
+        <button type="button" class="link-btn" id="resetAskBtn">🧹 입력 내용 처음부터 비우기</button>
+      </div>
+      <div id="resetConfirm" class="confirm-box hidden">
+        <span>입력한 내용을 모두 비울까요? (저장 내역은 그대로 남아 있어요)</span>
+        <div class="confirm-row">
+          <button type="button" class="confirm-cancel" id="resetCancelBtn">유지</button>
+          <button type="button" class="confirm-ok" id="resetOkBtn">비우기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 저장 내역 ================= -->
+  <div id="panel-saved" class="panel hidden" role="tabpanel">
+    <div class="panel-note">💾 저장 내역은 <strong>이 기기(브라우저)에만</strong> 보관돼요. 카톡·문자 전송 전 받는 사람을 꼭 확인하세요.</div>
+    <div id="savedList" class="saved-list"></div>
+  </div>
+
+  <!-- ================= 초보 담보 가이드 ================= -->
+  <div id="panel-guide" class="panel hidden" role="tabpanel">
+    <div class="card" style="gap:8px">
+      <div class="sec-head"><span class="sec-no">📚</span><h2>초보자용 자동차보험 담보 5줄 요약</h2></div>
+      <p class="card-desc">헷갈리는 대물·자상/자신·연령특약만 딱 정리했어요.</p>
+    </div>
+    <div class="guide-list">
+      <div class="guide-item">
+        <h3><span class="g-no">1</span>대인배상 Ⅰ·Ⅱ — 사람을 다치게 했을 때</h3>
+        <p>다른 사람을 다치게 한 손해를 보상해요. <b>대인배상Ⅰ은 법으로 꼭 가입</b>해야 하고, <b>대인배상Ⅱ는 보상 한도 무한</b>이라 사실상 기본으로 넣어요.</p>
+      </div>
+      <div class="guide-item">
+        <h3><span class="g-no">2</span>대물배상 — 남의 차·건물을 망가뜨렸을 때</h3>
+        <p><b>2억~10억</b> 중에서 골라요. 비싼 차가 많은 동네이거나 운전이 서툰 초보라면 <b>5억 이상</b>이 안전해요.</p>
+      </div>
+      <div class="guide-item">
+        <h3><span class="g-no">3</span>자신 vs 자상 — 내 몸이 다쳤을 때</h3>
+        <p><b>자신(자기신체사고)</b>은 사망·후유장애·부상만 기본 보상하고, <b>자상(자동차상해)</b>은 치료비·휴업손해·위자료까지 넓게 보장해요. 한도는 1억/3천~3억/1억.</p>
+      </div>
+      <div class="guide-item">
+        <h3><span class="g-no">4</span>운전자 범위·연령 한정 — 보험료를 크게 줄이는 특약</h3>
+        <p>운전자를 좁히거나(피보험자 1인·부부 한정) 연령을 높게(만 21·24·26·30·35·43·48세↑) 묶을수록 보험료가 내려가요. 단, <b>조건에 안 맞는 사람이 운전하면 보상이 줄거나 안 될 수</b> 있어요.</p>
+      </div>
+      <div class="guide-item">
+        <h3><span class="g-no">5</span>할인 특약 — 챙길수록 내려가는 보험료</h3>
+        <p><b>블랙박스·마일리지 주행거리·자녀할인·티맵/내비 안전운전·첨단안전장치(차선이탈·전방충돌)·대중교통/걸음수·전기차 특약</b>은 해당되면 모두 선택하세요. 마일리지는 실제 주행거리와 맞아야 해요.</p>
+      </div>
+    </div>
+    <div class="guide-tip">
+      💡 <b>참고:</b> 위 내용은 일반적인 안내이고 보험사·상품마다 담보 명칭과 구조가 조금씩 달라요. 이 앱은 의뢰서를 만드는 도구이며, <b>실제 보험료와 인수 조건은 보험사 심사·설계 후 확정</b>됩니다.
+    </div>
+  </div>
+</div>
+
+<!-- 하단 고정바 -->
+<div class="sticky" id="stickyBar">
+  <div class="sticky-inner">
+    <button type="button" class="btn secondary" id="jumpPreviewBtn">▲ 의뢰서</button>
+    <button type="button" class="btn primary" id="stickyCopyBtn">📋 의뢰서 복사</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 수동 복사 모달 -->
+<div id="copyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+  <div class="modal-sheet">
+    <h3 id="copyModalTitle">수동 복사</h3>
+    <p class="modal-desc">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 <strong>전체 선택 → 복사</strong> 후 카톡·문자에 붙여 넣어 주세요.</p>
+    <textarea id="copyModalText" readonly></textarea>
+    <button type="button" class="btn secondary" id="copyModalSelectBtn">전체 선택</button>
+    <button type="button" class="btn primary" id="copyModalCloseBtn">닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const SKEY = 'car_design_vending_v1';
+  const DKEY = 'car_design_draft_v1';
+  const TEL = '01094075114';
+  const INSURERS = ['삼성화재','DB손해보험','현대해상','KB손해보험','메리츠화재','한화손해보험','롯데손해보험','흥국화재','하나손해보험','AXA','캐롯'];
+  const COVERAGE_KEYS = ['damageLimit','bodyType','bodyAmount','uninsured','ownCar','roadside','legal','deductThreshold'];
+  const PRESETS = {
+    '든든형': { damageLimit: '10억', bodyType: '자상', bodyAmount: '3억/1억', uninsured: '5억', ownCar: '가입', roadside: '확대', legal: '가입', deductThreshold: '200만원' },
+    '가성비형': { damageLimit: '5억', bodyType: '자상', bodyAmount: '2억/5천', uninsured: '2억', ownCar: '가입', roadside: '기본', legal: '가입', deductThreshold: '200만원' },
+    '실속형': { damageLimit: '2억', bodyType: '자신', bodyAmount: '', uninsured: '2억', ownCar: '미가입', roadside: '기본', legal: '미가입', deductThreshold: '200만원' }
+  };
+  const TEXT_FIELDS = ['name','phone','birth','expiry','prevInsurer','carNumber','carModel','extraDriver','youngestBirth','accidentDetail','memo'];
+  const SECTION_NOTE = '※ 주민번호 뒷자리·면허번호 등 민감정보는 담당 설계사와 전화·안전한 경로로 별도 확인합니다.';
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  function defaultState() {
+    return {
+      joinType: '', name: '', phone: '', birth: '', gender: '', expiry: '', prevInsurer: '',
+      career: [],
+      carNumber: '', carModel: '', usage: '',
+      discounts: { blackbox: false, mileage: false, child: false, navi: false, lane: false, fcw: false, transit: false, ev: false },
+      mileage: '', childAge: '',
+      driverRange: '', extraDriver: '', ageLimit: '', youngestBirth: '',
+      preset: '', damageLimit: '', bodyType: '', bodyAmount: '', uninsured: '',
+      ownCar: '', roadside: '', legal: '', deductThreshold: '200만원',
+      insurers: [], accidentHist: '없음', accidentDetail: '', memo: ''
+    };
+  }
+
+  function normalizeState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== 'object') return base;
+    const out = Object.assign(base, raw);
+    out.discounts = Object.assign(defaultState().discounts, raw.discounts && typeof raw.discounts === 'object' ? raw.discounts : {});
+    out.career = Array.isArray(raw.career) ? raw.career.filter(function (v) { return typeof v === 'string'; }) : [];
+    out.insurers = Array.isArray(raw.insurers) ? INSURERS.filter(function (v) { return raw.insurers.indexOf(v) >= 0; }) : [];
+    TEXT_FIELDS.forEach(function (k) { if (typeof out[k] !== 'string') out[k] = ''; });
+    if (typeof out.accidentHist !== 'string' || !out.accidentHist) out.accidentHist = '없음';
+    return out;
+  }
+
+  let state = defaultState();
+  let records = [];
+  let deletePendingId = null;
+  let currentTab = 'form';
+  let toastTimer = null;
+
+  try {
+    const raw = localStorage.getItem(SKEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) records = parsed.filter(function (r) { return r && typeof r === 'object' && typeof r.text === 'string'; });
+    }
+  } catch (_) { records = []; }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DKEY);
+      if (raw) state = normalizeState(JSON.parse(raw));
+    } catch (_) { state = defaultState(); }
+  }
+  function saveDraft() {
+    try { localStorage.setItem(DKEY, JSON.stringify(state)); } catch (_) {}
+  }
+  function saveRecords() {
+    try { localStorage.setItem(SKEY, JSON.stringify(records)); return true; } catch (_) { return false; }
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function formatSavedAt(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function formatPhone(v) {
+    const d = String(v || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    if (d.length > 7) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length > 3) return d.slice(0, 3) + '-' + d.slice(3);
+    return d;
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function discountText() {
+    const d = state.discounts, out = [];
+    if (d.blackbox) out.push('블랙박스');
+    if (d.mileage) out.push('마일리지(' + (state.mileage || '주행거리 미선택') + ')');
+    if (d.child) out.push('자녀할인(' + (state.childAge || '나이 미선택') + ')');
+    if (d.navi) out.push('티맵·카카오내비 안전운전');
+    if (d.lane) out.push('첨단안전장치(차선이탈방지)');
+    if (d.fcw) out.push('첨단안전장치(전방충돌방지)');
+    if (d.transit) out.push('대중교통·걸음수 할인');
+    if (d.ev) out.push('전기차 특약');
+    return out.join(', ');
+  }
+
+  function buildText() {
+    const s = state;
+    const L = [];
+    L.push('🚗 [자동차보험 설계의뢰서]');
+    L.push('· 가입 구분: ' + (s.joinType || '미선택'));
+    L.push('· 작성일: ' + todayStr());
+    L.push('');
+    L.push('① 계약자·피보험자');
+    L.push('- 성명: ' + (s.name.trim() || '미입력'));
+    L.push('- 연락처: ' + (s.phone || '미입력'));
+    let birthLine = '미입력';
+    if (s.birth) birthLine = s.birth + (s.gender ? ' / ' + s.gender : '');
+    else if (s.gender) birthLine = '생년월일 미입력 / ' + s.gender;
+    L.push('- 생년월일·성별: ' + birthLine);
+    if (s.expiry) L.push('- 만기일: ' + s.expiry);
+    if (s.prevInsurer.trim()) L.push('- 기존 보험사: ' + s.prevInsurer.trim());
+    L.push('- 운전경력 인정: ' + (s.career.length ? s.career.join(', ') : '없음'));
+
+    L.push('');
+    L.push('② 차량 정보');
+    L.push('- 차량번호: ' + (s.carNumber.trim() || '미입력'));
+    L.push('- 차종·연식: ' + (s.carModel.trim() || '미입력'));
+    L.push('- 용도: ' + (s.usage || '미선택'));
+    L.push('- 할인 특약: ' + (discountText() || '없음'));
+
+    L.push('');
+    L.push('③ 운전자 범위·연령');
+    if (s.driverRange) {
+      let dr = s.driverRange;
+      if (s.driverRange === '지정 1인 추가' && s.extraDriver.trim()) dr += ' (' + s.extraDriver.trim() + ')';
+      L.push('- 운전자 범위: ' + dr);
+    } else {
+      L.push('- 운전자 범위: 미선택');
+    }
+    L.push('- 연령 한정: ' + (s.ageLimit || '미선택'));
+    if (s.youngestBirth) L.push('- 최연소 운전자 생년월일: ' + s.youngestBirth);
+
+    L.push('');
+    L.push('④ 담보 구성');
+    L.push('- 대인배상Ⅰ: 필수 포함');
+    L.push('- 대인배상Ⅱ: 무한');
+    L.push('- 대물배상: ' + (s.damageLimit || '미선택'));
+    let bodyText = '미선택';
+    if (s.bodyType === '자신') bodyText = '자기신체사고(자신)';
+    else if (s.bodyType === '자상') bodyText = '자동차상해(자상) ' + (s.bodyAmount || '(한도 미선택)');
+    L.push('- 내 몸 보상: ' + bodyText);
+    L.push('- 무보험차상해: ' + (s.uninsured || '미선택'));
+    L.push('- 자기차량손해(자차): ' + (s.ownCar || '미선택'));
+    L.push('- 긴급출동: ' + (s.roadside || '미선택'));
+    L.push('- 법률비용지원: ' + (s.legal ? (s.legal === '가입' ? '가입(변호사선임 등)' : s.legal) : '미선택'));
+    L.push('- 물적사고 할증기준: ' + (s.deductThreshold || '미선택'));
+
+    L.push('');
+    L.push('⑤ 비교 희망 보험사');
+    L.push('- ' + (s.insurers.length ? s.insurers.join(', ') : '미선택'));
+
+    L.push('');
+    L.push('⑥ 사고 이력·요청사항');
+    let acc = s.accidentHist || '없음';
+    if (acc === '있음' && s.accidentDetail.trim()) acc += ' (' + s.accidentDetail.trim() + ')';
+    L.push('- 최근 3년 사고 이력: ' + acc);
+    if (s.memo.trim()) L.push('- 요청사항: ' + s.memo.trim());
+
+    L.push('');
+    L.push(SECTION_NOTE);
+    return L.join('\n');
+  }
+
+  /* ───── UI 동기화 ───── */
+  function syncUI() {
+    TEXT_FIELDS.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && el.value !== (state[id] || '')) el.value = state[id] || '';
+    });
+
+    document.querySelectorAll('.seg[data-group]').forEach(function (seg) {
+      const k = seg.dataset.group;
+      seg.querySelectorAll('.chip').forEach(function (btn) {
+        btn.classList.toggle('on', state[k] === btn.dataset.val);
+      });
+    });
+
+    document.querySelectorAll('#discountChips .chip').forEach(function (btn) {
+      btn.classList.toggle('on', !!state.discounts[btn.dataset.disc]);
+    });
+    $('mileageRow').classList.toggle('hidden', !state.discounts.mileage);
+    $('childRow').classList.toggle('hidden', !state.discounts.child);
+
+    document.querySelectorAll('#careerChips .chip').forEach(function (btn) {
+      btn.classList.toggle('on', state.career.indexOf(btn.dataset.val) >= 0);
+    });
+
+    document.querySelectorAll('#insurerChips .chip').forEach(function (btn) {
+      btn.classList.toggle('on', state.insurers.indexOf(btn.dataset.val) >= 0);
+    });
+    const allOn = INSURERS.every(function (v) { return state.insurers.indexOf(v) >= 0; });
+    const allBtn = $('insurerAllBtn');
+    allBtn.textContent = allOn ? '전체 해제' : '전체 선택';
+    allBtn.classList.toggle('on', allOn);
+
+    document.querySelectorAll('#presetRow .preset').forEach(function (btn) {
+      btn.classList.toggle('on', state.preset === btn.dataset.preset);
+    });
+
+    $('extraDriverField').classList.toggle('hidden', state.driverRange !== '지정 1인 추가');
+    $('bodyAmountRow').classList.toggle('hidden', state.bodyType !== '자상');
+    $('accidentDetailField').classList.toggle('hidden', state.accidentHist !== '있음');
+
+    const text = buildText();
+    $('preview').textContent = text;
+    $('smsBtn').href = 'sms:' + TEL + '?body=' + encodeURIComponent(text);
+
+    updateSavedBadge();
+  }
+
+  /* ───── 입력 바인딩 ───── */
+  function onTextInput(el, id) {
+    let v = el.value;
+    if (id === 'phone') {
+      v = formatPhone(v);
+      if (el.value !== v) el.value = v;
+    } else if (id === 'birth' || id === 'youngestBirth') {
+      v = v.replace(/\D/g, '').slice(0, 6);
+      if (el.value !== v) el.value = v;
+    } else if (id === 'carNumber') {
+      v = v.toUpperCase();
+      if (el.value !== v) el.value = v;
+    }
+    state[id] = v;
+    saveDraft();
+    syncUI();
+  }
+  TEXT_FIELDS.forEach(function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () { onTextInput(el, id); });
+    el.addEventListener('change', function () { onTextInput(el, id); });
+  });
+
+  document.querySelectorAll('.seg[data-group]').forEach(function (seg) {
+    seg.addEventListener('click', function (e) {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const k = seg.dataset.group;
+      const v = btn.dataset.val;
+      state[k] = (state[k] === v) ? '' : v;
+      if (k === 'bodyType' && state.bodyType !== '자상') state.bodyAmount = '';
+      if (k === 'driverRange' && state.driverRange !== '지정 1인 추가') state.extraDriver = '';
+      if (COVERAGE_KEYS.indexOf(k) >= 0) state.preset = '';
+      saveDraft();
+      syncUI();
+    });
+  });
+
+  $('discountChips').addEventListener('click', function (e) {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const k = btn.dataset.disc;
+    state.discounts[k] = !state.discounts[k];
+    if (!state.discounts.mileage) state.mileage = '';
+    if (!state.discounts.child) state.childAge = '';
+    saveDraft();
+    syncUI();
+  });
+
+  $('careerChips').addEventListener('click', function (e) {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const v = btn.dataset.val;
+    if (v === '없음') {
+      state.career = state.career.indexOf('없음') >= 0 ? [] : ['없음'];
+    } else {
+      state.career = state.career.filter(function (x) { return x !== '없음'; });
+      const i = state.career.indexOf(v);
+      if (i >= 0) state.career.splice(i, 1);
+      else state.career.push(v);
+    }
+    saveDraft();
+    syncUI();
+  });
+
+  $('insurerChips').addEventListener('click', function (e) {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const v = btn.dataset.val;
+    const i = state.insurers.indexOf(v);
+    if (i >= 0) state.insurers.splice(i, 1);
+    else state.insurers.push(v);
+    state.insurers = INSURERS.filter(function (x) { return state.insurers.indexOf(x) >= 0; });
+    saveDraft();
+    syncUI();
+  });
+
+  $('insurerAllBtn').addEventListener('click', function () {
+    const allOn = INSURERS.every(function (v) { return state.insurers.indexOf(v) >= 0; });
+    state.insurers = allOn ? [] : INSURERS.slice();
+    saveDraft();
+    syncUI();
+  });
+
+  $('presetRow').addEventListener('click', function (e) {
+    const btn = e.target.closest('.preset');
+    if (!btn) return;
+    const name = btn.dataset.preset;
+    const p = PRESETS[name];
+    if (!p) return;
+    Object.assign(state, p);
+    state.preset = name;
+    saveDraft();
+    syncUI();
+    toast(btn.querySelector('b').textContent + ' 프리셋을 적용했어요.');
+  });
+
+  /* ───── 복사 / 토스트 / 수동 복사 ───── */
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+
+  function openManualCopy(text) {
+    $('copyModalText').value = text;
+    $('copyModal').classList.remove('hidden');
+    setTimeout(function () {
+      const ta = $('copyModalText');
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+    }, 40);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        const ok = await Promise.race([
+          navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; }),
+          new Promise(function (res) { setTimeout(function () { res(false); }, 1200); })
+        ]);
+        if (ok) return 'clipboard';
+      } catch (_) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    if (ok) return 'exec';
+    openManualCopy(text);
+    return 'manual';
+  }
+
+  async function handleCopy(text, okMsg) {
+    const how = await copyText(text);
+    if (how === 'manual') toast('자동 복사가 막혀 수동 복사 창을 열었어요.');
+    else toast(okMsg || '복사됐어요! 카톡이나 문자에 붙여 넣으세요.');
+  }
+
+  $('copyBtn').addEventListener('click', function () { handleCopy(buildText()); });
+  $('stickyCopyBtn').addEventListener('click', function () { handleCopy(buildText()); });
+  $('copyModalCloseBtn').addEventListener('click', function () { $('copyModal').classList.add('hidden'); });
+  $('copyModalSelectBtn').addEventListener('click', function () {
+    const ta = $('copyModalText');
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    toast('전체 선택했어요. 길게 눌러 복사하세요.');
+  });
+  $('copyModal').addEventListener('click', function (e) {
+    if (e.target === $('copyModal')) $('copyModal').classList.add('hidden');
+  });
+
+  /* ───── 저장 내역 ───── */
+  function updateSavedBadge() {
+    const b = $('savedCount');
+    b.textContent = records.length;
+    b.classList.toggle('hidden', records.length === 0);
+  }
+
+  function renderSaved() {
+    const list = $('savedList');
+    if (!records.length) {
+      list.innerHTML = '<div class="empty"><div class="empty-ico">💾</div><p><strong>저장된 의뢰서가 없어요.</strong></p><p>설계의뢰서 작성 탭에서 <b>💾 저장하기</b>를 누르면<br>여기에 차곡차곡 쌓여요.</p></div>';
+      return;
+    }
+    list.innerHTML = records.map(function (r) {
+      const meta = [(r.joinType || '구분 미선택'), (r.carNumber || '차량번호 미입력')].join(' · ');
+      const pending = deletePendingId === r.id;
+      let foot;
+      if (pending) {
+        foot = '<div class="confirm-box">' +
+          '<span>이 의뢰서를 삭제할까요?</span>' +
+          '<div class="confirm-row">' +
+            '<button type="button" class="confirm-cancel" data-act="cancel-del">취소</button>' +
+            '<button type="button" class="confirm-ok" data-act="confirm-del">삭제</button>' +
+          '</div></div>';
+      } else {
+        foot = '<div class="saved-actions">' +
+          '<button type="button" class="mini copy" data-act="copy">📋 복사</button>' +
+          '<button type="button" class="mini load" data-act="load">↩ 불러오기</button>' +
+          '<button type="button" class="mini del" data-act="del">🗑 삭제</button>' +
+          '</div>';
+      }
+      return '<article class="saved-item" data-id="' + escapeHtml(r.id) + '">' +
+        '<div class="saved-top">' +
+          '<div class="saved-name">' + escapeHtml(r.name || '이름 미입력') + '<span class="saved-meta">' + escapeHtml(meta) + '</span></div>' +
+          '<span class="saved-date">' + escapeHtml(formatSavedAt(r.savedAt)) + '</span>' +
+        '</div>' +
+        '<pre class="saved-text">' + escapeHtml(r.text) + '</pre>' +
+        foot +
+      '</article>';
+    }).join('');
+  }
+
+  $('savedList').addEventListener('click', async function (e) {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const item = btn.closest('.saved-item');
+    if (!item) return;
+    const id = item.dataset.id;
+    const rec = records.find(function (r) { return r.id === id; });
+    if (!rec) return;
+    const act = btn.dataset.act;
+    if (act === 'copy') {
+      await handleCopy(rec.text, '저장된 의뢰서를 복사했어요!');
+    } else if (act === 'load') {
+      state = normalizeState(JSON.parse(JSON.stringify(rec.state)));
+      saveDraft();
+      switchTab('form');
+      syncUI();
+      toast('불러왔어요. 내용을 확인하고 수정하세요.');
+    } else if (act === 'del') {
+      deletePendingId = id;
+      renderSaved();
+    } else if (act === 'cancel-del') {
+      deletePendingId = null;
+      renderSaved();
+    } else if (act === 'confirm-del') {
+      records = records.filter(function (r) { return r.id !== id; });
+      saveRecords();
+      deletePendingId = null;
+      renderSaved();
+      updateSavedBadge();
+      toast('삭제했어요.');
+    }
+  });
+
+  $('saveBtn').addEventListener('click', function () {
+    const text = buildText();
+    const now = new Date();
+    const rec = {
+      id: 'r' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
+      savedAt: now.toISOString(),
+      name: state.name.trim() || '이름 미입력',
+      carNumber: state.carNumber.trim() || '차량번호 미입력',
+      joinType: state.joinType || '',
+      text: text,
+      state: JSON.parse(JSON.stringify(state))
+    };
+    records.unshift(rec);
+    if (records.length > 50) records = records.slice(0, 50);
+    if (!saveRecords()) {
+      records.shift();
+      toast('저장 공간이 부족해 저장하지 못했어요.');
+      return;
+    }
+    updateSavedBadge();
+    if (currentTab === 'saved') renderSaved();
+    toast('💾 저장했어요! [저장 내역] 탭에서 다시 볼 수 있어요.');
+  });
+
+  /* ───── 탭 / 초기화 / 고정바 ───── */
+  function switchTab(name) {
+    currentTab = name;
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      const on = b.dataset.tab === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['form', 'saved', 'guide'].forEach(function (k) {
+      $('panel-' + k).classList.toggle('hidden', k !== name);
+    });
+    $('stickyBar').classList.toggle('hidden', name !== 'form');
+    if (name === 'saved') renderSaved();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+  });
+
+  $('resetAskBtn').addEventListener('click', function () { $('resetConfirm').classList.remove('hidden'); });
+  $('resetCancelBtn').addEventListener('click', function () { $('resetConfirm').classList.add('hidden'); });
+  $('resetOkBtn').addEventListener('click', function () {
+    state = defaultState();
+    try { localStorage.removeItem(DKEY); } catch (_) {}
+    $('resetConfirm').classList.add('hidden');
+    syncUI();
+    toast('입력 내용을 모두 비웠어요.');
+  });
+
+  $('jumpPreviewBtn').addEventListener('click', function () {
+    $('previewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ───── 시작 ───── */
+  loadDraft();
+  syncUI();
+  renderSaved();
+})();
+</script>
+</body>
+</html>

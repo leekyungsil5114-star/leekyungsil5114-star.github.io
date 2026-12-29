@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1740">
+<title>집수리의 귀재 — 우리 동네 숨은 집수리 고수 매칭 | 부천·경기·인천·서울</title>
+<meta name="description" content="증상만 체크하면 예상 시세를 바로 알려주는 숨고 스타일 집수리 견적·고수 매칭 웹앱. 누수·배관, 수전, 전기, 도배, 타일, 방수, 가구조립, 도어락, 입주청소까지 부천·경기·인천·서울.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🔧%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1740; --navy-2:#14275f; --blue:#2f5bff; --blue-600:#1f44d8; --blue-700:#1a37a8;
+  --blue-50:#eef3ff; --blue-100:#dfe9ff; --sky:#c9d9ff;
+  --ink:#0e1730; --ink-2:#2a3654; --muted:#67728c; --muted-2:#8b95ab;
+  --line:#e4e9f3; --line-2:#d5ddeb; --bg:#f3f5fb; --surface:#ffffff;
+  --gold:#f5a524; --ok:#0a9d74; --ok-bg:#e6f8f2; --amber:#8a5600; --amber-bg:#fff6e3; --amber-line:#ffe1a8;
+  --danger:#d92d4b; --danger-bg:#ffedf1;
+  --shadow:0 8px 24px rgba(15,30,70,.07); --shadow-blue:0 10px 24px rgba(47,91,255,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.55;letter-spacing:-0.01em;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;}
+a{color:inherit;}
+:focus-visible{outline:3px solid rgba(47,91,255,.45);outline-offset:2px;border-radius:8px;}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--navy);padding:8px 12px;z-index:100;border-radius:0 0 10px 0;}
+.skip:focus{left:0;}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(10,23,64,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.topbar-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.brand{appearance:none;background:none;border:none;padding:0;display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:900;font-size:16.5px;letter-spacing:-0.03em;cursor:pointer;white-space:nowrap;}
+.brand .logo{font-size:19px;line-height:1;}
+.demo-pill{font-size:10px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#dbe6ff;}
+.call-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:999px;white-space:nowrap;letter-spacing:0;}
+
+/* ---------- layout ---------- */
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 30px;}
+.view{display:none;}
+.view.active{display:block;animation:fade .2s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px 18px;color:#fff;margin-bottom:12px;
+  background:radial-gradient(120% 90% at 88% 0%,rgba(88,132,255,.55) 0%,transparent 55%),linear-gradient(150deg,#0a1740 0%,#122a6b 55%,#1d3fb0 100%);
+  box-shadow:0 18px 40px rgba(10,23,64,.25);}
+.hero::after{content:"";position:absolute;right:-38px;bottom:-52px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.32),transparent 68%);pointer-events:none;}
+.hero-kicker{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:0;color:#cfe0ff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px;margin-bottom:12px;position:relative;z-index:1;}
+.hero h1{font-size:24px;line-height:1.36;font-weight:900;letter-spacing:-0.03em;margin:0 0 8px;position:relative;z-index:1;}
+.hero h1 em{font-style:normal;color:#ffd166;}
+.hero-sub{font-size:13px;color:#c7d6ff;margin:0 0 16px;font-weight:500;line-height:1.55;position:relative;z-index:1;word-break:keep-all;}
+.search{position:relative;display:flex;align-items:center;gap:6px;background:#fff;border-radius:18px;padding:6px 6px 6px 14px;box-shadow:0 10px 24px rgba(4,12,40,.28);z-index:1;}
+.search svg{width:20px;height:20px;color:var(--blue);flex:none;}
+.search input{flex:1;min-width:0;border:none;outline:none;font-size:15px;font-weight:500;color:var(--ink);padding:10px 2px;background:transparent;letter-spacing:-0.02em;}
+.search input::placeholder{color:#98a2b8;font-weight:400;font-size:13px;}
+.search button{flex:none;border:none;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--blue-600));color:#fff;font-weight:800;font-size:14px;padding:11px 14px;cursor:pointer;}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1;}
+.qchip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#e8efff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;cursor:pointer;letter-spacing:-0.02em;}
+
+/* ---------- notices / heads ---------- */
+.notice{display:flex;gap:8px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber-line);color:#6a4a05;border-radius:16px;padding:11px 13px;font-size:12.5px;line-height:1.55;margin:12px 0 16px;word-break:keep-all;}
+.notice .ni{flex:none;font-size:14px;line-height:1.35;}
+.notice b{font-weight:800;color:#4f3600;}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 2px 10px;}
+.sec-head h2{font-size:17.5px;font-weight:900;letter-spacing:-0.02em;margin:0;}
+.sec-head .sub{font-size:11.5px;color:var(--muted-2);font-weight:600;white-space:nowrap;}
+.page-head{margin:2px 2px 14px;}
+.page-head h1{font-size:23px;font-weight:900;letter-spacing:-0.03em;margin:0 0 4px;}
+.page-head p{font-size:13px;color:var(--muted);margin:0;line-height:1.5;word-break:keep-all;}
+.foot-note{font-size:11.5px;color:var(--muted-2);margin:14px 0 0;line-height:1.6;}
+.foot-note.center{text-align:center;}
+
+/* ---------- category cards ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.cat-card{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:13px 13px 12px;text-align:left;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:9px;box-shadow:0 4px 14px rgba(15,30,70,.04);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;min-width:0;}
+.cat-card:active{transform:scale(.975);}
+.cat-card:hover{border-color:var(--sky);box-shadow:0 10px 22px rgba(47,91,255,.1);}
+.cat-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--tint,#eef3ff);flex:none;}
+.cat-name{font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;word-break:keep-all;}
+.cat-price{font-size:12px;font-weight:700;color:var(--blue);margin-top:-4px;}
+.cat-price small{font-weight:600;color:var(--muted-2);font-size:10.5px;margin-right:3px;}
+.cat-more{font-size:11px;color:var(--muted-2);display:flex;align-items:center;gap:2px;font-weight:600;margin-top:auto;}
+.cat-card.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 10px 22px rgba(47,91,255,.15);}
+
+/* ---------- home extras ---------- */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;}
+.how-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;}
+.how-num{width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue);font-size:12px;font-weight:900;display:grid;place-items:center;margin:0 auto 6px;}
+.how-item b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;margin-bottom:2px;}
+.how-item span{font-size:11px;color:var(--muted);line-height:1.4;display:block;}
+.cta-banner{margin-top:16px;border-radius:22px;padding:17px 15px;background:linear-gradient(135deg,#e9f0ff,#f6f9ff);border:1px solid #d4e0ff;display:flex;align-items:center;gap:12px;}
+.cta-banner .cta-txt{flex:1;min-width:0;}
+.cta-banner b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-0.02em;}
+.cta-banner span{font-size:12px;color:var(--muted);}
+.cta-banner button{flex:none;border:none;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--blue-600));color:#fff;font-weight:800;font-size:13px;padding:11px 13px;cursor:pointer;box-shadow:var(--shadow-blue);white-space:nowrap;}
+.hm-item{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;cursor:pointer;margin-bottom:8px;color:inherit;}
+.hm-ava{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--tint,#eef3ff);}
+.hm-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.hm-main b{font-size:14px;font-weight:800;letter-spacing:-0.02em;}
+.hm-main span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hm-go{flex:none;font-size:12px;font-weight:700;color:var(--blue);}
+
+/* ---------- wizard ---------- */
+.wp{margin:0 2px 14px;}
+.wp-labels{display:flex;justify-content:space-between;gap:2px;margin-bottom:6px;}
+.wp-labels span{font-size:10.5px;font-weight:700;color:var(--muted-2);flex:1;text-align:center;letter-spacing:-0.04em;white-space:nowrap;}
+.wp-labels span:first-child{text-align:left;}
+.wp-labels span:last-child{text-align:right;}
+.wp-labels span.on{color:#6f8cff;}
+.wp-labels span.now{color:var(--blue);font-weight:900;}
+.wp-track{height:7px;border-radius:999px;background:#e2e8f5;overflow:hidden;}
+.wp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#5b85ff,#2f5bff);transition:width .3s ease;width:20%;}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px 15px 8px;box-shadow:var(--shadow);}
+.wstep{display:none;}
+.wstep.active{display:block;animation:fade .18s ease;}
+.wq{display:flex;align-items:flex-start;gap:8px;font-size:16.5px;font-weight:900;letter-spacing:-0.025em;margin:0 0 10px;line-height:1.42;}
+.wq .n{flex:none;width:24px;height:24px;border-radius:9px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:2px;}
+.whint{font-size:12.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.5;word-break:keep-all;}
+.wlabel{font-size:13px;font-weight:800;color:var(--ink-2);margin:14px 2px 8px;}
+.wlabel small{font-size:11px;color:var(--muted-2);font-weight:600;margin-left:4px;}
+.wlabel i,.field>span i{font-style:normal;color:var(--blue);margin-left:1px;}
+
+.check-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.check-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:13px 13px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;letter-spacing:-0.02em;transition:border-color .12s,background .12s;line-height:1.4;}
+.check-item .cbox{flex:none;width:22px;height:22px;border-radius:8px;border:1.5px solid #c2cce0;display:grid;place-items:center;background:#fff;transition:all .12s;}
+.check-item .cbox svg{width:14px;height:14px;opacity:0;color:#fff;}
+.check-item.on{border-color:var(--blue);background:var(--blue-50);color:var(--blue-700);}
+.check-item.on .cbox{background:var(--blue);border-color:var(--blue);}
+.check-item.on .cbox svg{opacity:1;}
+
+.pill-group{display:flex;flex-wrap:wrap;gap:8px;}
+.pill-group.col{flex-direction:column;flex-wrap:nowrap;}
+.pill-group.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.pill{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 13px;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:7px;transition:border-color .12s,background .12s;line-height:1.35;text-align:left;}
+.pill-group.col .pill{width:100%;justify-content:space-between;}
+.pill-group.grid2 .pill{width:100%;padding:12px 12px;}
+.pill .radio{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #c2cce0;display:grid;place-items:center;background:#fff;}
+.pill .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .12s;}
+.pill.on{border-color:var(--blue);background:var(--blue-50);color:var(--blue-700);font-weight:800;}
+.pill.on .radio{border-color:var(--blue);background:var(--blue);}
+.pill.on .radio::after{transform:scale(1);}
+.pill.sm-pill{padding:8px 12px;font-size:12.5px;border-radius:999px;}
+
+.chipcheck{appearance:none;border:1.4px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;letter-spacing:-0.02em;line-height:1.35;}
+.chipcheck.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+.estimate-card{margin-top:16px;border-radius:20px;padding:15px 15px;background:linear-gradient(135deg,#eaf1ff 0%,#f4f8ff 55%,#e9f7f4 100%);border:1.5px solid #c9d9ff;}
+.estimate-card.wait{background:#f6f8fc;border-color:var(--line);}
+.est-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.est-label{font-size:12px;font-weight:800;color:var(--blue-700);display:flex;align-items:center;gap:5px;}
+.est-tag{font-size:10px;font-weight:700;color:#8a95ad;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap;}
+.est-amount{font-size:24px;font-weight:900;letter-spacing:-0.04em;color:var(--navy);line-height:1.3;word-break:keep-all;}
+.est-amount.wait-txt{font-size:16px;font-weight:800;color:#8b95ab;letter-spacing:-0.02em;}
+.est-amount.pop{animation:pop .24s ease;}
+@keyframes pop{0%{transform:scale(.96);opacity:.35;}100%{transform:scale(1);opacity:1;}}
+.est-basis{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;}
+.est-note{font-size:11px;color:var(--muted-2);margin:8px 0 0;line-height:1.5;}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px;}
+.field>span{font-size:12.5px;font-weight:700;color:var(--ink-2);}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fbfcff;padding:12px 13px;font-size:15px;color:var(--ink);outline:none;transition:border-color .12s,box-shadow .12s;appearance:none;-webkit-appearance:none;}
+.field textarea{resize:vertical;min-height:72px;line-height:1.5;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(47,91,255,.14);}
+.field input::placeholder,.field textarea::placeholder{color:#9aa4ba;font-size:13.5px;font-weight:400;}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2367728c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;}
+
+.upload{margin:4px 0 14px;}
+.upload-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #b9c8e6;border-radius:16px;background:#f8faff;color:var(--blue-700);font-size:14px;font-weight:800;padding:14px;cursor:pointer;text-align:center;}
+.upload-hint{font-size:11.5px;color:var(--muted-2);line-height:1.5;margin:7px 3px 0;word-break:keep-all;}
+.upload-hint b{color:var(--ink-2);}
+.photo-previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;}
+.photo-previews:empty{display:none;}
+.photo{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#e9eef7;border:1px solid var(--line);}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(10,23,64,.72);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;}
+
+.summary-card{border:1px solid var(--line);background:#fbfcff;border-radius:18px;padding:13px 14px 6px;margin:4px 0 14px;}
+.summary-card h3{font-size:13px;font-weight:900;color:var(--ink-2);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.summary-card dl{margin:0;}
+.sum-row{display:flex;gap:10px;padding:7px 0;border-top:1px dashed #e2e8f2;font-size:13px;line-height:1.45;}
+.sum-row:first-child{border-top:none;}
+.sum-row dt{flex:none;width:64px;color:var(--muted);font-weight:600;}
+.sum-row dd{flex:1;margin:0;font-weight:700;color:var(--ink-2);word-break:break-word;overflow-wrap:anywhere;}
+.sum-row.est dd{color:var(--blue-700);font-weight:900;font-size:14.5px;}
+
+.agree{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:0 2px 14px;cursor:pointer;font-weight:600;word-break:keep-all;}
+.agree input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);}
+
+.wizard-nav{display:flex;gap:10px;margin-top:14px;}
+.btn{appearance:none;border:none;border-radius:16px;padding:15px 14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;line-height:1.25;text-align:center;transition:transform .1s ease,box-shadow .12s ease,background .12s;}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:linear-gradient(135deg,#3b6bff 0%,#1f44d8 100%);color:#fff;box-shadow:var(--shadow-blue);}
+.btn.navy{background:var(--navy);color:#fff;}
+.btn.ghost{background:#edf1f9;color:#3a4663;}
+.btn.outline{background:#fff;color:var(--blue-700);border:1.5px solid #c7d7ff;}
+.btn.soft{background:var(--blue-50);color:var(--blue-700);}
+.btn.danger{background:var(--danger-bg);color:var(--danger);}
+.btn.sm{padding:11px 10px;font-size:13.5px;border-radius:13px;}
+.btn.block{width:100%;}
+.btn.grow{flex:1;}
+.btn[disabled]{opacity:.45;pointer-events:none;}
+.btn-row{display:flex;gap:8px;margin-top:10px;}
+.btn-col{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+.link-btn{display:block;width:100%;margin-top:12px;border:none;background:none;color:var(--blue-700);font-size:13.5px;font-weight:800;text-decoration:underline;cursor:pointer;text-align:center;padding:8px;}
+
+/* ---------- result ---------- */
+.result-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 16px 18px;box-shadow:var(--shadow);text-align:center;}
+.result-ico{width:62px;height:62px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px;font-size:30px;font-weight:900;}
+.result-panel h2{font-size:20px;font-weight:900;letter-spacing:-0.03em;margin:0 0 6px;}
+.result-panel .lead{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px;word-break:keep-all;}
+.result-panel .lead b{color:var(--ink-2);font-weight:800;}
+.result-est{display:inline-flex;flex-direction:column;align-items:center;gap:1px;background:var(--blue-50);border:1px solid #cddcff;border-radius:16px;padding:10px 18px;margin-bottom:14px;}
+.result-est span{font-size:11.5px;font-weight:700;color:var(--blue-700);}
+.result-est b{font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-0.03em;}
+.req-text{text-align:left;background:#f7f9fd;border:1px solid var(--line);border-radius:16px;padding:12px 13px;font-size:12.5px;line-height:1.65;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-height:230px;overflow-y:auto;margin:0 0 4px;}
+
+/* ---------- requests ---------- */
+.req-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:15px 14px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,30,70,.04);}
+.req-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+.req-status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);white-space:nowrap;}
+.req-date{font-size:11.5px;color:var(--muted-2);font-weight:600;white-space:nowrap;}
+.req-title{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;letter-spacing:-0.02em;margin-bottom:4px;}
+.req-title .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--blue-50);flex:none;}
+.req-est{font-size:13.5px;font-weight:800;color:var(--blue-700);margin:2px 0 8px;}
+.req-lines{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:6px;overflow-wrap:anywhere;}
+.req-lines div{margin-bottom:2px;}
+.req-lines b{color:var(--ink-2);font-weight:700;margin-right:4px;}
+.req-id{font-size:11px;color:var(--muted-2);letter-spacing:.02em;}
+.req-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px;}
+.req-actions .btn{padding:11px 6px;font-size:13px;border-radius:13px;}
+
+.empty{background:var(--surface);border:1px dashed #cdd8ec;border-radius:22px;padding:30px 18px;text-align:center;}
+.empty .em-ico{font-size:34px;margin-bottom:6px;}
+.empty b{display:block;font-size:15.5px;font-weight:900;margin-bottom:5px;letter-spacing:-0.02em;}
+.empty p{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.55;word-break:keep-all;}
+
+/* ---------- masters ---------- */
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.fchip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:700;padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;letter-spacing:-0.02em;}
+.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.list-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 10px;}
+.list-count{font-size:12.5px;color:var(--muted);font-weight:600;}
+.list-count b{color:var(--blue);font-weight:900;}
+.sort-sel{border:1px solid var(--line);background-color:#fff;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--ink-2);padding:8px 28px 8px 10px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2367728c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+.m-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:15px 14px 13px;margin-bottom:12px;box-shadow:0 5px 16px rgba(15,30,70,.05);}
+.m-top{display:flex;gap:11px;align-items:flex-start;}
+.m-ava{flex:none;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:var(--tint,#eef3ff);}
+.m-main{flex:1;min-width:0;}
+.m-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.m-name{font-size:16px;font-weight:900;letter-spacing:-0.02em;}
+.demo-badge{font-size:10px;font-weight:800;color:#8a5a00;background:#fff3d6;border:1px solid #ffe0a3;border-radius:999px;padding:2px 7px;white-space:nowrap;letter-spacing:-0.02em;}
+.m-meta{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.5;display:flex;flex-wrap:wrap;gap:1px 8px;}
+.m-meta span{display:inline-flex;align-items:center;gap:3px;}
+.m-rate{flex:none;text-align:right;}
+.m-star{font-size:14px;font-weight:900;color:var(--ink);display:flex;align-items:center;justify-content:flex-end;gap:3px;white-space:nowrap;}
+.m-star i{font-style:normal;color:var(--gold);}
+.m-rev{font-size:11px;color:var(--muted-2);font-weight:600;margin-top:1px;white-space:nowrap;}
+.m-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 9px;}
+.m-tag{font-size:11px;font-weight:700;color:#4d5a78;background:#f1f4fa;border-radius:8px;padding:4px 8px;}
+.m-info{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 10px;}
+.m-info b{color:var(--ink-2);font-weight:800;}
+.m-actions{display:flex;gap:8px;}
+.m-actions .btn{flex:1;}
+.m-actions .btn.ghost{flex:0 0 102px;}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(8,15,35,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.modal-sheet{position:relative;background:#fff;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease;box-shadow:0 -10px 40px rgba(4,12,40,.3);}
+@keyframes up{from{transform:translateY(28px);opacity:.5;}to{transform:none;opacity:1;}}
+@media(min-width:600px){
+  .modal{align-items:center;padding:20px;}
+  .modal-sheet{border-radius:24px;}
+}
+.sheet-grip{width:42px;height:4px;border-radius:999px;background:#d9e0ee;margin:0 auto 14px;}
+.sheet-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;padding-right:36px;position:relative;}
+.sheet-head .m-ava{width:58px;height:58px;font-size:29px;}
+.sheet-close{position:absolute;top:-2px;right:-6px;width:34px;height:34px;border-radius:50%;border:none;background:#f0f3f9;color:#4a5670;font-size:16px;cursor:pointer;display:grid;place-items:center;}
+.sheet-sec{margin-top:16px;}
+.sheet-sec h4{font-size:13.5px;font-weight:900;margin:0 0 7px;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.sheet-sec p{font-size:13.5px;line-height:1.65;color:var(--ink-2);margin:0;word-break:keep-all;}
+.sheet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.sheet-list li{display:flex;gap:7px;font-size:13px;font-weight:600;color:var(--ink-2);align-items:flex-start;line-height:1.5;}
+.sheet-list li::before{content:"✓";color:var(--blue);font-weight:900;flex:none;}
+.mini-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.mini-chips span{font-size:12px;font-weight:700;background:var(--blue-50);color:var(--blue-700);border-radius:999px;padding:6px 10px;word-break:keep-all;}
+.review{background:#f8faff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;}
+.review-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:3px;}
+.review-top span{color:var(--muted-2);font-weight:600;margin-left:auto;}
+.review-stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:3px;}
+.review p{font-size:13px;line-height:1.55;color:var(--ink-2);margin:0;font-weight:500;}
+.sheet-foot{display:flex;gap:8px;margin-top:18px;}
+.copy-area{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.65;background:#f7f9fd;color:var(--ink-2);resize:none;margin-top:10px;display:block;}
+
+/* ---------- partner ---------- */
+.partner-banner{border-radius:22px;padding:18px 16px;background:radial-gradient(120% 100% at 100% 0%,rgba(88,132,255,.5),transparent 55%),linear-gradient(140deg,#0a1740,#17368f);color:#fff;margin-bottom:14px;}
+.partner-banner b{display:block;font-size:18px;font-weight:900;letter-spacing:-0.02em;margin-bottom:5px;}
+.partner-banner span{font-size:12.5px;color:#c7d6ff;line-height:1.5;display:block;word-break:keep-all;}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,30,70,.06);padding-bottom:env(safe-area-inset-bottom);}
+.tabbar-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+.tab{appearance:none;border:none;background:transparent;color:#8a94aa;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;cursor:pointer;position:relative;font-size:10px;font-weight:700;letter-spacing:-0.04em;line-height:1.2;min-width:0;}
+.tab svg{width:22px;height:22px;stroke-width:1.9;}
+.tab.on{color:var(--blue);font-weight:800;}
+.tab.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--blue);}
+.tab .tbadge{position:absolute;top:5px;left:calc(50% + 7px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ff5a5f;color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center;line-height:1;letter-spacing:0;}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#0e1b3d;color:#fff;font-size:13.5px;font-weight:600;padding:11px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(6,14,40,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:min(90vw,420px);text-align:center;line-height:1.45;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media(min-width:600px){
+  body{background:radial-gradient(900px 500px at 50% -120px,#dfe8ff,transparent 70%),var(--bg);}
+  .wrap{padding-top:18px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button type="button" class="brand" data-tab="home" aria-label="집수리의 귀재 홈으로">
+      <span class="logo" aria-hidden="true">🔧</span><span>집수리의 귀재</span><span class="demo-pill">데모</span>
+    </button>
+    <a class="call-chip" href="tel:01094075114">📞 010-9407-5114</a>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ===================== 홈 / 카테고리 ===================== -->
+  <section class="view active" id="view-home" role="tabpanel" aria-label="홈/카테고리">
+    <div class="hero">
+      <div class="hero-kicker">📍 부천·경기·인천·서울 서비스 중</div>
+      <h1>우리 동네 <em>숨은 집수리 고수</em><br>1분 만에 찾아드려요</h1>
+      <p class="hero-sub">우리 동네 숨은 집수리 고수 매칭 — 증상만 체크하면 예상 시세를 바로 알려드려요.</p>
+      <form class="search" id="home-search-form" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="home-search" type="search" placeholder="어떤 집수리가 필요하세요? 예: 싱크대 누수, 도배" autocomplete="off" enterkeyhint="search" aria-label="집수리 검색">
+        <button type="submit">검색</button>
+      </form>
+      <div class="quick-chips" id="quick-chips"></div>
+    </div>
+    <div class="notice"><span class="ni" aria-hidden="true">ℹ️</span><span>지금은 <b>데모(미리보기) 버전</b>이에요. 고수·리뷰 정보는 모두 <b>예시 프로필</b>이며, 실제 문의는 <b>010-9407-5114</b>로 문자·전화 주시면 직접 안내드려요.</span></div>
+
+    <div class="sec-head"><h2 id="home-cat-title">인기 카테고리</h2><span class="sub" id="home-res-meta" hidden></span><span class="sub" id="home-cat-sub">시세는 예시 기준</span></div>
+    <div class="cat-grid" id="home-cats"></div>
+
+    <div id="home-empty" hidden>
+      <div class="empty">
+        <div class="em-ico" aria-hidden="true">🔎</div>
+        <b>딱 맞는 분야를 찾지 못했어요</b>
+        <p>괜찮아요! 견적 요청서에 상황을 직접 적어 주시면 확인 후 안내드려요.</p>
+        <button type="button" class="btn primary" data-action="start-quote-empty">견적 요청서 쓰기</button>
+      </div>
+    </div>
+    <div id="home-masters" hidden></div>
+
+    <div class="how">
+      <div class="how-item"><div class="how-num">1</div><b>증상 체크</b><span>몇 가지만 골라요</span></div>
+      <div class="how-item"><div class="how-num">2</div><b>시세 확인</b><span>예상 범위를 바로</span></div>
+      <div class="how-item"><div class="how-num">3</div><b>고수 연결</b><span>문자·전화로 문의</span></div>
+    </div>
+    <div class="cta-banner">
+      <div class="cta-txt"><b>1분이면 견적 요청 끝</b><span>요청서 복사 → 문자로 바로 보내요</span></div>
+      <button type="button" data-action="start-quote-empty">견적 요청 →</button>
+    </div>
+    <p class="foot-note center">🔧 집수리의 귀재 — 우리 동네 숨은 집수리 고수 매칭 · 부천/경기/인천/서울<br>문의 010-9407-5114 · 데모(미리보기) 버전</p>
+  </section>
+
+  <!-- ===================== 견적요청 ===================== -->
+  <section class="view" id="view-quote" role="tabpanel" aria-label="견적요청">
+    <div class="page-head">
+      <h1>견적 요청</h1>
+      <p>5단계, 1분이면 끝나요. 증상만 체크하면 예상 시세를 바로 알려드려요.</p>
+    </div>
+    <div class="wp" id="quote-wp">
+      <div class="wp-labels" id="wp-labels">
+        <span data-s="1">카테고리</span><span data-s="2">증상·작업</span><span data-s="3">건물·규모</span><span data-s="4">지역·일정</span><span data-s="5">연락처</span>
+      </div>
+      <div class="wp-track"><div class="wp-fill" id="wp-fill"></div></div>
+    </div>
+    <form id="quote-form" novalidate>
+      <div class="wcard">
+        <div class="wstep" data-step="1">
+          <h2 class="wq"><span class="n">1</span><span>어떤 집수리가 필요하세요?</span></h2>
+          <p class="whint">분야를 고르면 바로 다음 단계로 넘어가요.</p>
+          <div class="cat-grid" id="q-cats"></div>
+        </div>
+        <div class="wstep" data-step="2">
+          <h2 class="wq"><span class="n">2</span><span><span id="q-symptom-title">증상</span> · 어떤 상황인가요?</span></h2>
+          <p class="whint" id="q-symptom-hint">해당하는 항목을 모두 골라주세요.</p>
+          <div class="check-list" id="q-symptoms"></div>
+          <label class="field"><span>추가로 전하고 싶은 내용 (선택)</span>
+            <textarea id="q-symptom-etc" rows="2" maxlength="300" placeholder="예: 어제 밤부터 싱크대 아래에서 물이 새요"></textarea>
+          </label>
+        </div>
+        <div class="wstep" data-step="3">
+          <h2 class="wq"><span class="n">3</span><span>어떤 건물이고, 규모는 어느 정도인가요?</span></h2>
+          <p class="wlabel">건물 유형</p>
+          <div class="pill-group grid2" id="q-building"></div>
+          <p class="wlabel">대략 규모</p>
+          <div class="pill-group col" id="q-size"></div>
+        </div>
+        <div class="wstep" data-step="4">
+          <h2 class="wq"><span class="n">4</span><span>어디에 계시고, 언제까지 필요하세요?</span></h2>
+          <p class="wlabel">지역</p>
+          <div class="pill-group" id="q-area"></div>
+          <p class="wlabel">희망 일정</p>
+          <div class="pill-group col" id="q-schedule"></div>
+          <p class="wlabel">해당되면 선택 (선택)</p>
+          <div class="pill-group" id="q-extras"></div>
+          <div class="estimate-card wait" id="estimate-card"></div>
+        </div>
+        <div class="wstep" data-step="5">
+          <h2 class="wq"><span class="n">5</span><span>연락처와 상세 요청을 남겨주세요</span></h2>
+          <p class="whint">요청서를 만든 뒤 문자·카카오톡·전화로 보내실 수 있어요.</p>
+          <label class="field"><span>이름 또는 호칭 <i>*</i></span><input id="q-name" type="text" maxlength="30" autocomplete="name" placeholder="예: 이경실"></label>
+          <label class="field"><span>연락처 <i>*</i></span><input id="q-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></label>
+          <p class="wlabel">방문 희망 시간대 (선택)</p>
+          <div class="pill-group" id="q-time"></div>
+          <label class="field" style="margin-top:14px"><span>상세 요청 (선택)</span><textarea id="q-detail" rows="3" maxlength="500" placeholder="예: 주말 오전에 방문 가능하면 좋겠어요. 주차는 건물 앞에 할 수 있어요."></textarea></label>
+          <div class="upload">
+            <label class="upload-btn" for="q-photos">📷 사진 첨부 (선택) <span id="q-photo-count"></span></label>
+            <input type="file" id="q-photos" accept="image/*" multiple hidden>
+            <p class="upload-hint">사진은 <b>내 화면에서 미리보기만</b> 되고 서버에 저장되지 않아요. 문자·카톡으로 따로 보내주세요. (최대 6장)</p>
+            <div class="photo-previews" id="q-photo-previews"></div>
+          </div>
+          <div class="summary-card" id="q-summary"></div>
+          <label class="agree"><input type="checkbox" id="q-agree"><span>지금은 데모(미리보기) 버전이라 자동 접수는 되지 않는 점을 확인했어요. 요청서를 복사해 문자·전화로 보내겠습니다.</span></label>
+        </div>
+      </div>
+      <div class="wizard-nav">
+        <button type="button" class="btn ghost" id="w-prev">← 이전</button>
+        <button type="button" class="btn primary grow" id="w-next">다음 →</button>
+      </div>
+    </form>
+    <div id="quote-result" hidden></div>
+  </section>
+
+  <!-- ===================== 고수찾기 ===================== -->
+  <section class="view" id="view-masters" role="tabpanel" aria-label="고수찾기">
+    <div class="page-head">
+      <h1>고수찾기</h1>
+      <p>분야별 예시 고수를 둘러보고, 마음에 드는 고수에게 바로 견적을 요청하세요.</p>
+    </div>
+    <div class="notice"><span class="ni" aria-hidden="true">ℹ️</span><span>아래 고수·리뷰는 화면 구성을 위한 <b>예시 프로필</b>이에요. 실제 고수 명단이 준비되면 같은 화면에서 바로 연결됩니다.</span></div>
+    <div class="filter-chips" id="m-filter"></div>
+    <div class="list-bar">
+      <span class="list-count" id="m-count"></span>
+      <select class="sort-sel" id="m-sort" aria-label="정렬 기준">
+        <option value="rating">별점순</option>
+        <option value="reviews">리뷰 많은 순</option>
+        <option value="years">경력순</option>
+      </select>
+    </div>
+    <div id="m-list"></div>
+  </section>
+
+  <!-- ===================== 내 요청함 ===================== -->
+  <section class="view" id="view-requests" role="tabpanel" aria-label="내 요청함">
+    <div class="page-head">
+      <h1>내 요청함</h1>
+      <p>이 휴대폰(브라우저)에 저장된 견적 요청서예요.</p>
+    </div>
+    <div class="notice"><span class="ni" aria-hidden="true">💡</span><span>요청서는 <b>이 기기에만</b> 저장돼요. 실제 접수는 <b>요청서 복사 → 문자·카톡 전송</b> 또는 <b>010-9407-5114 전화</b>로 확인해 주세요.</span></div>
+    <div id="req-list"></div>
+  </section>
+
+  <!-- ===================== 고수등록 ===================== -->
+  <section class="view" id="view-partner" role="tabpanel" aria-label="고수등록">
+    <div class="page-head">
+      <h1>고수등록</h1>
+      <p>집수리 고수·업체님이라면 간단히 등록하고 우리 동네 고객 요청을 받아보세요.</p>
+    </div>
+    <div class="partner-banner">
+      <b>🔧 고수님, 환영합니다</b>
+      <span>전문 분야·활동 지역·경력을 남겨주시면, 지역 고객의 견적 요청을 연결해 드려요.</span>
+    </div>
+    <div class="wcard" id="partner-form-card" style="padding-bottom:16px">
+      <form id="partner-form" novalidate>
+        <label class="field"><span>상호 또는 이름 <i>*</i></span><input id="p-name" type="text" maxlength="40" placeholder="예: 든든설비 / 김철수"></label>
+        <label class="field"><span>전문 분야 <i>*</i></span><select id="p-cat"></select></label>
+        <p class="wlabel">활동 지역 <i>*</i><small>여러 개 선택 가능</small></p>
+        <div class="pill-group" id="p-areas"></div>
+        <label class="field" style="margin-top:14px"><span>경력 <i>*</i></span><select id="p-years"></select></label>
+        <label class="field"><span>연락처 <i>*</i></span><input id="p-phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></label>
+        <label class="field"><span>한 줄 소개 (선택)</span><textarea id="p-intro" rows="2" maxlength="200" placeholder="예: 아파트 누수·배관 전문, 당일 방문 가능"></textarea></label>
+        <label class="agree"><input type="checkbox" id="p-agree"><span>데모 단계 안내를 확인했어요. 입력 내용은 이 기기에만 저장되고, 실제 가입은 문자·전화로 확인해요.</span></label>
+        <button type="submit" class="btn primary block">고수 등록 신청하기</button>
+      </form>
+    </div>
+    <div id="partner-result" hidden></div>
+    <p class="foot-note center" id="partner-saved-note"></p>
+  </section>
+
+</main>
+
+<!-- ===================== 하단 탭바 ===================== -->
+<nav class="tabbar" aria-label="주요 메뉴">
+  <div class="tabbar-in">
+    <button type="button" class="tab on" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      <span>홈/카테고리</span>
+    </button>
+    <button type="button" class="tab" data-tab="quote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+      <span>견적요청</span>
+    </button>
+    <button type="button" class="tab" data-tab="masters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+      <span>고수찾기</span>
+    </button>
+    <button type="button" class="tab" data-tab="requests">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      <span>내 요청함</span>
+      <span class="tbadge" id="tab-req-badge" hidden>0</span>
+    </button>
+    <button type="button" class="tab" data-tab="partner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><path d="M19 8v6M16 11h6"/></svg>
+      <span>고수등록</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== 모달 ===================== -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-sheet" id="modal-body" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- =====================================================================
+     1) 데이터 설정 영역 (여기만 수정하면 됩니다)
+     - CONFIG.phone / tel : 실제 문의 받으실 전화번호
+     - CATEGORIES         : 카테고리 10종·대표 시세(base[원])·증상·규모
+     - MASTERS            : 예시 고수 프로필·리뷰 (실제 고수 명단으로 교체)
+     ===================================================================== -->
+<script id="app-data">
+const CONFIG = {
+  brand: '집수리의 귀재',
+  tagline: '우리 동네 숨은 집수리 고수 매칭 · 부천/경기/인천/서울',
+  phone: '010-9407-5114',
+  tel: '01094075114',
+  buildings: [
+    { id: 'apt',        label: '아파트',      icon: '🏢', f: 1.00 },
+    { id: 'villa',      label: '빌라·주택',   icon: '🏠', f: 0.95 },
+    { id: 'officetel',  label: '오피스텔',    icon: '🏙️', f: 0.92 },
+    { id: 'commercial', label: '상가·사무실', icon: '🏬', f: 1.15 }
+  ],
+  areas: ['부천 중동', '부천 상동', '부천 오정', '부천 소사', '기타 (경기·인천·서울)'],
+  schedules: [
+    { id: 'urgent', label: '오늘~3일 내 (급해요)', f: 1.12 },
+    { id: 'week',   label: '이번 주 안',          f: 1.05 },
+    { id: 'month',  label: '이번 달 안',          f: 1.00 },
+    { id: 'flex',   label: '날짜 협의',           f: 0.97 }
+  ],
+  extras: ['주차 가능', '엘리베이터 있음', '반려동물 있음', '4층 이상 계단'],
+  times: ['상관없어요', '평일 오전', '평일 오후', '주말 오전', '주말 오후'],
+  quickChips: [
+    { label: '싱크대 누수', cat: 'leak' },
+    { label: '도배', cat: 'wallpaper' },
+    { label: '변기 막힘', cat: 'plumbing' },
+    { label: '콘센트 교체', cat: 'electric' },
+    { label: '방충망', cat: 'door' },
+    { label: '입주청소', cat: 'clean' }
+  ],
+  partnerAreas: ['부천 중동', '부천 상동', '부천 오정', '부천 소사', '경기·인천', '서울'],
+  partnerYears: ['1년 미만', '1~3년', '3~5년', '5~10년', '10년 이상 (베테랑)']
+};
+
+/* 대표 시세 base: [최저, 최고] (원) — 화면 표시 "20만~450만원"은 base에서 자동 계산됩니다.
+   symptoms[].w : 작업 난이도 가중치,  sizes[].f : 규모 배수,  cap : 최대 배수 한도 */
+const CATEGORIES = [
+  {
+    id: 'leak', icon: '💧', tint: '#e6f1ff', name: '누수/배관', base: [80000, 400000], cap: 2.4,
+    desc: '싱크대 하부 누수 · 배관 막힘 · 화장실 물샘',
+    keywords: ['물샘', '배관', '누수', '막힘', '뚫음', '하수구', '싱크대 누수', '천장', '보일러'],
+    symptoms: [
+      { id: 'sink',    label: '싱크대 하부·배수관에서 물이 새요', w: 1.0 },
+      { id: 'bath',    label: '화장실·세면대 배관에서 물이 새요', w: 1.1 },
+      { id: 'ceiling', label: '천장·벽면에 물자국·물방울이 보여요', w: 1.5 },
+      { id: 'clog',    label: '배수구·하수구가 막혀 물이 안 내려가요', w: 0.85 },
+      { id: 'valve',   label: '수도꼭지·밸브에서 물이 맵니다', w: 0.6 },
+      { id: 'boiler',  label: '보일러 배관에서 물이 새요', w: 1.25 }
+    ],
+    sizes: [
+      { id: 'one',     label: '한 곳만 (주방 또는 화장실 1곳)', f: 0.85 },
+      { id: 'two',     label: '두 곳 정도', f: 1.05 },
+      { id: 'many',    label: '여러 곳 / 전체 점검 필요', f: 1.4 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'plumbing', icon: '🔧', tint: '#fff1e3', name: '수전/싱크대/변기', base: [70000, 450000], cap: 2.0,
+    desc: '수전·싱크대 교체 · 변기 막힘·교체',
+    keywords: ['수전', '수도꼭지', '싱크대', '변기', '세면대', '교체', '비데', '막힘', '누수'],
+    symptoms: [
+      { id: 'faucet',     label: '수전·수도꼭지 교체', w: 0.7 },
+      { id: 'sinkinstall',label: '싱크대 교체·새로 설치', w: 1.0 },
+      { id: 'toiletclog', label: '변기가 막혀요', w: 0.8 },
+      { id: 'toiletfix',  label: '변기 물탱크·부속 고장', w: 0.9 },
+      { id: 'sinkclog',   label: '싱크대 배수구가 자주 막혀요', w: 0.85 },
+      { id: 'bidet',      label: '비데 설치·교체', w: 0.95 }
+    ],
+    sizes: [
+      { id: 'one',     label: '1개 교체', f: 0.85 },
+      { id: 'two',     label: '2개 교체', f: 1.2 },
+      { id: 'many',    label: '3개 이상 / 전체', f: 1.7 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'electric', icon: '⚡', tint: '#fff8d6', name: '전기/조명/콘센트', base: [50000, 350000], cap: 2.2,
+    desc: '조명 교체 · 콘센트 추가 · 누전 점검',
+    keywords: ['전기', '조명', '콘센트', '스위치', '등', 'LED', '차단기', '누전', '환풍기'],
+    symptoms: [
+      { id: 'light',   label: '조명·등기구 교체·설치 (등 1개 기준)', w: 0.8 },
+      { id: 'outlet',  label: '콘센트 추가·교체', w: 0.9 },
+      { id: 'switch',  label: '스위치 교체·고장', w: 0.7 },
+      { id: 'breaker', label: '차단기가 자꾸 내려가요 (누전 의심)', w: 1.2 },
+      { id: 'wiring',  label: '배선 정리·새 배선 필요', w: 1.5 },
+      { id: 'fan',     label: '환풍기·욕실팬 교체', w: 0.9 }
+    ],
+    sizes: [
+      { id: 'one',     label: '1곳 (조명·콘센트 하나)', f: 0.8 },
+      { id: 'two',     label: '2~3곳', f: 1.1 },
+      { id: 'many',    label: '4곳 이상 / 집 전체 점검', f: 1.6 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'wallpaper', icon: '🧱', tint: '#f1e9ff', name: '도배/장판', base: [300000, 2200000], cap: 1.8,
+    desc: '벽지·장판 교체 · 부분 보수',
+    keywords: ['도배', '장판', '벽지', '실크', '합지', '바닥', '장판교체', '강마루', '데코타일'],
+    symptoms: [
+      { id: 'paperfull',   label: '도배 전체 (벽지 새로)', w: 1.0 },
+      { id: 'paperpart',   label: '도배 부분 보수 (한쪽 벽면·오염)', w: 0.65 },
+      { id: 'floorlino',   label: '장판 교체', w: 0.95 },
+      { id: 'floortile',   label: '강마루·데코타일 시공', w: 1.2 },
+      { id: 'moldfix',     label: '곰팡이·물자국 난 곳 보수 후 도배', w: 0.9 },
+      { id: 'officepaper', label: '상가·사무실 도배', w: 1.1 }
+    ],
+    sizes: [
+      { id: 's',       label: '10평 이하 (원룸·부분)', f: 0.6 },
+      { id: 'm',       label: '11~20평 (투룸·거실)', f: 1.0 },
+      { id: 'l',       label: '21~30평 (아파트)', f: 1.35 },
+      { id: 'xl',      label: '31평 이상 / 상가', f: 1.75 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'tile', icon: '🚿', tint: '#e6f8f5', name: '타일/욕실리모델링', base: [200000, 4500000], cap: 1.15,
+    desc: '타일 보수·줄눈 · 욕실 전체 리모델링',
+    keywords: ['타일', '욕실', '화장실', '리모델링', '줄눈', '보수', '변기', '세면대', '샤워', '방수'],
+    symptoms: [
+      { id: 'tilepart',    label: '타일 부분 보수 (몇 장·줄눈)', w: 0.8 },
+      { id: 'tileregrout', label: '줄눈·실리콘 재시공', w: 0.6 },
+      { id: 'basin',       label: '세면대·변기 교체 포함', w: 1.0 },
+      { id: 'showerbooth', label: '샤워부스·욕조 설치', w: 1.4 },
+      { id: 'bathfull',    label: '욕실 전체 리모델링', w: 1.9 }
+    ],
+    sizes: [
+      { id: 'part',    label: '부분 보수 (타일 몇 장)', f: 0.75 },
+      { id: 'mid',     label: '세면대·변기 교체 포함', f: 1.1 },
+      { id: 'full',    label: '욕실 전체 리모델링', f: 1.8 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'door', icon: '🪟', tint: '#e6f4ff', name: '문/샷시/방충망', base: [90000, 1500000], cap: 1.6,
+    desc: '방충망 교체 · 문·샷시 보수·교체',
+    keywords: ['문', '샷시', '방충망', '창문', '현관문', '손잡이', '실리콘', '새시', '경첩'],
+    symptoms: [
+      { id: 'mesh',      label: '방충망 교체·보수', w: 0.65 },
+      { id: 'doorhandle',label: '문 손잡이·경첩 수리', w: 0.7 },
+      { id: 'doorfix',   label: '문짝 보수·교체', w: 0.9 },
+      { id: 'sashfix',   label: '샷시 보수 (바람·빗물 들어옴)', w: 1.1 },
+      { id: 'sashfull',  label: '샷시 전체 교체', w: 1.7 }
+    ],
+    sizes: [
+      { id: 'one',     label: '1개 (방충망·손잡이 등)', f: 0.8 },
+      { id: 'two',     label: '2개', f: 1.15 },
+      { id: 'many',    label: '3개 이상 / 전체 교체', f: 1.6 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'mold', icon: '🧽', tint: '#e8f7ee', name: '방수/결로/곰팡이', base: [150000, 1800000], cap: 1.8,
+    desc: '베란다·욕실 방수 · 결로·곰팡이 제거',
+    keywords: ['방수', '결로', '곰팡이', '창틀', '베란다', '욕실', '페인트', '도장', '균'],
+    symptoms: [
+      { id: 'moldbath',    label: '욕실·주방 곰팡이 제거', w: 0.85 },
+      { id: 'moldwall',    label: '벽면·벽지 곰팡이 (넓은 부위)', w: 1.0 },
+      { id: 'windowcond',  label: '창틀·베란다 결로', w: 0.9 },
+      { id: 'waterproof',  label: '베란다·옥상 방수 시공', w: 1.3 },
+      { id: 'antimoldpaint', label: '균 방지 페인트·도장', w: 1.1 }
+    ],
+    sizes: [
+      { id: 'one',     label: '베란다·창틀 한 곳', f: 0.8 },
+      { id: 'two',     label: '화장실·주방 2곳', f: 1.15 },
+      { id: 'all',     label: '집 전체 (벽지 포함)', f: 1.7 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'furniture', icon: '🪑', tint: '#fff3e0', name: '가구조립/설치', base: [40000, 300000], cap: 2.0,
+    desc: '침대·책상·옷장 조립 · 벽걸이 TV 설치',
+    keywords: ['가구', '조립', '설치', '책상', '침대', '옷장', '선반', 'TV', '벽걸이', 'IKEA', '이케아'],
+    symptoms: [
+      { id: 'bed',       label: '침대 조립', w: 0.9 },
+      { id: 'desk',      label: '책상·서랍장·선반 조립', w: 0.75 },
+      { id: 'closet',    label: '옷장·붙박이장 설치', w: 1.25 },
+      { id: 'tv',        label: 'TV 벽걸이 설치·이동', w: 1.0 },
+      { id: 'ikea',      label: 'IKEA·온라인 구매 가구 조립', w: 1.0 },
+      { id: 'move',      label: '가구 위치 이동·배치', w: 0.85 }
+    ],
+    sizes: [
+      { id: 'one',     label: '1개 조립', f: 0.8 },
+      { id: 'two',     label: '2~3개', f: 1.2 },
+      { id: 'many',    label: '4개 이상 / 가구 배치 포함', f: 1.8 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'lock', icon: '🔐', tint: '#eef0ff', name: '도어락/인터폰', base: [80000, 400000], cap: 1.8,
+    desc: '도어락 설치·교체 · 인터폰 수리',
+    keywords: ['도어락', '인터폰', '현관', '비밀번호', '키', '교체', '설치', '공동현관', '지문'],
+    symptoms: [
+      { id: 'locknew',  label: '도어락 새로 설치', w: 0.9 },
+      { id: 'lockfix',  label: '도어락 고장·비밀번호 오류', w: 0.75 },
+      { id: 'intercom', label: '세대 인터폰 수리·교체', w: 0.95 },
+      { id: 'entrance', label: '공동현관 출입문 잠금장치', w: 1.1 },
+      { id: 'keycard',  label: '카드·지문 도어락 교체', w: 0.8 }
+    ],
+    sizes: [
+      { id: 'one',     label: '도어락 1대', f: 0.85 },
+      { id: 'two',     label: '2대 이상', f: 1.35 },
+      { id: 'common',  label: '인터폰·공동현관', f: 1.1 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  },
+  {
+    id: 'clean', icon: '🧹', tint: '#e7f9fb', name: '입주/부분청소', base: [120000, 700000], cap: 1.8,
+    desc: '입주·이사 청소 · 싱크대·욕실 부분 청소',
+    keywords: ['청소', '입주청소', '이사청소', '부분청소', '욕실청소', '정리', '이사', '창틀'],
+    symptoms: [
+      { id: 'movein',   label: '입주·이사 전체 청소 (빈집 기준)', w: 1.1 },
+      { id: 'partial',  label: '부분 청소 (욕실·주방·창틀)', w: 0.7 },
+      { id: 'windows',  label: '창틀·유리창 청소', w: 0.9 },
+      { id: 'sinkoven', label: '싱크대·후드·오븐 기름때', w: 0.8 },
+      { id: 'outdoor',  label: '베란다·외부 창 청소', w: 0.95 },
+      { id: 'moveout',  label: '이사 전 짐 있는 상태 청소', w: 1.0 }
+    ],
+    sizes: [
+      { id: 's',       label: '10평 이하 (원룸)', f: 0.7 },
+      { id: 'm',       label: '11~20평', f: 1.0 },
+      { id: 'l',       label: '21~30평', f: 1.35 },
+      { id: 'xl',      label: '31평 이상 / 상가', f: 1.8 },
+      { id: 'unknown', label: '잘 모르겠어요', f: 1.0 }
+    ]
+  }
+];
+
+/* 예시 고수 프로필 (실제 고수가 아닌 화면 구성용 예시 데이터입니다) */
+const MASTERS = [
+  {
+    id: 'm-lee', name: '이도현', icon: '💧', tint: '#e6f1ff', cats: ['leak', 'plumbing'], primary: 'leak',
+    years: 12, rating: 4.9, reviews: 128, response: '10분 이내', price: '8만~40만원',
+    area: '부천 중동·상동·오정·소사', areas: ['부천 중동', '부천 상동', '부천 오정', '부천 소사'],
+    tags: ['누수 탐지', '배관 뚫음', '수전 교체', '화장실 누수'],
+    intro: '12년째 아파트·빌라 배관을 주로 다뤄 왔습니다. 물소리와 물자국만 봐도 대략적인 원인을 짚어 드리고, 꼭 필요한 부분만 보수해 드리는 편이에요. 급한 누수는 전화로 먼저 상황을 확인합니다.',
+    jobs: ['싱크대 하부 누수 탐지·보수', '배관 막힘 고압 세척', '화장실·세면대 누수 보수', '수전·밸브 교체'],
+    reviews: [
+      { who: '김**', date: '2026.12', rating: 5, text: '싱크대 밑에서 물이 새서 요청했는데 원인을 찾고 30분 만에 끝내주셨어요. 설명도 친절했습니다.' },
+      { who: '이**', date: '2026.11', rating: 5, text: '화장실 누수 확인부터 보수까지 깔끔했어요. 비용도 작업 전에 미리 말씀해 주셔서 좋았습니다.' },
+      { who: '박**', date: '2026.10', rating: 4, text: '응답이 빠르고 시간 약속도 잘 지켜요. 다음에도 배관 일은 여쭤보려고 합니다.' }
+    ]
+  },
+  {
+    id: 'm-park', name: '박서준', icon: '🔧', tint: '#fff1e3', cats: ['plumbing'], primary: 'plumbing',
+    years: 9, rating: 4.8, reviews: 96, response: '15분 이내', price: '7만~45만원',
+    area: '부천 상동·중동·오정', areas: ['부천 상동', '부천 중동', '부천 오정'],
+    tags: ['변기 막힘', '수전 교체', '싱크대 설치', '비데 설치'],
+    intro: '수전·싱크대·변기를 전문으로 합니다. 변기 막힘은 대부분 당일 방문이 가능하고, 자재는 현장에서 확인한 뒤 가장 무난한 것으로 추천해 드려요. 작업 후 물샘 점검까지 꼼꼼히 봅니다.',
+    jobs: ['변기 막힘 뚫음·부속 교체', '수전·수도꼭지 교체', '싱크대 교체·설치', '비데 설치·교체'],
+    reviews: [
+      { who: '정**', date: '2026.12', rating: 5, text: '변기가 막혀 급했는데 오후에 바로 와서 해결해 주셨어요. 정말 감사했습니다.' },
+      { who: '오**', date: '2026.11', rating: 5, text: '세면대 수전을 교체했는데 마감이 깔끔하고 물도 잘 나와요.' },
+      { who: '윤**', date: '2026.09', rating: 4, text: '설명이 자세하고 추가 비용이 없어서 믿음이 갔어요.' }
+    ]
+  },
+  {
+    id: 'm-jung', name: '정하늘', icon: '⚡', tint: '#fff8d6', cats: ['electric', 'lock'], primary: 'electric',
+    years: 15, rating: 4.9, reviews: 142, response: '20분 이내', price: '5만~35만원',
+    area: '부천 중동·상동·소사·오정', areas: ['부천 중동', '부천 상동', '부천 소사', '부천 오정'],
+    tags: ['조명 설치', '콘센트 추가', '누전 점검', '도어락'],
+    intro: '15년 경력 전기기사입니다. 조명·콘센트·스위치 같은 소규모 작업부터 차단기가 내려가는 누전 점검까지 다룹니다. 작업 전에 전원 차단과 안전 확인을 먼저 합니다.',
+    jobs: ['조명·LED 등기구 교체·설치', '콘센트·스위치 추가 및 교체', '누전·차단기 점검', '도어락·인터폰 설치'],
+    reviews: [
+      { who: '한**', date: '2026.12', rating: 5, text: '욕실 조명을 교체해 주셨는데 어둡던 곳이 환해졌어요. 정리까지 깔끔하게 해주셨습니다.' },
+      { who: '강**', date: '2026.11', rating: 5, text: '차단기가 자주 내려가서 불렀는데 원인을 금방 찾아주셨어요.' },
+      { who: '서**', date: '2026.10', rating: 4, text: '콘센트를 추가로 달아 주셨는데 원하는 위치에 딱 맞게 해주셨어요.' }
+    ]
+  },
+  {
+    id: 'm-han', name: '한지민', icon: '🧱', tint: '#f1e9ff', cats: ['wallpaper'], primary: 'wallpaper',
+    years: 11, rating: 4.8, reviews: 87, response: '30분 이내', price: '30만~220만원',
+    area: '부천 중동·상동·오정', areas: ['부천 중동', '부천 상동', '부천 오정'],
+    tags: ['실크벽지', '합지', '장판', '상가 도배'],
+    intro: '벽지와 장판 시공을 11년째 해오고 있습니다. 집 전체 도배부터 오염된 한쪽 벽면 부분 보수까지 상황에 맞게 제안해 드려요. 곰팡이 흔적이 있으면 원인 정리부터 말씀드립니다.',
+    jobs: ['아파트·빌라 전체 도배', '부분 도배·오염 보수', '장판·강마루 교체', '상가·사무실 도배'],
+    reviews: [
+      { who: '임**', date: '2026.12', rating: 5, text: '이사 전에 집 전체 도배 맡겼는데 방마다 깔끔하고 마감도 예뻐요.' },
+      { who: '조**', date: '2026.11', rating: 5, text: '장판 교체 같이 했는데 방 분위기가 완전히 달라졌어요.' },
+      { who: '신**', date: '2026.10', rating: 4, text: '부분 도배도 작은 일인데 흔쾌히 와서 해주셨어요. 감사합니다.' }
+    ]
+  },
+  {
+    id: 'm-oh', name: '오세훈', icon: '🚿', tint: '#e6f8f5', cats: ['tile', 'mold'], primary: 'tile',
+    years: 18, rating: 4.7, reviews: 64, response: '40분 이내', price: '20만~450만원',
+    area: '부천 전 지역·인천', areas: ['부천 중동', '부천 상동', '부천 오정', '부천 소사', '인천'],
+    tags: ['욕실 리모델링', '타일 보수', '줄눈', '방수'],
+    intro: '18년째 욕실과 타일 공사를 해왔습니다. 타일 몇 장 보수, 줄눈·실리콘 재시공부터 욕실 전체 리모델링까지 규모에 맞춰 상담해 드립니다. 방수는 눈에 보이지 않아도 꼭 확인하는 편이에요.',
+    jobs: ['욕실 전체 리모델링', '타일 부분 보수·교체', '줄눈·실리콘 재시공', '베란다·욕실 방수'],
+    reviews: [
+      { who: '배**', date: '2026.11', rating: 5, text: '욕실 타일이 들떠서 보수를 맡겼는데 새것처럼 정리됐어요.' },
+      { who: '문**', date: '2026.09', rating: 4, text: '줄눈 재시공 후 곰팡이가 다시 생기지 않아요. 시간은 조금 걸렸지만 결과는 만족합니다.' },
+      { who: '홍**', date: '2026.08', rating: 5, text: '욕실 리모델링 전 상담 때부터 예산과 일정을 꼼꼼히 설명해 주셨어요.' }
+    ]
+  },
+  {
+    id: 'm-yoon', name: '윤채원', icon: '🪟', tint: '#e6f4ff', cats: ['door'], primary: 'door',
+    years: 8, rating: 4.8, reviews: 73, response: '25분 이내', price: '9만~150만원',
+    area: '부천 상동·중동·인천', areas: ['부천 상동', '부천 중동', '인천'],
+    tags: ['방충망', '샷시 보수', '현관문', '손잡이'],
+    intro: '방충망, 샷시, 문짝 보수를 주로 합니다. 여름 전 방충망 교체와 겨울철 바람 드는 창문 보수를 많이 맡아 왔어요. 작은 부품 교체도 방문 상담해 드립니다.',
+    jobs: ['방충망 교체·보수', '샷시 실리콘·부속 보수', '현관문·방문 손잡이·경첩 수리', '문짝 교체'],
+    reviews: [
+      { who: '양**', date: '2026.12', rating: 5, text: '베란다 방충망을 모두 교체했는데 금방 끝났고 깔끔해요.' },
+      { who: '권**', date: '2026.10', rating: 5, text: '창문에서 바람이 새서 불렀는데 샷시 보수 후 따뜻해졌어요.' },
+      { who: '노**', date: '2026.09', rating: 4, text: '현관문 손잡이 교체를 빠르게 해주셨어요. 친절했습니다.' }
+    ]
+  },
+  {
+    id: 'm-seo', name: '서지호', icon: '🪑', tint: '#fff3e0', cats: ['furniture'], primary: 'furniture',
+    years: 7, rating: 4.9, reviews: 110, response: '10분 이내', price: '4만~30만원',
+    area: '부천 중동·상동·오정·소사', areas: ['부천 중동', '부천 상동', '부천 오정', '부천 소사'],
+    tags: ['가구 조립', '침대 설치', 'TV 벽걸이', '옷장'],
+    intro: '가구 조립과 설치를 전문으로 합니다. 침대·책상·옷장·서랍장 조립부터 벽걸이 TV 설치, 가구 위치 이동까지 도와드려요. 조립은 2인 작업이 필요한 큰 가구도 시간 약속 후 방문합니다.',
+    jobs: ['침대·책상·옷장 조립', 'IKEA·온라인 구매 가구 조립', 'TV 벽걸이 설치', '가구 이동·배치'],
+    reviews: [
+      { who: '유**', date: '2026.12', rating: 5, text: 'IKEA 옷장을 조립 맡겼는데 두 시간 만에 뚝딱 끝내주셨어요.' },
+      { who: '안**', date: '2026.11', rating: 5, text: '침대랑 책상을 같이 조립했는데 수평까지 잘 맞춰 주셨습니다.' },
+      { who: '송**', date: '2026.10', rating: 5, text: 'TV 벽걸이 설치 깔끔했고 선 정리까지 해주셨어요.' }
+    ]
+  },
+  {
+    id: 'm-choi', name: '최유나', icon: '🧹', tint: '#e7f9fb', cats: ['clean'], primary: 'clean',
+    years: 6, rating: 4.9, reviews: 134, response: '20분 이내', price: '12만~70만원',
+    area: '부천 전 지역·서울', areas: ['부천 중동', '부천 상동', '부천 오정', '부천 소사', '서울'],
+    tags: ['입주청소', '부분청소', '창틀', '욕실'],
+    intro: '입주·이사 청소와 부분 청소를 하고 있습니다. 새집 증후군이 걱정되는 입주 청소는 창틀과 수전까지 꼼꼼하게 봅니다. 부분 청소는 욕실·주방·창틀처럼 신경 쓰이는 곳만 골라 맡기실 수 있어요.',
+    jobs: ['입주·이사 전체 청소', '부분 청소(욕실·주방·창틀)', '싱크대·후드 기름때 제거', '베란다 청소'],
+    reviews: [
+      { who: '고**', date: '2026.12', rating: 5, text: '입주 청소 맡겼는데 창틀까지 반짝반짝이에요. 꼼꼼하게 해주셨습니다.' },
+      { who: '서**', date: '2026.11', rating: 5, text: '욕실 부분 청소만 부탁했는데 기분 좋을 정도로 깨끗해졌어요.' },
+      { who: '남**', date: '2026.10', rating: 5, text: '시간 약속도 정확하고 인사도 반갑게 해주셔서 좋았습니다.' }
+    ]
+  }
+];
+</script>
+
+<!-- =====================================================================
+     2) 앱 동작 (수정하지 않아도 됩니다)
+     ===================================================================== -->
+<script id="app-js">
+'use strict';
+
+const STORE_REQ = 'jipsuri_requests_v1';
+const STORE_PARTNER = 'jipsuri_partners_v1';
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const catById = id => CATEGORIES.find(c => c.id === id) || null;
+const catName = id => (catById(id) || {}).name || id;
+const catNames = ids => ids.map(catName).join(' · ');
+
+function fmtWon(v){
+  v = Math.round(v);
+  if (v >= 10000){
+    const man = v / 10000;
+    return (Number.isInteger(man) ? man.toLocaleString('ko-KR') : man.toFixed(1).replace(/\.0$/, '')) + '만';
+  }
+  return v.toLocaleString('ko-KR') + '원';
+}
+function catRange(c){ return fmtWon(c.base[0]) + '~' + fmtWon(c.base[1]) + '원'; }
+function roundPrice(v){
+  if (v >= 1000000) return Math.round(v / 100000) * 100000;
+  if (v >= 100000) return Math.round(v / 10000) * 10000;
+  return Math.round(v / 1000) * 1000;
+}
+function genId(prefix){
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
+  return (prefix || 'JR') + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + rand;
+}
+function formatPhone(v){
+  const d = String(v).replace(/\D/g, '');
+  if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+  return v;
+}
+function fmtDate(iso){
+  const d = new Date(iso); if (isNaN(d)) return '';
+  const days = ['일', '월', '화', '수', '목', '금', '토'], p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' (' + days[d.getDay()] + ') ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function smsHref(text){ return 'sms:' + CONFIG.tel + '?body=' + encodeURIComponent(text); }
+function loadList(key){
+  try { const raw = localStorage.getItem(key); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
+  catch (e) { return []; }
+}
+function saveList(key, arr){
+  try { localStorage.setItem(key, JSON.stringify(arr)); return true; } catch (e) { return false; }
+}
+
+/* ---------- toast / clipboard / modal ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+async function handleCopy(text, okMsg){
+  if (!text) return;
+  const ok = await copyText(text);
+  if (ok) toast(okMsg || '복사 완료! 문자·카카오톡에 붙여넣어 보내주세요.');
+  else openCopyFallback(text);
+}
+
+const modal = $('#modal'), modalBody = $('#modal-body');
+let modalReturnFocus = null;
+function openModal(html){
+  if (modal.hidden) modalReturnFocus = document.activeElement;
+  modalBody.innerHTML = html;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  modalBody.scrollTop = 0;
+  const f = modalBody.querySelector('.sheet-close');
+  if (f) f.focus({ preventScroll: true });
+}
+function closeModal(){
+  if (modal.hidden) return;
+  modal.hidden = true; modalBody.innerHTML = ''; document.body.style.overflow = '';
+  if (modalReturnFocus && modalReturnFocus.focus){ try { modalReturnFocus.focus({ preventScroll: true }); } catch (e) {} }
+  modalReturnFocus = null;
+}
+function openCopyFallback(text){
+  openModal(`
+    <div class="sheet-grip"></div>
+    <div class="sheet-head" style="padding-right:34px">
+      <div class="m-main"><div class="m-name-row"><span class="m-name">복사가 자동으로 안 됐어요</span></div>
+      <div class="m-meta">아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</div></div>
+      <button type="button" class="sheet-close" data-close aria-label="닫기">✕</button>
+    </div>
+    <textarea class="copy-area" id="copy-area" rows="10" readonly>${esc(text)}</textarea>
+    <div class="sheet-foot"><button type="button" class="btn primary grow" data-close>닫기</button></div>
+  `);
+  setTimeout(() => {
+    const ta = $('#copy-area');
+    if (ta){ ta.focus(); ta.select(); try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} }
+  }, 80);
+}
+
+/* ---------- tabs ---------- */
+let activeTab = 'home';
+function showTab(name){
+  activeTab = name;
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  $$('.tabbar .tab').forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  if (name === 'home') runHomeSearch($('#home-search').value);
+  if (name === 'masters') renderMasters();
+  if (name === 'requests') renderRequests();
+  if (name === 'partner') renderPartnerSavedNote();
+  if (name === 'quote' && !currentResult){
+    $('#quote-result').hidden = true;
+    $('#quote-form').hidden = false;
+    $('#quote-wp').hidden = false;
+    renderWizard();
+  }
+  window.scrollTo(0, 0);
+}
+
+/* =====================================================================
+   홈 / 검색
+   ===================================================================== */
+function catCardHTML(c){
+  return `<button type="button" class="cat-card" data-action="start-quote" data-cat="${c.id}">
+    <span class="cat-ico" style="--tint:${c.tint}" aria-hidden="true">${c.icon}</span>
+    <span class="cat-name">${esc(c.name)}</span>
+    <span class="cat-price"><small>시세</small>${esc(catRange(c))}</span>
+    <span class="cat-more">견적 요청하기 →</span>
+  </button>`;
+}
+function matchCats(q){
+  const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return [];
+  return CATEGORIES.filter(c => {
+    const hay = (c.name + ' ' + c.desc + ' ' + c.keywords.join(' ')).toLowerCase();
+    return tokens.every(t => hay.includes(t));
+  });
+}
+function matchMasters(q){
+  const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return [];
+  return MASTERS.filter(m => {
+    const hay = (m.name + ' ' + m.tags.join(' ') + ' ' + m.cats.map(catName).join(' ') + ' ' + m.intro).toLowerCase();
+    return tokens.some(t => hay.includes(t));
+  });
+}
+function runHomeSearch(raw){
+  const q = String(raw || '').trim();
+  const grid = $('#home-cats'), resMeta = $('#home-res-meta'), catSub = $('#home-cat-sub');
+  const mBox = $('#home-masters'), empty = $('#home-empty'), title = $('#home-cat-title');
+  if (!q){
+    grid.innerHTML = CATEGORIES.map(catCardHTML).join('');
+    mBox.hidden = true; mBox.innerHTML = '';
+    empty.hidden = true; resMeta.hidden = true; catSub.hidden = false;
+    title.textContent = '인기 카테고리';
+    return;
+  }
+  const matched = matchCats(q);
+  const mMatch = matchMasters(q).slice(0, 3);
+  grid.innerHTML = matched.map(catCardHTML).join('');
+  resMeta.hidden = false; catSub.hidden = true;
+  resMeta.textContent = "'" + q + "' 결과 · 분야 " + matched.length + "개";
+  title.textContent = '검색 결과 분야';
+  empty.hidden = !(matched.length === 0 && mMatch.length === 0);
+  mBox.hidden = mMatch.length === 0;
+  mBox.innerHTML = mMatch.length ? (`<div class="sec-head"><h2>관련 예시 고수</h2><span class="sub">예시 프로필</span></div>` +
+    mMatch.map(m => `<button type="button" class="hm-item" data-action="open-master" data-master="${m.id}">
+      <span class="hm-ava" style="--tint:${m.tint}" aria-hidden="true">${m.icon}</span>
+      <span class="hm-main"><b>${esc(m.name)}</b><span>${esc(catNames(m.cats))} · ★ ${m.rating.toFixed(1)} · 경력 ${m.years}년</span></span>
+      <span class="hm-go">보기 →</span>
+    </button>`).join('')) : '';
+}
+
+/* =====================================================================
+   견적 요청 위저드
+   ===================================================================== */
+const quoteState = {
+  step: 1, category: null, masterId: null,
+  symptoms: [], symptomEtc: '',
+  building: null, size: null, area: null, schedule: null, extras: [],
+  time: '', name: '', phone: '', detail: '', agree: false, photos: []
+};
+let currentResult = null;
+let reqCache = new Map();
+
+function resetQuoteState(){
+  quoteState.photos.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) {} });
+  Object.assign(quoteState, {
+    step: 1, category: null, masterId: null, symptoms: [], symptomEtc: '',
+    building: null, size: null, area: null, schedule: null, extras: [],
+    time: '', name: '', phone: '', detail: '', agree: false, photos: []
+  });
+  ['q-symptom-etc', 'q-name', 'q-phone', 'q-detail'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const ag = document.getElementById('q-agree'); if (ag) ag.checked = false;
+  const ph = document.getElementById('q-photo-previews'); if (ph) ph.innerHTML = '';
+  const pc = document.getElementById('q-photo-count'); if (pc) pc.textContent = '';
+  const pi = document.getElementById('q-photos'); if (pi) pi.value = '';
+}
+
+function scrollQuoteTop(){
+  const el = $('#view-quote');
+  const y = el.getBoundingClientRect().top + window.scrollY - 60;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+
+function startQuote(catId, masterId){
+  resetQuoteState();
+  currentResult = null;
+  quoteState.category = catId || null;
+  quoteState.masterId = masterId || null;
+  quoteState.step = catId ? 2 : 1;
+  $('#quote-result').hidden = true; $('#quote-result').innerHTML = '';
+  $('#quote-form').hidden = false; $('#quote-wp').hidden = false;
+  showTab('quote');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (masterId){
+    const m = MASTERS.find(x => x.id === masterId);
+    if (m) toast(m.name + ' 고수님(예시 프로필)께 요청을 시작해요');
+  }
+}
+function newQuote(){
+  resetQuoteState();
+  currentResult = null;
+  $('#quote-result').hidden = true; $('#quote-result').innerHTML = '';
+  $('#quote-form').hidden = false; $('#quote-wp').hidden = false;
+  renderWizard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function calcEstimate(){
+  const c = catById(quoteState.category); if (!c) return null;
+  const syms = quoteState.symptoms.map(id => c.symptoms.find(s => s.id === id)).filter(Boolean);
+  let symFactor = 1;
+  if (syms.length){
+    const max = Math.max.apply(null, syms.map(s => s.w));
+    const sum = syms.reduce((a, s) => a + s.w, 0);
+    symFactor = max + 0.25 * (sum - max);
+  }
+  const b = CONFIG.buildings.find(x => x.id === quoteState.building);
+  const s = c.sizes.find(x => x.id === quoteState.size);
+  const t = CONFIG.schedules.find(x => x.id === quoteState.schedule);
+  let f = symFactor * (b ? b.f : 1) * (s ? s.f : 1) * (t ? t.f : 1);
+  f = Math.min(c.cap || 2.2, Math.max(0.5, f));
+  const min = roundPrice(c.base[0] * f);
+  const max = roundPrice(c.base[1] * f);
+  const ready = !!(quoteState.building && quoteState.size && quoteState.area && quoteState.schedule);
+  return { min: min, max: max, text: '약 ' + fmtWon(min) + ' ~ ' + fmtWon(max) + '원', ready: ready };
+}
+
+function renderEstimate(){
+  const el = $('#estimate-card'); if (!el) return;
+  const c = catById(quoteState.category); if (!c) return;
+  const est = calcEstimate();
+  if (!est || !est.ready){
+    el.className = 'estimate-card wait';
+    el.innerHTML = `<div class="est-top"><span class="est-label">💰 예상 시세</span><span class="est-tag">예시 기준</span></div>
+      <div class="est-amount wait-txt">지역과 일정까지 고르면 바로 알려드려요</div>
+      <p class="est-basis">${esc(c.name)} 기본 시세: ${esc(catRange(c))}</p>`;
+    return;
+  }
+  const b = CONFIG.buildings.find(x => x.id === quoteState.building);
+  const s = c.sizes.find(x => x.id === quoteState.size);
+  const t = CONFIG.schedules.find(x => x.id === quoteState.schedule);
+  const basis = [b ? b.label : '', s ? s.label : '', quoteState.area || '', t ? t.label : ''].filter(Boolean).join(' · ');
+  el.className = 'estimate-card';
+  el.innerHTML = `<div class="est-top"><span class="est-label">💰 예상 시세</span><span class="est-tag">예시 기준</span></div>
+    <div class="est-amount pop">${esc(est.text)}</div>
+    <p class="est-basis">${esc(basis)}</p>
+    <p class="est-note">현장 상황과 자재에 따라 달라질 수 있어요. 정확한 견적은 방문 후 확정됩니다.</p>`;
+}
+
+function renderQuoteCats(){
+  $('#q-cats').innerHTML = CATEGORIES.map(c => {
+    const on = quoteState.category === c.id;
+    return `<button type="button" class="cat-card ${on ? 'sel' : ''}" data-action="pick-cat" data-cat="${c.id}" aria-pressed="${on}">
+      <span class="cat-ico" style="--tint:${c.tint}" aria-hidden="true">${c.icon}</span>
+      <span class="cat-name">${esc(c.name)}</span>
+      <span class="cat-price"><small>시세</small>${esc(catRange(c))}</span>
+    </button>`;
+  }).join('');
+}
+
+function pickCat(catId){
+  if (!catById(catId)) return;
+  if (quoteState.category !== catId){
+    quoteState.category = catId;
+    quoteState.symptoms = [];
+    quoteState.size = null;
+    if (quoteState.masterId){
+      const m = MASTERS.find(x => x.id === quoteState.masterId);
+      if (!m || m.cats.indexOf(catId) < 0) quoteState.masterId = null;
+    }
+  }
+  quoteState.step = 2;
+  renderWizard();
+  scrollQuoteTop();
+}
+
+function renderSymptoms(){
+  const c = catById(quoteState.category); if (!c) return;
+  $('#q-symptom-title').textContent = c.name;
+  $('#q-symptom-hint').textContent = c.desc + ' — 해당하는 항목을 모두 골라주세요.';
+  $('#q-symptoms').innerHTML = c.symptoms.map(s => {
+    const on = quoteState.symptoms.indexOf(s.id) >= 0;
+    return `<button type="button" class="check-item ${on ? 'on' : ''}" data-sym="${s.id}" aria-pressed="${on}">
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span>${esc(s.label)}</span></button>`;
+  }).join('');
+  const etc = $('#q-symptom-etc'); if (etc && etc.value !== quoteState.symptomEtc) etc.value = quoteState.symptomEtc;
+  const m = quoteState.masterId ? MASTERS.find(x => x.id === quoteState.masterId) : null;
+  if (m){
+    const hint = $('#q-symptom-hint');
+    hint.textContent = m.name + ' 고수님(예시 프로필) 요청 · ' + hint.textContent;
+  }
+}
+function toggleSymptom(id){
+  const i = quoteState.symptoms.indexOf(id);
+  if (i >= 0) quoteState.symptoms.splice(i, 1); else quoteState.symptoms.push(id);
+  renderSymptoms();
+}
+
+function renderStep3(){
+  $('#q-building').innerHTML = CONFIG.buildings.map(b => {
+    const on = quoteState.building === b.id;
+    return `<button type="button" class="pill ${on ? 'on' : ''}" data-action="pick-building" data-val="${b.id}" aria-pressed="${on}"><span class="radio" aria-hidden="true"></span><span>${b.icon} ${esc(b.label)}</span></button>`;
+  }).join('');
+  const c = catById(quoteState.category); if (!c) return;
+  $('#q-size').innerHTML = c.sizes.map(s => {
+    const on = quoteState.size === s.id;
+    return `<button type="button" class="pill ${on ? 'on' : ''}" data-action="pick-size" data-val="${s.id}" aria-pressed="${on}"><span>${esc(s.label)}</span><span class="radio" aria-hidden="true"></span></button>`;
+  }).join('');
+}
+
+function renderStep4(){
+  $('#q-area').innerHTML = CONFIG.areas.map(a => {
+    const on = quoteState.area === a;
+    return `<button type="button" class="pill ${on ? 'on' : ''}" data-action="pick-area" data-val="${esc(a)}" aria-pressed="${on}"><span class="radio" aria-hidden="true"></span><span>${esc(a)}</span></button>`;
+  }).join('');
+  $('#q-schedule').innerHTML = CONFIG.schedules.map(s => {
+    const on = quoteState.schedule === s.id;
+    return `<button type="button" class="pill ${on ? 'on' : ''}" data-action="pick-schedule" data-val="${s.id}" aria-pressed="${on}"><span>${esc(s.label)}</span><span class="radio" aria-hidden="true"></span></button>`;
+  }).join('');
+  $('#q-extras').innerHTML = CONFIG.extras.map(x => {
+    const on = quoteState.extras.indexOf(x) >= 0;
+    return `<button type="button" class="chipcheck ${on ? 'on' : ''}" data-action="toggle-extra" data-val="${esc(x)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(x)}</button>`;
+  }).join('');
+  renderEstimate();
+}
+
+function pickTime(val){
+  quoteState.time = (quoteState.time === val) ? '' : val;
+  $$('#q-time .pill').forEach(b => {
+    const on = b.dataset.val === quoteState.time;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  });
+}
+
+function fillStep5(){
+  $('#q-time').innerHTML = CONFIG.times.map(t => {
+    const on = quoteState.time === t;
+    return `<button type="button" class="pill sm-pill ${on ? 'on' : ''}" data-action="pick-time" data-val="${esc(t)}" aria-pressed="${on}"><span>${esc(t)}</span></button>`;
+  }).join('');
+  $('#q-name').value = quoteState.name;
+  $('#q-phone').value = quoteState.phone;
+  $('#q-detail').value = quoteState.detail;
+  $('#q-agree').checked = !!quoteState.agree;
+  renderPhotos();
+  renderSummary();
+}
+
+function renderSummary(){
+  const c = catById(quoteState.category); if (!c) return;
+  const b = CONFIG.buildings.find(x => x.id === quoteState.building);
+  const sz = c.sizes.find(x => x.id === quoteState.size);
+  const sc = CONFIG.schedules.find(x => x.id === quoteState.schedule);
+  const est = calcEstimate();
+  const symLabels = quoteState.symptoms.map(id => (c.symptoms.find(s => s.id === id) || {}).label).filter(Boolean);
+  const m = quoteState.masterId ? MASTERS.find(x => x.id === quoteState.masterId) : null;
+  const etcTxt = (quoteState.symptomEtc || '').trim();
+  $('#q-summary').innerHTML = `<h3><span>요청 요약</span><span class="demo-badge">예시 시세 기준</span></h3>
+    <dl>
+      <div class="sum-row"><dt>분야</dt><dd>${c.icon} ${esc(c.name)}</dd></div>
+      ${m ? `<div class="sum-row"><dt>요청 고수</dt><dd>${esc(m.name)} <span class="demo-badge">예시 프로필</span></dd></div>` : ''}
+      <div class="sum-row"><dt>증상</dt><dd>${esc(symLabels.join(' / '))}${etcTxt ? '<br><span style="font-weight:500;color:var(--muted)">' + esc(etcTxt) + '</span>' : ''}</dd></div>
+      <div class="sum-row"><dt>건물·규모</dt><dd>${esc(b ? b.label : '')} · ${esc(sz ? sz.label : '')}</dd></div>
+      <div class="sum-row"><dt>지역·일정</dt><dd>${esc(quoteState.area || '')} · ${esc(sc ? sc.label : '')}${quoteState.time ? ' · ' + esc(quoteState.time) : ''}</dd></div>
+      ${quoteState.extras.length ? `<div class="sum-row"><dt>참고</dt><dd>${esc(quoteState.extras.join(', '))}</dd></div>` : ''}
+      <div class="sum-row est"><dt>예상 시세</dt><dd>${est ? esc(est.text) : ''}</dd></div>
+    </dl>`;
+}
+
+function renderWizard(){
+  const step = quoteState.step;
+  $$('#quote-form .wstep').forEach(el => el.classList.toggle('active', Number(el.dataset.step) === step));
+  $('#wp-fill').style.width = (step / 5 * 100) + '%';
+  $$('#wp-labels span').forEach(el => {
+    const n = Number(el.dataset.s);
+    el.classList.toggle('on', n <= step);
+    el.classList.toggle('now', n === step);
+  });
+  $('#w-prev').style.visibility = (step === 1) ? 'hidden' : 'visible';
+  $('#w-next').textContent = (step === 5) ? '✓ 견적 요청하기' : '다음 →';
+  if (step === 1) renderQuoteCats();
+  if (step === 2) { renderSymptoms(); }
+  if (step === 3) renderStep3();
+  if (step === 4) renderStep4();
+  if (step === 5) fillStep5();
+}
+
+function validateStep(s){
+  if (s === 1 && !quoteState.category){ toast('받으실 집수리 분야를 먼저 선택해 주세요.'); return false; }
+  if (s === 2 && quoteState.symptoms.length === 0){ toast('해당하는 증상·작업을 하나 이상 선택해 주세요.'); return false; }
+  if (s === 3){
+    if (!quoteState.building){ toast('건물 유형을 선택해 주세요.'); return false; }
+    if (!quoteState.size){ toast('대략적인 규모를 선택해 주세요.'); return false; }
+  }
+  if (s === 4){
+    if (!quoteState.area){ toast('지역을 선택해 주세요.'); return false; }
+    if (!quoteState.schedule){ toast('희망 일정을 선택해 주세요.'); return false; }
+  }
+  return true;
+}
+function goStep(n){
+  if (n === quoteState.step) return;
+  if (n > quoteState.step && !validateStep(quoteState.step)) return;
+  quoteState.step = n;
+  renderWizard();
+  scrollQuoteTop();
+}
+
+/* ---------- 사진 미리보기 (서버 저장 없음) ---------- */
+function renderPhotos(){
+  const box = $('#q-photo-previews'); if (!box) return;
+  box.innerHTML = quoteState.photos.map((p, i) =>
+    `<div class="photo"><img src="${p.url}" alt="첨부 사진 ${i + 1}"><button type="button" data-action="rm-photo" data-i="${i}" aria-label="사진 삭제">✕</button></div>`).join('');
+  const cnt = $('#q-photo-count');
+  if (cnt) cnt.textContent = quoteState.photos.length ? ('· ' + quoteState.photos.length + '장 선택됨') : '';
+}
+function removePhoto(i){
+  const p = quoteState.photos[i]; if (!p) return;
+  try { URL.revokeObjectURL(p.url); } catch (e) {}
+  quoteState.photos.splice(i, 1);
+  renderPhotos();
+}
+
+/* ---------- 요청서 텍스트 / 제출 ---------- */
+function buildRequestText(r){
+  const lines = ['[집수리의 귀재] 견적 요청서'];
+  lines.push('• 분야: ' + r.categoryName);
+  if (r.masterName) lines.push('• 요청 고수: ' + r.masterName + ' (예시 프로필)');
+  lines.push('• 증상: ' + r.symptoms.join(' / '));
+  if (r.symptomEtc) lines.push('• 추가 내용: ' + r.symptomEtc);
+  lines.push('• 건물: ' + r.building + ' · ' + r.size);
+  lines.push('• 지역: ' + r.area);
+  lines.push('• 일정: ' + r.schedule + (r.time ? ' (' + r.time + ')' : ''));
+  if (r.extras.length) lines.push('• 참고: ' + r.extras.join(', '));
+  lines.push('• 예상 시세: ' + r.estimateText + ' (예시 기준 참고)');
+  lines.push('• 연락처: ' + r.name + ' / ' + r.phone);
+  if (r.detail) lines.push('• 상세 요청: ' + r.detail);
+  if (r.photoCount) lines.push('• 사진: ' + r.photoCount + '장 (문자·카톡으로 별도 발송 예정)');
+  return lines.join('\n');
+}
+
+function submitQuote(){
+  if (quoteState.step !== 5) return;
+  quoteState.symptomEtc = $('#q-symptom-etc').value.trim();
+  quoteState.name = $('#q-name').value.trim();
+  const rawPhone = $('#q-phone').value.trim();
+  quoteState.detail = $('#q-detail').value.trim();
+  quoteState.agree = $('#q-agree').checked;
+
+  if (!quoteState.name){ toast('이름 또는 호칭을 입력해 주세요.'); $('#q-name').focus(); return; }
+  const digits = rawPhone.replace(/\D/g, '');
+  if (!/^0\d{8,10}$/.test(digits)){ toast('연락처를 정확히 입력해 주세요. 예: 010-1234-5678'); $('#q-phone').focus(); return; }
+  if (!quoteState.agree){ toast('아래 데모 안내 확인에 체크해 주세요.'); $('#q-agree').focus(); return; }
+
+  quoteState.phone = formatPhone(digits);
+  const c = catById(quoteState.category);
+  const b = CONFIG.buildings.find(x => x.id === quoteState.building);
+  const sz = c.sizes.find(x => x.id === quoteState.size);
+  const sc = CONFIG.schedules.find(x => x.id === quoteState.schedule);
+  const est = calcEstimate();
+  const master = quoteState.masterId ? MASTERS.find(x => x.id === quoteState.masterId) : null;
+
+  const req = {
+    id: genId('JR'),
+    createdAt: new Date().toISOString(),
+    category: c.id, categoryName: c.name, categoryIcon: c.icon,
+    symptoms: quoteState.symptoms.map(id => (c.symptoms.find(s => s.id === id) || {}).label).filter(Boolean),
+    symptomEtc: quoteState.symptomEtc,
+    building: b ? b.label : '', size: sz ? sz.label : '',
+    area: quoteState.area, schedule: sc ? sc.label : '',
+    time: quoteState.time, extras: quoteState.extras.slice(),
+    detail: quoteState.detail, name: quoteState.name, phone: quoteState.phone,
+    photoCount: quoteState.photos.length,
+    masterId: master ? master.id : null, masterName: master ? master.name : null,
+    estimateMin: est ? est.min : null, estimateMax: est ? est.max : null, estimateText: est ? est.text : '',
+    status: '접수 대기'
+  };
+  req.text = buildRequestText(req);
+
+  const list = loadList(STORE_REQ);
+  list.unshift(req);
+  const saved = saveList(STORE_REQ, list);
+  currentResult = req;
+  updateReqBadge();
+  showResult(req, saved);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResult(req, saved){
+  $('#quote-wp').hidden = true;
+  $('#quote-form').hidden = true;
+  const panel = $('#quote-result');
+  panel.hidden = false;
+  panel.innerHTML = `
+    <div class="result-panel">
+      <div class="result-ico" aria-hidden="true">✓</div>
+      <h2>견적 요청서가 준비됐어요!</h2>
+      <p class="lead">요청서는 <b>내 요청함</b>에 저장했어요. 지금은 데모라 자동으로 전송되지는 않으니,<br>아래에서 <b>복사 → 문자·카톡으로 전송</b>하거나 <b>전화</b>로 보내주세요.</p>
+      <div class="result-est"><span>예상 시세 (예시 기준)</span><b>${esc(req.estimateText)}</b></div>
+      ${saved === false ? `<div class="notice" style="text-align:left"><span class="ni" aria-hidden="true">⚠️</span><span>이 브라우저에는 저장되지 않았어요. 요청서를 꼭 복사해서 보관해 주세요.</span></div>` : ''}
+      <pre class="req-text" id="result-text">${esc(req.text)}</pre>
+      <div class="btn-col">
+        <button type="button" class="btn primary block" data-action="copy-last">📋 문자·카톡용 요청서 복사</button>
+        <div class="btn-row" style="margin-top:0">
+          <a class="btn outline sm grow" href="${smsHref(req.text)}">💬 문자로 보내기</a>
+          <a class="btn navy sm grow" href="tel:${CONFIG.tel}" aria-label="${esc(CONFIG.phone)}로 전화 문의">📞 ${esc(CONFIG.phone)}</a>
+        </div>
+        <button type="button" class="btn ghost block" data-action="goto-requests">📋 내 요청함에서 보기</button>
+      </div>
+      <button type="button" class="link-btn" data-action="new-quote">새 견적 요청서 작성하기</button>
+      <p class="foot-note">요청번호 ${esc(req.id)} · 예상 시세는 예시 데이터 기준 참고 금액이에요.</p>
+    </div>`;
+}
+
+/* =====================================================================
+   내 요청함
+   ===================================================================== */
+function updateReqBadge(){
+  const n = loadList(STORE_REQ).length;
+  const b = $('#tab-req-badge'); if (!b) return;
+  b.hidden = n === 0;
+  b.textContent = n > 99 ? '99+' : String(n);
+}
+
+function reqCardHTML(r){
+  const syms = (r.symptoms || []).join(' / ');
+  const extraLine = [r.building, r.size, r.area, r.schedule, r.time].filter(Boolean).map(esc).join(' · ');
+  return `<article class="req-card" data-id="${esc(r.id)}">
+    <div class="req-top"><span class="req-status">${esc(r.status || '접수 대기')} · 전송 전</span><span class="req-date">${esc(fmtDate(r.createdAt))}</span></div>
+    <div class="req-title"><span class="ico" aria-hidden="true">${r.categoryIcon || '🔧'}</span><span>${esc(r.categoryName || '')}</span></div>
+    <div class="req-est">${esc(r.estimateText || '')}</div>
+    <div class="req-lines">
+      <div><b>증상</b> ${esc(syms)}${r.symptomEtc ? ' / ' + esc(r.symptomEtc) : ''}</div>
+      <div><b>건물</b> ${extraLine}</div>
+      ${r.extras && r.extras.length ? `<div><b>참고</b> ${esc(r.extras.join(', '))}</div>` : ''}
+      ${r.masterName ? `<div><b>요청 고수</b> ${esc(r.masterName)} <span class="demo-badge">예시 프로필</span></div>` : ''}
+      ${r.detail ? `<div><b>요청</b> ${esc(r.detail)}</div>` : ''}
+      ${r.photoCount ? `<div><b>사진</b> ${esc(r.photoCount)}장 (별도 발송)</div>` : ''}
+    </div>
+    <div class="req-id">요청번호 ${esc(r.id)} · 연락처 ${esc(r.phone || '')}</div>
+    <div class="req-actions">
+      <button type="button" class="btn soft" data-action="copy-req" data-id="${esc(r.id)}">📋 요청서 복사</button>
+      <a class="btn outline" href="${smsHref(r.text || '')}">💬 문자로 보내기</a>
+      <a class="btn ghost" href="tel:${CONFIG.tel}">📞 전화 문의</a>
+      <button type="button" class="btn danger" data-action="del-req" data-id="${esc(r.id)}">🗑 삭제</button>
+    </div>
+  </article>`;
+}
+
+function renderRequests(){
+  const list = loadList(STORE_REQ);
+  reqCache = new Map(list.map(r => [r.id, r]));
+  const box = $('#req-list');
+  if (!list.length){
+    box.innerHTML = `<div class="empty">
+      <div class="em-ico" aria-hidden="true">📋</div>
+      <b>아직 요청한 견적이 없어요</b>
+      <p>증상만 체크하면 1분 만에 견적 요청서가 완성돼요.</p>
+      <button type="button" class="btn primary" data-action="start-quote-empty">견적 요청하러 가기</button>
+    </div>`;
+    return;
+  }
+  box.innerHTML = list.map(reqCardHTML).join('');
+}
+
+function deleteReq(id){
+  const r = reqCache.get(id);
+  const ok = window.confirm('이 요청 기록을 내 요청함에서 삭제할까요?\n(휴대폰에만 저장된 기록이 삭제돼요)');
+  if (!ok) return;
+  const list = loadList(STORE_REQ).filter(x => x.id !== id);
+  saveList(STORE_REQ, list);
+  if (currentResult && currentResult.id === id) currentResult = null;
+  renderRequests();
+  updateReqBadge();
+  toast('요청 기록을 삭제했어요.');
+}
+
+/* =====================================================================
+   고수찾기
+   ===================================================================== */
+let masterFilter = 'all';
+let masterSort = 'rating';
+
+function renderMasterFilters(){
+  const chips = [{ id: 'all', label: '전체' }].concat(CATEGORIES.map(c => ({ id: c.id, label: c.name })));
+  $('#m-filter').innerHTML = chips.map(ch =>
+    `<button type="button" class="fchip ${masterFilter === ch.id ? 'on' : ''}" data-action="mfilter" data-val="${ch.id}" aria-pressed="${masterFilter === ch.id}">${esc(ch.label)}</button>`
+  ).join('');
+}
+function getFilteredMasters(){
+  const arr = MASTERS.filter(m => masterFilter === 'all' || m.cats.indexOf(masterFilter) >= 0);
+  if (masterSort === 'rating') arr.sort((a, b) => (b.rating - a.rating) || (b.reviews - a.reviews));
+  else if (masterSort === 'reviews') arr.sort((a, b) => (b.reviews - a.reviews) || (b.rating - a.rating));
+  else if (masterSort === 'years') arr.sort((a, b) => (b.years - a.years) || (b.rating - a.rating));
+  return arr;
+}
+function renderMasters(){
+  renderMasterFilters();
+  const arr = getFilteredMasters();
+  $('#m-count').innerHTML = `<b>${arr.length}명</b>의 예시 고수`;
+  const box = $('#m-list');
+  if (!arr.length){
+    box.innerHTML = `<div class="empty">
+      <div class="em-ico" aria-hidden="true">🔎</div>
+      <b>이 분야는 아직 예시 고수가 없어요</b>
+      <p>견적 요청서를 남겨주시면 확인 후 직접 안내드려요.</p>
+      <button type="button" class="btn primary" data-action="start-quote-from-filter">견적 요청하기</button>
+    </div>`;
+    return;
+  }
+  box.innerHTML = arr.map(m => {
+    const c = catById(m.primary);
+    return `<article class="m-card">
+      <div class="m-top">
+        <div class="m-ava" style="--tint:${m.tint}" aria-hidden="true">${m.icon}</div>
+        <div class="m-main">
+          <div class="m-name-row"><span class="m-name">${esc(m.name)}</span><span class="demo-badge">예시 프로필</span></div>
+          <div class="m-meta"><span>${c.icon} ${esc(catNames(m.cats))}</span></div>
+          <div class="m-meta"><span>경력 ${m.years}년</span><span>응답 ${esc(m.response)}</span></div>
+        </div>
+        <div class="m-rate">
+          <div class="m-star"><i aria-hidden="true">★</i>${m.rating.toFixed(1)}</div>
+          <div class="m-rev">리뷰 ${m.reviews}개(예시)</div>
+        </div>
+      </div>
+      <div class="m-tags">${m.tags.map(t => `<span class="m-tag">${esc(t)}</span>`).join('')}</div>
+      <p class="m-info">대표 시세 <b>${esc(m.price)}</b><br>활동 지역 ${esc(m.area)}</p>
+      <div class="m-actions">
+        <button type="button" class="btn ghost sm" data-action="open-master" data-master="${m.id}">프로필 보기</button>
+        <button type="button" class="btn primary sm" data-action="request-master" data-master="${m.id}">이 고수에게 견적 요청</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function openMasterModal(id){
+  const m = MASTERS.find(x => x.id === id); if (!m) return;
+  const c = catById(m.primary);
+  openModal(`
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <div class="m-ava" style="--tint:${m.tint}" aria-hidden="true">${m.icon}</div>
+      <div class="m-main">
+        <div class="m-name-row"><span class="m-name">${esc(m.name)}</span><span class="demo-badge">예시 프로필</span></div>
+        <div class="m-meta"><span>${c.icon} ${esc(catNames(m.cats))}</span></div>
+        <div class="m-meta"><span>경력 ${m.years}년</span><span>응답 ${esc(m.response)}</span></div>
+        <div class="m-meta"><span>★ ${m.rating.toFixed(1)} · 리뷰 ${m.reviews}개 (예시)</span></div>
+      </div>
+      <button type="button" class="sheet-close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="mini-chips"><span>대표 시세 ${esc(m.price)}</span><span>활동 지역 ${esc(m.area)}</span></div>
+    <div class="sheet-sec"><h4>소개</h4><p>${esc(m.intro)}</p></div>
+    <div class="sheet-sec"><h4>가능 지역</h4><div class="mini-chips">${m.areas.map(a => `<span>${esc(a)}</span>`).join('')}</div></div>
+    <div class="sheet-sec"><h4>주요 작업 항목</h4><ul class="sheet-list">${m.jobs.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
+    <div class="sheet-sec">
+      <h4>최근 리뷰 <span class="demo-badge">예시 리뷰</span></h4>
+      ${m.reviews.map(r => `<div class="review">
+        <div class="review-top"><b>${esc(r.who)}</b><span>${esc(r.date)}</span></div>
+        <div class="review-stars" aria-label="별점 ${r.rating}점">${'★'.repeat(r.rating)}${'☆'.repeat(Math.max(0, 5 - r.rating))}</div>
+        <p>${esc(r.text)}</p>
+      </div>`).join('')}
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn ghost" data-close style="flex:0 0 92px">닫기</button>
+      <button type="button" class="btn primary grow" data-action="request-master" data-master="${m.id}">이 고수에게 견적 요청</button>
+    </div>
+  `);
+}
+
+/* =====================================================================
+   고수등록
+   ===================================================================== */
+const partnerState = { areas: [] };
+let lastPartner = null;
+
+function renderPartnerAreas(){
+  $('#p-areas').innerHTML = CONFIG.partnerAreas.map(a => {
+    const on = partnerState.areas.indexOf(a) >= 0;
+    return `<button type="button" class="chipcheck ${on ? 'on' : ''}" data-action="partner-area" data-val="${esc(a)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(a)}</button>`;
+  }).join('');
+}
+function renderPartnerSavedNote(){
+  const n = loadList(STORE_PARTNER).length;
+  const el = $('#partner-saved-note'); if (!el) return;
+  el.textContent = n ? ('이 기기에 저장된 고수 등록 신청 ' + n + '건') : '';
+}
+function buildPartnerText(p){
+  return ['[집수리의 귀재] 고수 등록 신청',
+    '• 상호/이름: ' + p.name,
+    '• 전문 분야: ' + p.catName,
+    '• 활동 지역: ' + p.areas.join(', '),
+    '• 경력: ' + p.years,
+    '• 연락처: ' + p.phone,
+    p.intro ? '• 소개: ' + p.intro : null
+  ].filter(Boolean).join('\n');
+}
+function submitPartner(){
+  const name = $('#p-name').value.trim();
+  const catId = $('#p-cat').value;
+  const years = $('#p-years').value;
+  const rawPhone = $('#p-phone').value.trim();
+  const intro = $('#p-intro').value.trim();
+
+  if (!name){ toast('상호 또는 이름을 입력해 주세요.'); $('#p-name').focus(); return; }
+  if (!catId){ toast('전문 분야를 선택해 주세요.'); $('#p-cat').focus(); return; }
+  if (!partnerState.areas.length){ toast('활동 지역을 하나 이상 선택해 주세요.'); return; }
+  if (!years){ toast('경력을 선택해 주세요.'); $('#p-years').focus(); return; }
+  const digits = rawPhone.replace(/\D/g, '');
+  if (!/^0\d{8,10}$/.test(digits)){ toast('연락처를 정확히 입력해 주세요. 예: 010-1234-5678'); $('#p-phone').focus(); return; }
+  if (!$('#p-agree').checked){ toast('데모 안내 확인에 체크해 주세요.'); $('#p-agree').focus(); return; }
+
+  const p = {
+    id: genId('GP'), createdAt: new Date().toISOString(),
+    name: name, catId: catId, catName: catName(catId),
+    areas: partnerState.areas.slice(), years: years,
+    phone: formatPhone(digits), intro: intro
+  };
+  p.text = buildPartnerText(p);
+  const list = loadList(STORE_PARTNER); list.unshift(p);
+  const saved = saveList(STORE_PARTNER, list);
+  lastPartner = p;
+  renderPartnerSavedNote();
+  showPartnerResult(p, saved);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showPartnerResult(p, saved){
+  $('#partner-form-card').hidden = true;
+  const box = $('#partner-result');
+  box.hidden = false;
+  box.innerHTML = `<div class="result-panel">
+    <div class="result-ico" aria-hidden="true">✓</div>
+    <h2>고수 등록 신청서가 준비됐어요!</h2>
+    <p class="lead">지금은 데모라 자동 접수되지는 않아요. 아래 <b>가입 신청 문구를 복사</b>해 문자·카카오톡으로 보내주시면 확인 후 연락드려요.</p>
+    ${saved === false ? `<div class="notice" style="text-align:left"><span class="ni" aria-hidden="true">⚠️</span><span>이 브라우저에는 저장되지 않았어요. 신청 문구를 꼭 복사해서 보관해 주세요.</span></div>` : ''}
+    <pre class="req-text">${esc(p.text)}</pre>
+    <div class="btn-col">
+      <button type="button" class="btn primary block" data-action="copy-partner">📋 가입 신청 문구 복사</button>
+      <div class="btn-row" style="margin-top:0">
+        <a class="btn outline sm grow" href="${smsHref(p.text)}">💬 문자로 보내기</a>
+        <a class="btn navy sm grow" href="tel:${CONFIG.tel}" aria-label="${esc(CONFIG.phone)}로 전화 문의">📞 ${esc(CONFIG.phone)}</a>
+      </div>
+    </div>
+    <button type="button" class="link-btn" data-action="new-partner">새 신청서 작성하기</button>
+    <p class="foot-note">신청번호 ${esc(p.id)}</p>
+  </div>`;
+}
+function newPartner(){
+  lastPartner = null;
+  partnerState.areas = [];
+  ['p-name', 'p-phone', 'p-intro'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  $('#p-cat').value = ''; $('#p-years').value = ''; $('#p-agree').checked = false;
+  renderPartnerAreas();
+  $('#partner-result').hidden = true; $('#partner-result').innerHTML = '';
+  $('#partner-form-card').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =====================================================================
+   전역 이벤트
+   ===================================================================== */
+document.addEventListener('click', e => {
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn && tabBtn.dataset.tab){ showTab(tabBtn.dataset.tab); return; }
+
+  const symBtn = e.target.closest('[data-sym]');
+  if (symBtn){ toggleSymptom(symBtn.dataset.sym); return; }
+
+  if (e.target.closest('[data-close]')){ closeModal(); return; }
+
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const a = el.dataset.action;
+  switch (a){
+    case 'start-quote': startQuote(el.dataset.cat); break;
+    case 'start-quote-empty': startQuote(null); break;
+    case 'start-quote-from-filter': startQuote(masterFilter === 'all' ? null : masterFilter); break;
+    case 'quick': startQuote(el.dataset.cat); break;
+    case 'pick-cat': pickCat(el.dataset.cat); break;
+    case 'pick-building': quoteState.building = el.dataset.val; renderStep3(); break;
+    case 'pick-size': quoteState.size = el.dataset.val; renderStep3(); break;
+    case 'pick-area': quoteState.area = el.dataset.val; renderStep4(); break;
+    case 'pick-schedule': quoteState.schedule = el.dataset.val; renderStep4(); break;
+    case 'toggle-extra': {
+      const v = el.dataset.val, i = quoteState.extras.indexOf(v);
+      if (i >= 0) quoteState.extras.splice(i, 1); else quoteState.extras.push(v);
+      renderStep4(); break;
+    }
+    case 'pick-time': pickTime(el.dataset.val); break;
+    case 'rm-photo': removePhoto(Number(el.dataset.i)); break;
+    case 'open-master': openMasterModal(el.dataset.master); break;
+    case 'request-master': {
+      const m = MASTERS.find(x => x.id === el.dataset.master);
+      if (m){ closeModal(); startQuote(m.primary, m.id); }
+      break;
+    }
+    case 'copy-last': if (currentResult) handleCopy(currentResult.text); break;
+    case 'copy-req': { const r = reqCache.get(el.dataset.id); if (r) handleCopy(r.text); break; }
+    case 'del-req': deleteReq(el.dataset.id); break;
+    case 'goto-requests': showTab('requests'); break;
+    case 'new-quote': newQuote(); break;
+    case 'mfilter': masterFilter = el.dataset.val; renderMasters(); break;
+    case 'partner-area': {
+      const v = el.dataset.val, i = partnerState.areas.indexOf(v);
+      if (i >= 0) partnerState.areas.splice(i, 1); else partnerState.areas.push(v);
+      renderPartnerAreas(); break;
+    }
+    case 'copy-partner': if (lastPartner) handleCopy(lastPartner.text); break;
+    case 'new-partner': newPartner(); break;
+  }
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+/* =====================================================================
+   초기화
+   ===================================================================== */
+function init(){
+  $('#home-cats').innerHTML = CATEGORIES.map(catCardHTML).join('');
+  $('#quick-chips').innerHTML = CONFIG.quickChips.map(q =>
+    `<button type="button" class="qchip" data-action="quick" data-cat="${q.cat}">${esc(q.label)}</button>`).join('');
+
+  $('#p-cat').innerHTML = '<option value="">선택해 주세요</option>' + CATEGORIES.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('#p-years').innerHTML = '<option value="">선택해 주세요</option>' + CONFIG.partnerYears.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
+  renderPartnerAreas();
+
+  // 홈 검색
+  $('#home-search').addEventListener('input', e => runHomeSearch(e.target.value));
+  $('#home-search-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('#home-search').value.trim();
+    if (!q){ $('#home-search').focus(); return; }
+    const matched = matchCats(q);
+    if (matched.length === 1){ startQuote(matched[0].id); }
+    else if (matched.length === 0){ toast('찾는 분야가 없어도 괜찮아요. 요청서에 직접 적어 주세요.'); startQuote(null); }
+    else { $('#home-cats').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+
+  // 위저드 버튼
+  $('#w-next').addEventListener('click', () => {
+    if (quoteState.step < 5) goStep(quoteState.step + 1); else submitQuote();
+  });
+  $('#w-prev').addEventListener('click', () => goStep(quoteState.step - 1));
+  $('#quote-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (quoteState.step < 5) goStep(quoteState.step + 1); else submitQuote();
+  });
+
+  // 위저드 입력 동기화
+  $('#q-symptom-etc').addEventListener('input', e => { quoteState.symptomEtc = e.target.value; });
+  $('#q-name').addEventListener('input', e => { quoteState.name = e.target.value; });
+  $('#q-phone').addEventListener('input', e => { quoteState.phone = e.target.value; });
+  $('#q-detail').addEventListener('input', e => { quoteState.detail = e.target.value; });
+  $('#q-agree').addEventListener('change', e => { quoteState.agree = e.target.checked; });
+
+  // 사진 미리보기
+  $('#q-photos').addEventListener('change', e => {
+    const files = Array.from(e.target.files || []);
+    let skipped = 0;
+    files.forEach(file => {
+      if (!file.type || file.type.indexOf('image/') !== 0){ skipped++; return; }
+      if (quoteState.photos.length >= 6){ skipped++; return; }
+      quoteState.photos.push({ file: file, url: URL.createObjectURL(file) });
+    });
+    e.target.value = '';
+    renderPhotos();
+    if (skipped) toast('사진은 이미지 파일만, 최대 6장까지 미리 볼 수 있어요.');
+  });
+
+  // 고수찾기 정렬
+  $('#m-sort').addEventListener('change', e => { masterSort = e.target.value; renderMasters(); });
+
+  // 고수등록
+  $('#partner-form').addEventListener('submit', e => { e.preventDefault(); submitPartner(); });
+
+  updateReqBadge();
+  renderMasters();
+  renderPartnerSavedNote();
+  renderWizard();
+  showTab('home');
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>

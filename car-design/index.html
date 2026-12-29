@@ -431,6 +431,10 @@ textarea{min-height:88px;resize:vertical;}
             <button type="button" class="chip" data-disc="transit">대중교통·걸음수 할인</button>
             <button type="button" class="chip" data-disc="ev">전기차 특약</button>
           </div>
+          <div id="blackboxRow" class="sub-row hidden">
+            <label class="sub-lbl" for="blackboxInfo">블랙박스 — 장착·구입 시기 / 기종 (선택)</label>
+            <input id="blackboxInfo" type="text" placeholder="예: 2024년 / 아이나비" autocomplete="off">
+          </div>
           <div id="mileageRow" class="sub-row hidden">
             <span class="sub-lbl">마일리지 — 예상 주행거리</span>
             <div class="seg" data-group="mileage">
@@ -439,6 +443,17 @@ textarea{min-height:88px;resize:vertical;}
               <button type="button" class="chip" data-val="1만km 미만">1만km 미만</button>
               <button type="button" class="chip" data-val="1.5만km 미만">1.5만km 미만</button>
             </div>
+            <div class="grid">
+              <div class="field">
+                <label for="mileageOdo">현재 계기판 주행거리 (km)</label>
+                <input id="mileageOdo" type="text" inputmode="numeric" maxlength="7" placeholder="예: 42350" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="mileageYear">예상 연간 주행거리 직접 입력 (km)</label>
+                <input id="mileageYear" type="text" inputmode="numeric" maxlength="6" placeholder="예: 7000" autocomplete="off">
+              </div>
+            </div>
+            <p class="inline-hint">칩을 고르지 않고 숫자만 넣어도 의뢰서에 계기판·연간 예상 km가 함께 표시돼요.</p>
           </div>
           <div id="childRow" class="sub-row hidden">
             <span class="sub-lbl">자녀 할인 — 자녀 나이</span>
@@ -447,6 +462,15 @@ textarea{min-height:88px;resize:vertical;}
               <button type="button" class="chip" data-val="만7세~만12세">만7세~만12세</button>
               <button type="button" class="chip" data-val="만13세~만17세">만13세~만17세</button>
             </div>
+            <div class="field">
+              <label for="childBirth">막내 출생연도 / 태아 여부 (선택)</label>
+              <input id="childBirth" type="text" placeholder="예: 2022년생 / 태아" autocomplete="off">
+            </div>
+          </div>
+          <div id="naviRow" class="sub-row hidden">
+            <label class="sub-lbl" for="naviScore">티맵·카카오내비 안전운전 — 안전운전 점수 (선택)</label>
+            <input id="naviScore" type="text" inputmode="numeric" maxlength="3" placeholder="예: 85" autocomplete="off">
+            <p class="inline-hint">점수만 숫자로 입력하면 의뢰서에 ‘85점’으로 표시돼요.</p>
           </div>
         </div>
       </div>
@@ -713,7 +737,7 @@ textarea{min-height:88px;resize:vertical;}
     '가성비형': { damageLimit: '5억', bodyType: '자상', bodyAmount: '2억/5천', uninsured: '2억', ownCar: '가입', roadside: '기본', legal: '가입', deductThreshold: '200만원' },
     '실속형': { damageLimit: '2억', bodyType: '자신', bodyAmount: '', uninsured: '2억', ownCar: '미가입', roadside: '기본', legal: '미가입', deductThreshold: '200만원' }
   };
-  const TEXT_FIELDS = ['name','phone','birth','expiry','prevInsurer','carNumber','carModel','extraDriver','youngestBirth','accidentDetail','memo'];
+  const TEXT_FIELDS = ['name','phone','birth','expiry','prevInsurer','carNumber','carModel','extraDriver','youngestBirth','accidentDetail','memo','mileageOdo','mileageYear','blackboxInfo','naviScore','childBirth'];
   const SECTION_NOTE = '※ 주민번호 뒷자리·면허번호 등 민감정보는 담당 설계사와 전화·안전한 경로로 별도 확인합니다.';
 
   const $ = function (id) { return document.getElementById(id); };
@@ -724,7 +748,7 @@ textarea{min-height:88px;resize:vertical;}
       career: [],
       carNumber: '', carModel: '', usage: '',
       discounts: { blackbox: false, mileage: false, child: false, navi: false, lane: false, fcw: false, transit: false, ev: false },
-      mileage: '', childAge: '',
+      blackboxInfo: '', mileage: '', mileageOdo: '', mileageYear: '', childAge: '', childBirth: '', naviScore: '',
       driverRange: '', extraDriver: '', ageLimit: '', youngestBirth: '',
       preset: '', damageLimit: '', bodyType: '', bodyAmount: '', uninsured: '',
       ownCar: '', roadside: '', legal: '', deductThreshold: '200만원',
@@ -795,12 +819,36 @@ textarea{min-height:88px;resize:vertical;}
     });
   }
 
+  function formatCount(v) {
+    const d = String(v || '').replace(/\D/g, '');
+    return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+  }
+
   function discountText() {
     const d = state.discounts, out = [];
-    if (d.blackbox) out.push('블랙박스');
-    if (d.mileage) out.push('마일리지(' + (state.mileage || '주행거리 미선택') + ')');
-    if (d.child) out.push('자녀할인(' + (state.childAge || '나이 미선택') + ')');
-    if (d.navi) out.push('티맵·카카오내비 안전운전');
+    if (d.blackbox) {
+      const info = state.blackboxInfo.trim();
+      out.push('블랙박스' + (info ? '(' + info + ')' : ''));
+    }
+    const odo = formatCount(state.mileageOdo);
+    const yearKm = formatCount(state.mileageYear);
+    if (d.mileage || odo || yearKm) {
+      const parts = [];
+      const tier = state.mileage || (odo || yearKm ? '' : '주행거리 미선택');
+      if (tier) parts.push(tier);
+      if (odo) parts.push('계기판 ' + odo + 'km');
+      if (yearKm) parts.push('연간 예상 ' + yearKm + 'km');
+      out.push('마일리지(' + parts.join(' · ') + ')');
+    }
+    if (d.child) {
+      const parts = [state.childAge || '나이 미선택'];
+      if (state.childBirth.trim()) parts.push(state.childBirth.trim());
+      out.push('자녀할인(' + parts.join(' · ') + ')');
+    }
+    if (d.navi) {
+      const score = state.naviScore.replace(/\D/g, '');
+      out.push('티맵·카카오내비 안전운전' + (score ? '(' + score + '점)' : ''));
+    }
     if (d.lane) out.push('첨단안전장치(차선이탈방지)');
     if (d.fcw) out.push('첨단안전장치(전방충돌방지)');
     if (d.transit) out.push('대중교통·걸음수 할인');
@@ -893,8 +941,10 @@ textarea{min-height:88px;resize:vertical;}
     document.querySelectorAll('#discountChips .chip').forEach(function (btn) {
       btn.classList.toggle('on', !!state.discounts[btn.dataset.disc]);
     });
+    $('blackboxRow').classList.toggle('hidden', !state.discounts.blackbox);
     $('mileageRow').classList.toggle('hidden', !state.discounts.mileage);
     $('childRow').classList.toggle('hidden', !state.discounts.child);
+    $('naviRow').classList.toggle('hidden', !state.discounts.navi);
 
     document.querySelectorAll('#careerChips .chip').forEach(function (btn) {
       btn.classList.toggle('on', state.career.indexOf(btn.dataset.val) >= 0);
@@ -932,6 +982,10 @@ textarea{min-height:88px;resize:vertical;}
     } else if (id === 'birth' || id === 'youngestBirth') {
       v = v.replace(/\D/g, '').slice(0, 6);
       if (el.value !== v) el.value = v;
+    } else if (id === 'mileageOdo' || id === 'mileageYear' || id === 'naviScore') {
+      const max = id === 'naviScore' ? 3 : (id === 'mileageYear' ? 6 : 7);
+      v = v.replace(/\D/g, '').slice(0, max);
+      if (el.value !== v) el.value = v;
     } else if (id === 'carNumber') {
       v = v.toUpperCase();
       if (el.value !== v) el.value = v;
@@ -967,8 +1021,10 @@ textarea{min-height:88px;resize:vertical;}
     if (!btn) return;
     const k = btn.dataset.disc;
     state.discounts[k] = !state.discounts[k];
-    if (!state.discounts.mileage) state.mileage = '';
-    if (!state.discounts.child) state.childAge = '';
+    if (!state.discounts.blackbox) state.blackboxInfo = '';
+    if (!state.discounts.mileage) { state.mileage = ''; state.mileageOdo = ''; state.mileageYear = ''; }
+    if (!state.discounts.child) { state.childAge = ''; state.childBirth = ''; }
+    if (!state.discounts.navi) state.naviScore = '';
     saveDraft();
     syncUI();
   });

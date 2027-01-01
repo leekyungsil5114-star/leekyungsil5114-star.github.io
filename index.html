@@ -216,6 +216,41 @@
     font-size: 12.5px;
     color: var(--muted);
   }
+  .recruit-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px;
+    padding: 14px;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .recruit-banner strong {
+    display: block;
+    font-size: 14.5px;
+    color: #1e3a8a;
+    line-height: 1.4;
+  }
+  .recruit-banner .sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: #475569;
+  }
+  .recruit-banner .go {
+    flex-shrink: 0;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -280,6 +315,14 @@
       </div>
     </div>
   </article>
+
+  <a class="recruit-banner" href="/recruit/">
+    <div>
+      <strong>🎬 KGA에셋 채움지사 리크루팅 영상 모음</strong>
+      <span class="sub">매일 아침 올라오는 모집 쇼츠를 한곳에 — 시간 자유 N잡, 5060·경단녀 새 출발</span>
+    </div>
+    <span class="go">영상 보기 →</span>
+  </a>
 
   <section class="catalog">
     <h2>🛒 경실네가게 전체 상품 모아보기 (35종)</h2>
